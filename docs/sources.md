@@ -285,6 +285,21 @@ Do not use Carminati's "4 minutes" for k-means: it is the daily run time of the 
 | Le Borgne et al. (2022) | The baseline, cost-sensitive and autoencoder pages use simulated data. The real data cannot be shared. | pages named in T8, T48, T55 |
 | scikit-learn | Software documentation, not research. Use it for how a method behaves, not for how well it works on fraud. | - |
 
+### Build decisions (from `research/S1.2-build.md`, every source re-opened in a separate check)
+
+| ID | Fact | Page | Quoted words | Status |
+|---|---|---|---|---|
+| B1 | m-estimate: k/n becomes (k + b x m)/(n + m), b = overall rate. With k = c, n = N, b = P this is my blend | Zadrozny and Elkan (2001), PDF p.2, https://cseweb.ucsd.edu/~elkan/calibrated.pdf | "m is a parameter that controls how much scores are shifted towards the base rate" | VERIFIED |
+| B2 | Smoothing should pull towards the overall rate, not towards one half (as Laplace does) | same, p.2 | "smoothed towards the corresponding unconditional probability" | VERIFIED |
+| B3 | Their rule for m; others had used cross-validation | same, p.2 | "we suggest using m such that bm = 10 approximately" | VERIFIED |
+| B4 | They report that the effect of smoothing is "qualitatively similar" for a wide range of m; they plot m = 200 at a base rate of about 0.05 | same, p.3 | "the precise value chosen for m is unimportant" | VERIFIED |
+| B5 | The category_encoders library uses the same idea with default m = 1.0 (a default, not a recommendation) | https://contrib.scikit-learn.org/category_encoders/mestimate.html (v2.13.0) | "Higher value of m results into stronger shrinking." | VERIFIED |
+| B6 | One cut-off for everyone can be right on average and wrong for a group | Vovk (2012), PDF p.5 (printed 479), http://proceedings.mlr.press/v25/vovk12/vovk12.pdf | "both men and women can be unhappy with calling 5% the probability of error" | VERIFIED |
+| B7 | Fix: compare each new case only with kept-aside cases of its own category. The error limit then holds within each category, if the data are exchangeable | same, eq. 8 and Proposition 3, PDF p.6 | "given the category" (Proposition 3) | VERIFIED |
+| B8 | CH (Variance Ratio Criterion) is the spread between groups over the spread inside them, each divided by its degrees of freedom; higher is better | scikit-learn, https://scikit-learn.org/stable/modules/clustering.html#calinski-harabasz-index (1.10.0); Schubert (2023) eq. 4, PDF p.4 | "a higher Calinski-Harabasz score relates to a model with better defined clusters" | VERIFIED |
+| B9 | On data with no groups CH still picked k: 9 and 20 (uniform, limits 10 and 25), 4 (normal) | Schubert, Table 1 and section 3.2, PDF p.3 | "when applied naively will still cluster the uniform data" | VERIFIED |
+| B10 | Schubert accepts CH, BIC or the Gap statistic, and puts preparing the data first | same, section 3.7, PDF p.5 | "simply use one of these approaches to choose k" | VERIFIED |
+
 ## Harvard references
 
 ### From R1
@@ -333,3 +348,9 @@ Do not use Carminati's "4 minutes" for k-means: it is the daily run time of the 
 - Schubert, E. (2023) 'Stop using the elbow criterion for k-means and how to choose the number of clusters instead', *ACM SIGKDD Explorations Newsletter*, 25(1), pp. 36-42. doi: 10.1145/3606274.3606278. [Read as arXiv 2212.12189v1. **Our pages are arXiv pages.** Volume, issue, pages and DOI from search results only]
 - scikit-learn developers (no date) 'Clustering', 'Linear Models', 'Preprocessing data' and 'Selecting the number of clusters with silhouette analysis on KMeans clustering', *scikit-learn documentation*. Available at: https://scikit-learn.org/stable/modules/clustering.html ; https://scikit-learn.org/stable/modules/linear_model.html ; https://scikit-learn.org/stable/modules/preprocessing.html ; https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_silhouette_analysis.html (Accessed: 28 December 2026). [Split into one reference per page used. Version not identified]
 - Carminati, Freeman, Manorom, Min and Oliveira: use the entries from r1.md / sources.md or cw-plan.md. Oliveira's copy prints DOI 10.66104/xkad2306, vol. 01.03, pp. 1-49 (p.24).
+
+### Build decisions
+- scikit-learn developers (no date) 'Clustering', *scikit-learn documentation*. Available at: https://scikit-learn.org/stable/modules/clustering.html (Accessed: 29 December 2026).
+- category_encoders developers (no date) 'M-estimate', *Category Encoders documentation*. Available at: https://contrib.scikit-learn.org/category_encoders/mestimate.html (Accessed: 29 December 2026).
+- Vovk, V. (2012) 'Conditional validity of inductive conformal predictors', *Proceedings of the Asian Conference on Machine Learning*, PMLR 25, pp. 475-490. Available at: http://proceedings.mlr.press/v25/vovk12/vovk12.pdf (Accessed: 29 December 2026).
+- Zadrozny, B. and Elkan, C. (2001) 'Obtaining calibrated probability estimates from decision trees and naive Bayesian classifiers', *Proceedings of the 18th International Conference on Machine Learning*, pp. 609-616. Available at: https://cseweb.ucsd.edu/~elkan/calibrated.pdf (Accessed: 29 December 2026). Venue and pages confirmed on dblp.
