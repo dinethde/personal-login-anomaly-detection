@@ -1,0 +1,16 @@
+clue,value,share
+country,NO,0.796
+country,US,0.045
+country,PL,0.038
+network,29695,0.516
+network,41164,0.066
+network,29492,0.046
+browser,Chrome,0.41
+browser,Chrome Mobile,0.215
+browser,Android,0.116
+system,Mac OS X,0.331
+system,iOS,0.311
+system,Android,0.257
+device,mobile,0.533
+device,desktop,0.416
+device,tablet,0.05
