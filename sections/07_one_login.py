@@ -8,16 +8,28 @@ regression_score = METHODS["logistic regression"]
 LINE = alarm_line(regression_score(aside_clues["honest"]), 0.01)
 honest_moments = aside_logins.reset_index().set_index(["user", "time"])["index"]
 copycats = aside["copycat"]
-twins = honest_moments.loc[list(zip(copycats["user"], copycats["time"]))].to_numpy()  # the honest login each copycat replaces
-clear = ((regression_score(aside_clues["copycat"]) > LINE) & (regression_score(aside_clues["honest"].loc[twins]) <= LINE)
-         & (aside_clues["honest"].loc[twins, "new_network"].to_numpy() == 0))
+# the honest login each copycat replaces
+twins = honest_moments.loc[list(zip(copycats["user"], copycats["time"]))].to_numpy()
+twin_clues = aside_clues["honest"].loc[twins]
+caught, passes = regression_score(aside_clues["copycat"]) > LINE, regression_score(twin_clues) <= LINE
+clear = caught & passes & (twin_clues["new_network"].to_numpy() == 0)
 shown = np.flatnonzero(clear)[0]  # the first copycat that is caught while the honest login passes
 thief, twin = copycats.iloc[[shown]], aside_logins.loc[[twins[shown]]]
-pair_clues = pd.concat([aside_clues["honest"].loc[[twins[shown]]], aside_clues["copycat"].iloc[[shown]]], ignore_index=True)
+pair_clues = pd.concat(
+    [aside_clues["honest"].loc[[twins[shown]]], aside_clues["copycat"].iloc[[shown]]], ignore_index=True
+)
 
 raw_row = raw[(raw["user"] == twin["user"].iloc[0]) & (raw["time"] == twin["time"].iloc[0])].iloc[0]
-save(pd.DataFrame({"honest, raw": raw_row[["time", "user", "ip", *VALUES]], "honest, cleaned": twin.iloc[0][["time", "user", "ip", *VALUES]],
-                   "copycat (simulated)": thief.iloc[0][["time", "user", "ip", *VALUES]]}), "07_rows")
+save(
+    pd.DataFrame(
+        {
+            "honest, raw": raw_row[["time", "user", "ip", *VALUES]],
+            "honest, cleaned": twin.iloc[0][["time", "user", "ip", *VALUES]],
+            "copycat (simulated)": thief.iloc[0][["time", "user", "ip", *VALUES]],
+        }
+    ),
+    "07_rows",
+)
 
 # %% [markdown]
 # *The simulated copycat has the same country and kind of device as the person. Its network and address differ.*
@@ -27,7 +39,13 @@ before = logins[(logins["user"] == twin["user"].iloc[0]) & (logins["time"] < twi
 print(f"{len(before)} earlier logins. Networks used: {before['network'].value_counts().to_dict()}")
 scaled = (pair_clues[MODEL_CLUES] - regression[0].mean_) / regression[0].scale_
 points = (scaled * regression[-1].coef_[0]).T.set_axis(["honest login", "copycat (simulated)"], axis=1)
-steps = pd.concat([pair_clues[MODEL_CLUES].T.set_axis(["honest: clue", "copycat: clue"], axis=1), points.add_suffix(": points")], axis=1)
+steps = pd.concat(
+    [
+        pair_clues[MODEL_CLUES].T.set_axis(["honest: clue", "copycat: clue"], axis=1),
+        points.add_suffix(": points"),
+    ],
+    axis=1,
+)
 save(steps.round(2), "07_clues_and_points")
 totals = points.sum() + regression[-1].intercept_[0]
 assert np.allclose(totals, regression_score(pair_clues))

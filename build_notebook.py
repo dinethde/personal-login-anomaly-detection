@@ -32,7 +32,9 @@ print("the data is ready")'''
 
 
 def data_cell():
-    packed = base64.b85encode(lzma.compress(gzip.decompress((HERE / "sample.csv.gz").read_bytes()), preset=9)).decode()
+    packed = base64.b85encode(
+        lzma.compress(gzip.decompress((HERE / "sample.csv.gz").read_bytes()), preset=9)
+    ).decode()
     lines = "\n".join(packed[at:at + 2000] for at in range(0, len(packed), 2000))
     cell = new_code_cell(DATA_CELL.replace("{packed}", lines))
     cell.metadata = {"jupyter": {"source_hidden": True}}
@@ -57,7 +59,10 @@ def text_cell(text, folder):
 def report_cells(name):
     """One part of the report, with a cell for each heading."""
     path = HERE / "docs" / f"{name}.md"
-    return [text_cell(piece, path.parent) for piece in re.split(r"\n(?=## )", path.read_text(encoding="utf-8"))] if path.exists() else []
+    return [
+        text_cell(piece, path.parent)
+        for piece in re.split(r"\n(?=## )", path.read_text(encoding="utf-8"))
+    ] if path.exists() else []
 
 
 def section_cells(path):
@@ -74,15 +79,28 @@ def section_cells(path):
 
 
 def build():
-    cells = [*report_cells("title"), *report_cells("part-a"), *report_cells("part-b"), *report_cells("part-c"), data_cell()]
+    cells = [
+        *report_cells("title"),
+        *report_cells("part-a"),
+        *report_cells("part-b"),
+        *report_cells("part-c"),
+        data_cell(),
+    ]
     for path in sorted((HERE / "sections").glob("*.py")):
         cells += section_cells(path)
     script = (HERE / "make_sample.py").read_text(encoding="utf-8").strip()
-    cells += [*report_cells("part-d"), *report_cells("part-e"), *report_cells("references"),
-              new_markdown_cell(f"# Appendix: how the sample was cut (shown, not run)\n\n```python\n{script}\n```")]
+    cells += [
+        *report_cells("part-d"),
+        *report_cells("part-e"),
+        *report_cells("references"),
+        new_markdown_cell(f"# Appendix: how the sample was cut (shown, not run)\n\n```python\n{script}\n```"),
+    ]
     for number, cell in enumerate(cells):
         cell["id"] = f"cell-{number:03d}"  # the same file every time
-    return new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
+    return new_notebook(
+        cells=cells,
+        metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}},
+    )
 
 
 def run(book):
@@ -90,8 +108,14 @@ def run(book):
     from nbclient import NotebookClient
 
     with tempfile.TemporaryDirectory() as empty:
-        NotebookClient(book, timeout=1200, resources={"metadata": {"path": empty}},
-                       on_cell_executed=lambda cell, cell_index, execute_reply: print(f"cell {cell_index} of {len(book.cells)}", flush=True)).execute()
+        NotebookClient(
+            book,
+            timeout=1200,
+            resources={"metadata": {"path": empty}},
+            on_cell_executed=lambda cell, cell_index, execute_reply: print(
+                f"cell {cell_index} of {len(book.cells)}", flush=True
+            ),
+        ).execute()
         shutil.copytree(Path(empty) / "outputs", HERE / "outputs", dirs_exist_ok=True)
 
 

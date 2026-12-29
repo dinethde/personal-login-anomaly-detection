@@ -7,12 +7,21 @@
 # %%
 thefts = logins[logins["theft"] & (logins["period"] == "practice")]
 earlier = thefts["earlier_logins"]
-parts = {"all": earlier >= 0, "10 or more earlier logins": earlier >= HISTORY, "1 to 9": earlier.between(1, 9), "none": earlier == 0}
+parts = {
+    "all": earlier >= 0,
+    "10 or more earlier logins": earlier >= HISTORY,
+    "1 to 9": earlier.between(1, 9),
+    "none": earlier == 0,
+}
 counted = {}
 for allowance in ALLOWANCES:
     for method in METHODS:
-        alarms = {seed: trained[seed][method](clues_of_logins.loc[thefts.index]) > alarm_line(exam_scores["practice", seed]["honest"][method], allowance)
-                  for seed in SEEDS}
+        alarms = {
+            seed: trained[seed][method](clues_of_logins.loc[thefts.index]) > alarm_line(
+                exam_scores["practice", seed]["honest"][method], allowance
+            )
+            for seed in SEEDS
+        }
         row = counted[f"{allowance:.0%}", method] = {}
         for name, part in parts.items():
             caught = [int(alarm[part.to_numpy()].sum()) for alarm in alarms.values()]

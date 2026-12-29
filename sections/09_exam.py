@@ -20,7 +20,10 @@ PERIODS = ["practice", "exam"] if OPEN_EXAM else ["practice"]
 
 def train_methods(seed):
     clues, is_thief = training_data(seed)
-    return methods_with(train_regression(clues, is_thief, MODEL_CLUES, STRENGTH), train_tree(clues, is_thief, MODEL_CLUES, DEPTH))
+    return methods_with(
+        train_regression(clues, is_thief, MODEL_CLUES, STRENGTH),
+        train_tree(clues, is_thief, MODEL_CLUES, DEPTH),
+    )
 
 
 def scores_of(methods, clues):
@@ -33,14 +36,24 @@ def sit_exam(period, seed):
     scores = {"honest": scores_of(trained[seed], clues_of_logins.loc[honest.index]).assign(user=honest["user"])}
     for kind in KINDS:
         thieves = make_thieves(kind, honest, 5_000, seed)
-        scores[kind] = scores_of(trained[seed], build_clues(thieves, history, everyone)).assign(user=thieves["user"])
+        scores[kind] = scores_of(
+            trained[seed], build_clues(thieves, history, everyone)
+        ).assign(user=thieves["user"])
     return scores
 
 
 def catch_table(scores):
     """Catch rate for each allowance, method and simulated thief."""
-    return pd.DataFrame({(allowance, method): {f"{kind} (simulated)": catch_rate(scores["honest"][method], scores[kind][method], allowance) for kind in KINDS}
-                         for allowance in ALLOWANCES for method in METHODS}).T.rename_axis(["false alarms", "method"])
+    return pd.DataFrame(
+        {
+            (allowance, method): {
+                f"{kind} (simulated)": catch_rate(scores["honest"][method], scores[kind][method], allowance)
+                for kind in KINDS
+            }
+            for allowance in ALLOWANCES
+            for method in METHODS
+        }
+    ).T.rename_axis(["false alarms", "method"])
 
 
 def verdict(ours, rival):
@@ -49,25 +62,32 @@ def verdict(ours, rival):
     return "win" if more.all() else "loss" if fewer.all() else "tie"
 
 
-assert [verdict([2, 2], [1, 1]), verdict([1, 1], [2, 2]), verdict([2, 1], [1, 1]), verdict([2, 1], [1, 2])] == ["win", "loss", "tie", "tie"]
+assert [
+    verdict([2, 2], [1, 1]), verdict([1, 1], [2, 2]), verdict([2, 1], [1, 1]), verdict([2, 1], [1, 2])
+] == ["win", "loss", "tie", "tie"]
 trained = {seed: train_methods(seed) for seed in SEEDS}
 exam_scores = {(period, seed): sit_exam(period, seed) for period in PERIODS for seed in SEEDS}
-catches = pd.concat({key: catch_table(scores) for key, scores in exam_scores.items()}, names=["period", "repeat"])
+catches = pd.concat(
+    {key: catch_table(scores) for key, scores in exam_scores.items()}, names=["period", "repeat"]
+)
 catches.to_csv(OUTPUTS / "09_every_repeat.csv")
 for period in PERIODS:
-    print(f"{period}: {len(exam_scores[period, 1]['honest']):,} honest logins, " + ", ".join(f"{len(exam_scores[period, 1][kind]):,} {kind}" for kind in KINDS))
+    print(f"{period}:", ", ".join(f"{len(rows):,} {kind}" for kind, rows in exam_scores[period, 1].items()))
 
 # %% [markdown]
 # ## The main result: simulated copycats at 1% false alarms
 # Each row is one repeat. The win rule compares the columns of logistic regression and the network score, row by row.
 
-
 # %%
+PAIRS = [("logistic regression", RIVAL), ("decision tree", RIVAL), ("logistic regression", "decision tree")]
+
+
 def main_result(period):
-    five = catches.loc[(period, slice(None), 0.01), "copycat (simulated)"].unstack("method")[list(METHODS)].droplevel(["period", "false alarms"])
-    print(f"{LABELS[period]}: logistic regression against {RIVAL}: {verdict(five['logistic regression'], five[RIVAL]).upper()}")
-    print(f"decision tree against {RIVAL}: {verdict(five['decision tree'], five[RIVAL])}, "
-          f"logistic regression against decision tree: {verdict(five['logistic regression'], five['decision tree'])}")
+    five = catches.xs((period, 0.01), level=["period", "false alarms"])["copycat (simulated)"]
+    five = five.unstack("method")[list(METHODS)]
+    print(LABELS[period])
+    for ours, rival in PAIRS:
+        print(f"   {ours} against {rival}: {verdict(five[ours], five[rival])}")
     save(five.round(4), f"09_copycats_{period}")
 
 
@@ -82,7 +102,12 @@ for period in PERIODS:
 for period in PERIODS:
     average = catches.loc[period].groupby(["false alarms", "method"], sort=False).mean()
     save(average.round(3), f"09_all_thieves_{period}")
-    save(draw_catches(average.loc[0.01], f"Caught at 1% false alarms, average of five repeats\n({LABELS[period]})"), f"09_all_thieves_{period}")
+    save(
+        draw_catches(
+            average.loc[0.01], f"Caught at 1% false alarms, average of five repeats\n({LABELS[period]})"
+        ),
+        f"09_all_thieves_{period}",
+    )
 
 # %% [markdown]
 # ## More or fewer false alarms
@@ -93,9 +118,18 @@ for period in PERIODS:
     figure, axis = plt.subplots(figsize=(7, 4))
     allowances, first = np.linspace(0.002, 0.10, 50), exam_scores[period, 1]
     for method in METHODS:
-        axis.plot(allowances * 100, [catch_rate(first["honest"][method], first["copycat"][method], share) for share in allowances], label=method)
+        axis.plot(
+            allowances * 100,
+            [catch_rate(first["honest"][method], first["copycat"][method], share) for share in allowances],
+            label=method,
+        )
     axis.axvline(1, color="black", linestyle=":", linewidth=1)
-    axis.set(xlabel="honest logins that raise an alarm (%)", ylabel="simulated copycats caught", ylim=(0, 1), title=LABELS[period])
+    axis.set(
+        xlabel="honest logins that raise an alarm (%)",
+        ylabel="simulated copycats caught",
+        ylim=(0, 1),
+        title=LABELS[period],
+    )
     axis.legend(fontsize=8)
     save(figure, f"09_allowances_{period}")
 
@@ -113,8 +147,16 @@ def redraw_people(scores, methods, draws=500):
     rng, results = np.random.default_rng(SEED), []
     for _ in range(draws):
         times = np.bincount(rng.integers(len(people), size=len(people)), minlength=len(people))
-        honest, thieves = np.repeat(np.arange(len(honest_at)), times[honest_at]), np.repeat(np.arange(len(thief_at)), times[thief_at])
-        results.append({m: catch_rate(scores["honest"][m].to_numpy()[honest], scores["copycat"][m].to_numpy()[thieves], 0.01) for m in methods})
+        honest = np.repeat(np.arange(len(honest_at)), times[honest_at])
+        thieves = np.repeat(np.arange(len(thief_at)), times[thief_at])
+        results.append(
+            {
+                m: catch_rate(
+                    scores["honest"][m].to_numpy()[honest], scores["copycat"][m].to_numpy()[thieves], 0.01
+                )
+                for m in methods
+            }
+        )
     return pd.DataFrame(results)
 
 
@@ -122,4 +164,7 @@ for period in PERIODS:
     redrawn = redraw_people(exam_scores[period, 1], [RIVAL, "logistic regression", "decision tree"])
     redrawn["logistic regression minus rival"] = redrawn["logistic regression"] - redrawn[RIVAL]
     redrawn["logistic regression minus tree"] = redrawn["logistic regression"] - redrawn["decision tree"]
-    save(redrawn.quantile([0.025, 0.5, 0.975]).T.set_axis(["low", "middle", "high"], axis=1).round(3), f"09_luck_{period}")
+    save(
+        redrawn.quantile([0.025, 0.5, 0.975]).T.set_axis(["low", "middle", "high"], axis=1).round(3),
+        f"09_luck_{period}",
+    )

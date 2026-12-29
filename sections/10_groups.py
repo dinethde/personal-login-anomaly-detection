@@ -17,7 +17,13 @@ def share_above_line(period, clues):
     """Share of these logins that raise an alarm at the 1% line of the main people, for each method. Average of the repeats."""
     if len(clues) < SMALLEST:
         return dict.fromkeys(COMPARED, np.nan)
-    per_repeat = [{m: catch_rate(exam_scores[period, seed]["honest"][m], trained[seed][m](clues), 0.01) for m in COMPARED} for seed in SEEDS]
+    per_repeat = [
+        {
+            m: catch_rate(exam_scores[period, seed]["honest"][m], trained[seed][m](clues), 0.01)
+            for m in COMPARED
+        }
+        for seed in SEEDS
+    ]
     return pd.DataFrame(per_repeat).mean().to_dict()
 
 
@@ -25,10 +31,14 @@ def by_history(period):
     newer, table = judged_logins(period, OPEN_EXAM, "newer"), {}
     for band, (low, high) in BANDS.items():
         honest = newer[newer["earlier_logins"].between(low, high)]
-        table[band, "honest: false alarms"] = {"logins": len(honest), **share_above_line(period, clues_of_logins.loc[honest.index])}
+        table[band, "honest: false alarms"] = {
+            "logins": len(honest), **share_above_line(period, clues_of_logins.loc[honest.index])
+        }
         for kind in KINDS if low else ["easy"]:
             thieves = make_thieves(kind, honest, 5_000, SEED)
-            table[band, f"{kind} (simulated): caught"] = {"logins": len(thieves), **share_above_line(period, build_clues(thieves, history, everyone))}
+            table[band, f"{kind} (simulated): caught"] = {
+                "logins": len(thieves), **share_above_line(period, build_clues(thieves, history, everyone))
+            }
     assert sum(row["logins"] for (_, name), row in table.items() if name.startswith("honest")) == len(newer)
     return pd.DataFrame(table).T.astype({"logins": int}).rename_axis(["earlier logins", "newer people"])
 
@@ -48,13 +58,20 @@ def false_alarms_by_group(period):
     honest = judged_logins(period, OPEN_EXAM)
     clues = clues_of_logins.loc[honest.index]
     large = honest["country"].value_counts().loc[lambda sizes: sizes >= SMALLEST].index
-    splits = {"device type": honest["device"], "country": honest["country"].where(honest["country"].isin(large), "all others"),
-              "in a new country": clues["new_country"].map({0.0: "no", 1.0: "yes"})}
+    splits = {
+        "device type": honest["device"],
+        "country": honest["country"].where(honest["country"].isin(large), "all others"),
+        "in a new country": clues["new_country"].map({0.0: "no", 1.0: "yes"}),
+    }
     table = {}
     for split, group_of in splits.items():
         for group in group_of.value_counts().index:
             rows = group_of == group
-            table[split, group] = {"logins": rows.sum(), "people": honest.loc[rows, "user"].nunique(), **share_above_line(period, clues[rows])}
+            table[split, group] = {
+                "logins": rows.sum(),
+                "people": honest.loc[rows, "user"].nunique(),
+                **share_above_line(period, clues[rows]),
+            }
     table = pd.DataFrame(table).T.astype({"logins": int, "people": int}).rename_axis(["split", "group"])
     assert (table.groupby("split")["logins"].sum() == len(honest)).all()
     return table
@@ -66,9 +83,16 @@ for period in PERIODS:
     save(groups.round(4), f"10_false_alarms_{period}")
     shown_groups = groups.dropna()
     figure, axis = plt.subplots(figsize=(8, 0.42 * len(shown_groups) + 1.5))
-    bars = axis.barh([f"{split}: {group}" for split, group in shown_groups.index], shown_groups["logistic regression"] * 100, color="#4f81bd")
+    bars = axis.barh(
+        [f"{split}: {group}" for split, group in shown_groups.index],
+        shown_groups["logistic regression"] * 100,
+        color="#4f81bd",
+    )
     axis.axvline(1, color="black", linestyle=":", linewidth=1)
     axis.bar_label(bars, fmt="%.1f", padding=3, fontsize=8)
     axis.invert_yaxis()
-    axis.set(xlabel="honest logins that raise an alarm (%). Dotted: 1%", title=f"False alarms of logistic regression\n({LABELS[period]})")
+    axis.set(
+        xlabel="honest logins that raise an alarm (%). Dotted: 1%",
+        title=f"False alarms of logistic regression\n({LABELS[period]})",
+    )
     save(figure, f"10_false_alarms_{period}")

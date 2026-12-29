@@ -11,7 +11,8 @@ import os
 import time
 from pathlib import Path
 
-for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):  # one core for the maths: more would only get in each other's way here
+# One core for the maths. With work this small, more cores would only get in each other's way
+for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ[name] = "1"
 
 import matplotlib.pyplot as plt
@@ -42,10 +43,15 @@ def save(result, name):
         plt.show()
 
 
-raw = pd.read_csv("sample.csv.gz", keep_default_na=False, parse_dates=["time"])  # otherwise "NA", Namibia, is read as missing
+# otherwise "NA", Namibia, is read as missing
+raw = pd.read_csv("sample.csv.gz", keep_default_na=False, parse_dates=["time"])
 print(f"{len(raw):,} rows, from {raw['time'].min():%d %B %Y} to {raw['time'].max():%d %B %Y}")
 
+display(raw.head(3))
+
 # %% [markdown]
+# *The first three rows. Each address was replaced by a number, because only "the same address or not" matters.*
+#
 # **Who is in the sample?**
 #
 # | Group | What it holds |
@@ -93,9 +99,15 @@ save(pd.DataFrame({"before": raw.loc[example], "after": cleaned.loc[cleaned["use
 # *One row before and after cleaning. Only the version numbers are gone.*
 
 # %%
-save(pd.DataFrame({"different values before": raw[VALUES].nunique(), "after": cleaned[VALUES].nunique()}), "01_cleaning")
+save(
+    pd.DataFrame({"different values before": raw[VALUES].nunique(), "after": cleaned[VALUES].nunique()}),
+    "01_cleaning",
+)
 names = pd.unique(cleaned[["browser", "system"]].to_numpy().ravel())
-print("names that still hold a digit:", sorted(name for name in names if any(letter.isdigit() for letter in name)))
+print(
+    "names that still hold a digit:",
+    sorted(name for name in names if any(letter.isdigit() for letter in name)),
+)
 
 # %% [markdown]
 # *Cleaning leaves a few dozen browser and system names. Country, network and device type are not touched, apart from the empty
@@ -123,17 +135,26 @@ def period_of(times):
 
 
 from_attack = cleaned["group"].str.startswith("attack")
-attack_rows = cleaned[from_attack].assign(period=lambda rows: period_of(rows["time"]), place=lambda rows: rows["group"].str.split("_").str[-1])
+attack_rows = cleaned[from_attack].assign(
+    period=lambda rows: period_of(rows["time"]), place=lambda rows: rows["group"].str.split("_").str[-1]
+)
 logins = cleaned[~from_attack].sort_values(["user", "time"], kind="stable").reset_index(drop=True)
 logins["honest"] = logins["successful"] & ~logins["attack_ip"] & ~logins["theft"]
 logins["period"] = period_of(logins["time"])
 
 main_people = np.sort(logins.loc[logins["group"] == "main", "user"].unique())
-aside_people = np.random.default_rng(SEED).choice(main_people, round(KEPT_ASIDE * len(main_people)), replace=False)
+aside_people = np.random.default_rng(SEED).choice(
+    main_people, round(KEPT_ASIDE * len(main_people)), replace=False
+)
 training_people = np.setdiff1d(main_people, aside_people)
 
-split = logins.groupby("period").agg(first=("time", "min"), last=("time", "max"), logins=("time", "size"), honest=("honest", "sum"),
-                                     marked_thefts=("theft", "sum")).loc[list(PERIOD_STARTS)]
+split = logins.groupby("period").agg(
+    first=("time", "min"),
+    last=("time", "max"),
+    logins=("time", "size"),
+    honest=("honest", "sum"),
+    marked_thefts=("theft", "sum"),
+).loc[list(PERIOD_STARTS)]
 split["failed attack rows"] = attack_rows.groupby("period").size().reindex(split.index, fill_value=0)
 save(split, "01_split")
 print(f"{len(training_people):,} main people to train on, {len(aside_people):,} kept aside")
@@ -146,7 +167,8 @@ print(f"{len(training_people):,} main people to train on, {len(aside_people):,} 
 
 # %%
 assert (split["last"].iloc[:-1].to_numpy() < split["first"].iloc[1:].to_numpy()).all()
-assert split.loc["learn", "last"] < pd.Timestamp("2020-09-01") and split.loc["practice", "first"] >= pd.Timestamp("2020-09-08")
+assert split.loc["learn", "last"] < pd.Timestamp("2020-09-01")
+assert split.loc["practice", "first"] >= pd.Timestamp("2020-09-08")
 assert split.loc["practice", "last"] < pd.Timestamp("2020-12-01") <= split.loc["exam", "first"]
 assert not set(training_people) & set(aside_people)
 

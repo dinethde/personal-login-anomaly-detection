@@ -12,7 +12,9 @@ from sklearn.tree import DecisionTreeClassifier, export_text, plot_tree
 
 
 def train_tree(clues, is_thief, names, depth):
-    tree = DecisionTreeClassifier(criterion="gini", max_depth=depth, min_samples_leaf=50, class_weight="balanced", random_state=SEED)
+    tree = DecisionTreeClassifier(
+        criterion="gini", max_depth=depth, min_samples_leaf=50, class_weight="balanced", random_state=SEED
+    )
     return tree.fit(clues[names], is_thief)
 
 
@@ -36,9 +38,19 @@ print(f"chosen: depth {DEPTH}")
 # %%
 tree = train_tree(train_clues, train_is_thief, MODEL_CLUES, DEPTH)
 figure, axis = plt.subplots(figsize=(17, 8))
-plot_tree(tree, max_depth=2, feature_names=MODEL_CLUES, class_names=["honest", "thief"], filled=True, impurity=False, proportion=True,
-          precision=2, fontsize=11, ax=axis)
-axis.set_title("The first three levels of the decision tree. Go left if the answer is yes. Orange leans to honest, blue to thief")
+plot_tree(
+    tree,
+    max_depth=2,
+    feature_names=MODEL_CLUES,
+    class_names=["honest", "thief"],
+    filled=True,
+    impurity=False,
+    proportion=True,
+    precision=2,
+    fontsize=11,
+    ax=axis,
+)
+axis.set_title("The first three levels of the tree. Go left if the answer is yes. Orange: honest, blue: thief")
 save(figure, "06_tree")
 
 # %% [markdown]
@@ -56,13 +68,21 @@ print(export_text(tree, feature_names=MODEL_CLUES, decimals=2))
 # %%
 def methods_with(regression, tree):
     """The four methods. Each turns a table of clues into scores, where high means suspicious."""
-    return {"checklist": lambda clues: simple_scores(clues)["checklist"], RIVAL: lambda clues: simple_scores(clues)[RIVAL],
-            "logistic regression": lambda clues: regression.decision_function(clues[MODEL_CLUES]), "decision tree": lambda clues: tree_score(tree, clues)}
+    return {
+        "checklist": lambda clues: simple_scores(clues)["checklist"],
+        RIVAL: lambda clues: simple_scores(clues)[RIVAL],
+        "logistic regression": lambda clues: regression.decision_function(clues[MODEL_CLUES]),
+        "decision tree": lambda clues: tree_score(tree, clues),
+    }
 
 
 METHODS = methods_with(regression, tree)
-aside_clues["home-network copycat"] = build_clues(make_thieves("home-network copycat", aside_logins, 5_000, SEED), history, everyone)
-comparison = pd.DataFrame({name: catches_on_aside(score) for name, score in METHODS.items()}).T.rename_axis("caught at 1% false alarms")
+aside_clues["home-network copycat"] = build_clues(
+    make_thieves("home-network copycat", aside_logins, 5_000, SEED), history, everyone
+)
+comparison = pd.DataFrame(
+    {name: catches_on_aside(score) for name, score in METHODS.items()}
+).T.rename_axis("caught at 1% false alarms")
 save(comparison.round(3), "06_methods_aside")
 del aside_clues["home-network copycat"]
 
@@ -77,7 +97,10 @@ def draw_catches(table, title):
     return figure
 
 
-save(draw_catches(comparison, "Caught at 1% false alarms (learning months, people kept aside)"), "06_methods_aside")
+save(
+    draw_catches(comparison, "Caught at 1% false alarms (learning months, people kept aside)"),
+    "06_methods_aside",
+)
 
 # %% [markdown]
 # *Learning months, people kept aside. The tree catches the most ordinary copycats, but it falls the most when the copycat hides behind a home

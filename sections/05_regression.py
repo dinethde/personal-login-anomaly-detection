@@ -64,7 +64,10 @@ weights = pd.Series(regression[-1].coef_[0], index=MODEL_CLUES).sort_values()
 figure, axis = plt.subplots(figsize=(7, 5))
 axis.barh(weights.index, weights, color=np.where(weights > 0, "#c0504d", "#4f81bd"))
 axis.axvline(0, color="black", linewidth=0.8)
-axis.set(xlabel="weight (clues on one scale)", title="Logistic regression: what pushes towards 'thief' (red) or 'honest' (blue)")
+axis.set(
+    xlabel="weight (clues on one scale)",
+    title="Logistic regression: what pushes towards 'thief' (red) or 'honest' (blue)",
+)
 save(figure, "05_weights")
 save(weights.sort_values(key=abs, ascending=False).round(2).to_frame("weight"), "05_weights")
 
@@ -72,9 +75,11 @@ save(weights.sort_values(key=abs, ascending=False).round(2).to_frame("weight"), 
 # *The same weights as numbers. A weight near 0 means that the clue adds nothing beyond the others.*
 
 # %%
-assert not set(training_logins["user"]) & set(aside_people) and training_logins["time"].max() < pd.Timestamp("2020-09-01")
+assert not set(training_logins["user"]) & set(aside_people)
+assert training_logins["time"].max() < pd.Timestamp("2020-09-01")
 again = train_regression(*training_data(SEED), MODEL_CLUES, STRENGTH)
 assert np.allclose(again[-1].coef_, regression[-1].coef_)  # the same seed gives the same weights
 first = train_clues[MODEL_CLUES].iloc[[0]]
-by_hand = ((first.iloc[0] - regression[0].mean_) / regression[0].scale_ * regression[-1].coef_[0]).sum() + regression[-1].intercept_[0]
+on_one_scale = (first.iloc[0] - regression[0].mean_) / regression[0].scale_
+by_hand = (on_one_scale * regression[-1].coef_[0]).sum() + regression[-1].intercept_[0]
 assert np.isclose(by_hand, regression.decision_function(first)[0])  # the score is only: scale, multiply, add up
