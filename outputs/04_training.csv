@@ -1,0 +1,4 @@
+version,clues,rounds,best_round,tune_mistake,seconds
+A,9,19,14,0.0056,22.4
+B,21,42,37,0.1446,59.8
+C,22,24,19,0.2182,34.9
