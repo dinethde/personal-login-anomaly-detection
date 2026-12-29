@@ -70,7 +70,7 @@ A person also needs a way to say "this was me". The service should give a plain 
 
 I did not measure energy. I multiplied the seconds by an assumed 10 watts for one busy core. That figure is my own, with no source, so only the rough size matters.
 
-One training is cheap, but building the system costs more. Tuning took 112 tries, 108 of them autoencoder trainings. I did not time them. At the final training times it would be about 23 minutes, or 14,000 J, which is only a rough guess because the tried networks differed in size. Earlier trial runs are not counted. Five seeds meant five trainings of each version, roughly 200 s in total, against about 38 s for one of each. The full run of the code from a fresh copy took 6 minutes 50 seconds.
+One training is cheap, but building the system costs more. Tuning took 112 tries, 108 of them autoencoder trainings. The whole run took 268 s with several trainings side by side. One after another on one core, at the final training times, it would be about 23 minutes, or 14,000 J. That is only a rough guess, because the tried networks differed in size. Earlier trial runs are not counted. Five seeds meant five trainings of each version, roughly 200 s in total, against about 38 s for one of each. The full run of the code from a fresh copy took 6 minutes 50 seconds.
 
 Settings matter as well. A wrong thread setting left idle threads spinning, and a small training took 9.0 s instead of 1.5 s, with the same loss.
 
