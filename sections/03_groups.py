@@ -178,3 +178,70 @@ assert later.any() and len(before_cut) > 0
 assert (group_from(before_cut, changed_past) == group_of(before_cut)).all()
 assert (group_from(long_past, changed_past) != group_of(long_past)).any()  # the change is big enough to be noticed
 print(f"groups match a slow recount; {len(before_cut):,} earlier logins keep their group when later ones change")
+
+
+# %% [markdown]
+# ## The group clue
+# The same ratio as the personal one, with the logins of the group in place of the logins of the user, added up over the five
+# values:
+#
+# $$g = \frac{c_{group} + m \cdot P}{N_{group} + m} \qquad\qquad \text{group ratio} = \sum_{5\ values} \ln\frac{P}{g}$$
+#
+# **Below 0:** usual among similar users. **Above 0:** less usual there than for everyone. With no past it is exactly 0.
+#
+# Each group's counts come from the normal training logins I train on, each filed under the group it had **at that moment**. Like the
+# shares for everyone, this is a fixed reference table from the training months.
+
+# %%
+fit_logins = logins[logins["part"] == "fit"]
+fit_groups = group_of(fit_logins)
+with_group = fit_logins[fit_groups >= 0].assign(peer_group=fit_groups[fit_groups >= 0])
+GROUP_SIZES = np.bincount(with_group["peer_group"], minlength=CHOSEN_K)
+GROUP_COUNTS = {column: with_group.groupby(["peer_group", column]).size() for column in VALUES}
+GROUP_CLUES = ["group_ratio"]
+
+
+def group_ratio(events, m):
+    groups = group_of(events)
+    size = np.where(groups >= 0, GROUP_SIZES[groups], 0)
+    total = np.zeros(len(events))
+    for column in VALUES:
+        wanted = pd.MultiIndex.from_arrays([groups, events[column]])
+        count = GROUP_COUNTS[column].reindex(wanted, fill_value=0).to_numpy()
+        total += blend_ratio(share_for_everyone(events, column), count, size, m)
+    return np.where(groups >= 0, total, 0.0)
+
+
+def all_clues(events, m=None):
+    """The clues of section 2 plus the group clue."""
+    m = SETTINGS["m"] if m is None else m
+    clues = build_clues(events, m)
+    clues["group_ratio"] = group_ratio(events, m)
+    return clues
+
+
+# %% [markdown]
+# ## Checks on the group clue
+
+# %%
+training_clues = all_clues(training)
+assert training_clues.index.equals(training.index)
+assert np.isfinite(training_clues.to_numpy()).all()
+assert (training_clues.loc[training_groups == -1, "group_ratio"] == 0).all()
+
+
+def slow_group_ratio(login, group, m):
+    if group < 0:
+        return 0.0
+    members = with_group[with_group["peer_group"] == group]
+    total = 0.0
+    for column in VALUES:
+        share = share_for_everyone(login.to_frame().T, column)[0]
+        total += np.log(share / (((members[column] == login[column]).sum() + m * share) / (len(members) + m)))
+    return total
+
+
+for position in np.random.default_rng(SETTINGS["seed"]).choice(len(training), 100, replace=False):
+    slow = slow_group_ratio(training.iloc[position], training_groups[position], SETTINGS["m"])
+    assert np.isclose(slow, training_clues["group_ratio"].iloc[position]), training.index[position]
+print("the group clue of 100 random logins matches a slow recount")
