@@ -1,0 +1,9 @@
+#!/bin/sh
+# main is never pushed from here. dev is pushed once, to create it; after that it only receives pull requests.
+while read -r _ _ remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main) echo "Push stopped: only the owner changes main."; exit 1 ;;
+    refs/heads/dev) case "$remote_sha" in *[!0]*) echo "Push stopped: open a pull request into dev instead."; exit 1 ;; esac ;;
+  esac
+done
+exit 0
