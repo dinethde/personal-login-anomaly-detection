@@ -58,7 +58,7 @@ display(raw.head(3))
 # |---|---|
 # | main | 10,000 random people with 10 or more honest logins in the learning months |
 # | newer | 5,000 random people with fewer, or who first appear later |
-# | theft | everybody whose account is marked as stolen in the data |
+# | theft | everybody else whose account is marked as stolen in the data |
 # | attack | random failed logins from known attack addresses. The simulated thieves are built from them |
 
 # %% [markdown]
