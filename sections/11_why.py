@@ -83,7 +83,7 @@ for why_axis, version in zip(why_axes, VERSIONS):
         why_axis.barh(bars.index, width, left=start, label=kind, edgecolor="white")
         start = start + width
     why_axis.axvline(1, color="black", linestyle=":", linewidth=1)
-    why_axis.set(title=MODEL_NAMES[version], xlabel="average score (1 = alarm point)")
+    why_axis.set(title=MODEL_NAMES[version], xlabel="average score (1 = alarm point)", xlim=(0, 1.05 * why_parts.sum(axis=1).max()))
 why_figure.suptitle(f"What the score is made of, regular users, five seeds, {PERIOD} months")
 why_figure.legend(*why_axes[0].get_legend_handles_labels(), ncols=6, loc="upper center", bbox_to_anchor=(0.5, 0), fontsize=9)
 why_figure.tight_layout()
