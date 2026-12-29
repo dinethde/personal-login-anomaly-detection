@@ -2,101 +2,97 @@
 
 ## Goal
 
-The goal is to spot account takeover, where someone logs in with a stolen password. The project does this by scoring how surprising each login is. A login is compared with three kinds of normal: what everyone does, what this user has done before, and what users with similar habits do.
+The goal is to spot account takeover, where someone logs in with a stolen password, by scoring how surprising each login is. A login is compared with three kinds of normal: what everyone does, what this user has done before, and what users with similar habits do.
 
-The question to answer is whether personal clues and group clues catch more takeovers, with fewer false alarms, than a model that only knows what is normal for everyone. A "clue" here means one input feature, such as how unusual the country is for this user. The project also asks whether the model beats the risk score of Freeman et al. (2016), an existing statistical method for scoring logins.
+The question is whether knowing the user, and then knowing similar users, catches more takeovers than knowing only everyone, at the same number of false alarms. A technique must work with login records, cope with very few confirmed takeovers, and give a score that can rank logins and explain an alarm.
 
-A useful technique must therefore work with login records, cope with very few confirmed takeovers, and give an output that can rank logins and explain an alarm. The three techniques below are judged against these needs.
+The three techniques are an autoencoder (a neural network), k-means (clustering) and logistic regression (regression). All three are module techniques. A "clue" below means one input number, such as how unusual the country is for this user. "Caught" means the share of attacks caught when about 5% of normal logins raise an alarm, for users with five or more training logins, averaged over five runs.
 
 ## 1. Autoencoder
 
-An autoencoder is a neural network trained to copy its input to its output, through an encoder and a decoder (Goodfellow et al., 2016, p. 499). A middle layer smaller than the input forces it to keep the most important features (Goodfellow et al., 2016, p. 500). When it is trained on normal records, a badly rebuilt record is treated as unusual.
+**How it works.** An autoencoder is a neural network trained to copy its input to its output, through an encoder and a decoder (Goodfellow et al., 2016, p. 499). A narrow middle layer forces it to keep the most important features (p. 500). After training on normal records, a badly copied record is treated as unusual.
 
-Fuentes et al. (2025, pp. 7-8, 10) trained autoencoders on one year of real staff activity logs from a financial institution. The inputs included login counts and failed logins. The share of real attacks caught was "close to 100%", but there were very few attacks, and the authors say this made the result less informative (p. 11). In a preprint, Nguyen and An (2026, pp. 9-10) tested a plain autoencoder on public card data. With a review budget of 1% of transactions, it caught 0.76 of the frauds, but only 0.074 of its alarms were fraud. The test set held just 22 frauds.
+**Used elsewhere.** Fuentes et al. (2025, pp. 7-8, 10-11) trained autoencoders on staff activity logs from a financial institution, with inputs such as failed logins. They caught "close to 100%" of real attacks, but say there were too few to make this informative. On public card data, Nguyen and An (2026, p. 10) caught 0.76 of frauds by checking 1% of transactions, yet only 0.074 of the alarms were fraud.
 
-The main strength is that training needs no takeover labels. A second advantage is that the error of each input helps to explain an alarm, although this may not be enough for harder cases (Fuentes et al., 2025, p. 14).
+**Input and output.** Here the input is the clues of one login. The output is a rebuilt copy. The average squared mistake is the surprise score, and the mistake on each clue shows what caused it.
 
-The main weakness is that an autoencoder can also rebuild anomalies well, so a low error does not prove that a login is safe (Bouman and Heskes, 2025, p. 1). Their evidence comes from synthetic data and digit images, not logins (pp. 6, 8). Another disadvantage is false alarms on genuine but rare behaviour (Le Borgne et al., 2022, 'Autoencoders').
+**Strengths.** Training needs no attack examples. The mistakes help to explain an alarm, although this may not be enough for harder cases (Fuentes et al., 2025, p. 14).
 
-In this project, the input is one row of numeric clues per login: shared, personal and group clues. The output is a rebuilt row. The total rebuild error is the surprise score, and the error of each clue shows what caused it.
+**Weaknesses.** It can rebuild anomalies well, so a low score does not prove that a login is safe (Bouman and Heskes, 2025, p. 1; their tests used synthetic data and digit images). Rare but genuine behaviour can raise false alarms (Le Borgne et al., 2022, 'Autoencoders').
 
-Data availability is good, because normal logins are plentiful. Time to set up is medium, since the clues must be built and scaled and the network size chosen. No source reviewed gives a training time in seconds or minutes, so this will be measured: [TO FILL: measured time to train and score the autoencoder].
+**How it did here.** I built three versions: A knows everyone, B adds this user, and C adds similar users. The answer to my question was no: by a rule fixed before training, neither B nor C beat A. On simulated naive attacks (only the password is known) C caught 0.904 against 0.473 for A. On targeted attacks (the country and device are also known) B caught only 0.069 and C 0.222, against 0.412 for A. My guess, not tested, is that the network copies clues such as "new browser" so well that a changed value adds little to the score.
 
 ## 2. K-means clustering
 
-K-means splits records into a chosen number of groups, k, by placing each record with its nearest group centre. This project uses it to form peer groups, meaning sets of users with similar login habits.
+**How it works.** K-means splits records into a chosen number of groups, k. It places each record with its nearest group centre, moves each centre to the middle of its records, and repeats.
 
-Carcillo et al. (2021, pp. 6-7, 9) used k-means to group cardholders by spending behaviour, then scored how odd each transaction was inside its group. They used 76 million real card transactions (p. 11). The gain was mixed. Adding all the cluster scores to a supervised model made it worse, while adding one improved one measure but not the precision of the top 100 alerts (pp. 13, 17). Sasikumar and Nagarajan (2026, pp. 5-6, 11) applied k-means to the same login dataset as this project, but to set risk thresholds, not to group users. Carminati et al. (2015, p. 11) support the peer-group idea for bank customers with few transactions. However, they used a different clustering method, DBSCAN, and synthetic frauds (p. 18).
+**Used elsewhere.** Carcillo et al. (2021, pp. 6-7, 9, 11) grouped cardholders by spending behaviour in 76 million real card transactions, then scored how odd each transaction was inside its group. The result was mixed: adding all the cluster scores to a supervised model made it worse, while adding one helped one measure but not the precision of the top 100 alerts (pp. 13, 17). Sasikumar and Nagarajan (2026, pp. 5-6) used k-means on the same login dataset as mine, but only to set risk thresholds. Carminati et al. (2015, p. 11) compared bank customers with few transactions with similar customers, using a different method, DBSCAN.
 
-The strengths are that k-means needs no labels, is simple to interpret and runs fast on large data (Carcillo et al., 2021, p. 7).
+**Input and output.** My input is one row per user: the share of logins on a mobile, how many countries, networks and systems were seen, and logins per week. Only earlier logins count. The output is a group number. From it I make one clue, the group ratio: how much less usual this login's values are among similar users than among everyone.
 
-Its weaknesses are that k must be set in advance and that the result can depend on the starting centres (scikit-learn developers, no date a, section 2.3.2). It always returns k groups, even when no real groups exist (Schubert, 2023, p. 1). It also works badly when inputs have very different scales or are not continuous (Schubert, 2023, p. 5). Main device type is a category, so it is an awkward input.
+**Strengths.** It needs no labels, is simple to interpret and runs fast on large data (Carcillo et al., 2021, p. 7).
 
-The input is one row per user: number of devices, countries and networks, logins per week, and main device type. The output is a group label and a distance to the group centre. The label is used to give each login a group clue: how odd it is for that user's group.
+**Weaknesses.** k must be set in advance and the result can depend on the starting centres (scikit-learn developers, no date a, section 2.3.2). It returns k groups even when no real groups exist (Schubert, 2023, p. 1), and suits inputs that are continuous and similar in scale (p. 5).
 
-Data availability is good, but users with few logins give weak evidence of their habits. Time to set up is low. The plan chooses k with the elbow and silhouette methods. Schubert (2023, pp. 1, 3) argues against the elbow and shows that silhouette can mislead, so each group will also be described in plain words to see whether it makes sense. Time to produce results is [TO FILL: measured time to run k-means].
+**How it did here.** It learned from 19,646 user profiles. The Calinski-Harabasz score (how well separated the groups are) picked k = 7, but only narrowly over 6. A second score, the silhouette, clearly preferred 2. So I treat the groups as a rough summary. Version C caught more than B on average on all three simulated attack types, but not by enough to pass my rule. K-means gives no takeover score itself, so it supports a scoring model and cannot replace one.
 
 ## 3. Logistic regression
 
-Logistic regression is a supervised technique, so it learns from records already labelled as takeover or normal. It gives each input a weight and combines them into a probability, which a threshold turns into a yes or no (scikit-learn developers, no date b, 'Logistic regression').
+**How it works.** Logistic regression is supervised: it learns from records labelled as attack or normal. It gives each input a weight, adds them up and turns the total into a probability (scikit-learn developers, no date b, 'Logistic regression').
 
-Freeman et al. (2016, p. 11) give the closest example, using LinkedIn logins. Their score without labels reached an AUC of 0.913 and caught 75% of takeovers when 10% of genuine logins were wrongly flagged. AUC measures how well a score ranks attacks above normal logins, where 1 is perfect. Weighting the same features with logistic regression, trained on labelled takeovers, raised these results to 0.955 and 89%. Rare fraud can undo this advantage. In Manorom et al. (2024, pp. 3-4), logistic regression reached 99.82% accuracy but caught no fraud. Only 27 of their 19,964 transactions were fraud.
+**Used elsewhere.** On LinkedIn logins, Freeman et al. (2016, p. 11) found that a score without labels caught 75% of real takeovers when 10% of genuine logins were wrongly flagged. Weighting the same features with logistic regression, trained on labelled takeovers, raised this to 89%. Rare fraud can undo such gains: Manorom et al. (2024, pp. 3-4) reached 99.82% accuracy but caught no fraud, with only 27 frauds in 19,964 transactions.
 
-Its strengths are speed, simplicity and a clear output. In one test on simulated card data, training on 67,240 transactions took 1.57 seconds (Le Borgne et al., 2022, 'Baseline fraud detection system').
+**Input and output.** My input is the clues of version C plus a label. The labels are normal training logins and attacks that I simulated in the training months. The output is a score for each login, which can be turned into a probability.
 
-Its main weakness here is the need for labels. LinkedIn's came from a team that investigated takeover reports by hand (Freeman et al., 2016, p. 8). It can also "sharply underestimate the probability of rare events" (King and Zeng, 2001, p. 137). As a linear model, it may miss patterns that depend on several clues together. On the same simulated card data, random forest had better average precision, 0.658 against 0.606 (Le Borgne et al., 2022, 'Baseline fraud detection system').
+**Strengths.** It is simple and quick to train. Its total is a sum, so the push from each clue can be listed.
 
-In this project, the input would be the same numeric clues as the autoencoder, plus a takeover label for each training login. The output is a takeover probability for each login.
+**Weaknesses.** It needs attack examples. LinkedIn's came from a team that investigated reports by hand (Freeman et al., 2016, p. 8). My data file has only 141 marked takeovers. It can also "sharply underestimate the probability of rare events" (King and Zeng, 2001, p. 137). As a linear model it may miss patterns that depend on several clues together; on simulated card data, random forest had better average precision (Le Borgne et al., 2022, 'Baseline fraud detection system').
 
-Data availability is poor. The original data held only 87 identified takeovers among 12.5 million successful logins (Wiefling et al., 2022, p. 7). The number in the project sample is [TO FILL: count of takeover rows]. Time to set up is low once the clues and labels exist. Training should take seconds, but the published time comes from different data and a different machine: [TO FILL: measured time to train logistic regression]. It is therefore discussed here and used only as a quick baseline.
+**How it did here.** It caught 0.991 of naive, 0.734 of VPN (password and country known) and 0.664 of targeted simulated attacks, more than every autoencoder version on each. This comparison is not fair: it had seen attacks built like the test attacks. On the 34 marked takeovers in the test months it caught 0.559, while C averaged 0.576. That is too few cases to separate them. One clue with no model, how unusual the network is for this user, caught 0.991, 0.696 and 0.675, but only 0.235 of the marked takeovers.
 
 ## Comparison
 
-The set-up ratings (low or medium) and the expected order of run times are the project's own judgement, because no source reviewed gives a set-up time or compares all three run times. Run times will be measured on the project's own machine.
+The set-up ratings are my own judgement. Times are the middle of five runs on one processor core. Catch rates for simulated attacks are listed as naive / VPN / targeted.
+
+*Table 1. The three techniques compared.*
 
 | | Autoencoder | K-means clustering | Logistic regression |
 |---|---|---|---|
-| **Data availability** | Good: needs normal logins only | Good: needs no labels, but users with few logins give weak evidence | Poor: needs labelled takeovers, and the original data had only 87 |
-| **Time to set up** | Medium | Low | Low, once the clues and labels exist |
-| **Time to produce results** | Expected longest, as it trains over many passes. [TO FILL: measured time] | Expected short: "one of the fastest clustering methods" (Schubert, 2023, p. 1). [TO FILL: measured time] | Expected seconds, based on the published test above. [TO FILL: measured time] |
-| **Output** | Surprise score, plus an error for each clue | Group label and distance to the group centre | Takeover probability |
-| **Main strength** | Learns normal behaviour without takeover labels | Simple, fast way to find users with similar habits | Quick, with a clear output |
-| **Main weakness** | Can rebuild some anomalies well and miss them | Always returns k groups, even if none are real | Needs labelled takeovers, and can underestimate rare events |
-| **Role in this project** | Built: main model | Built: peer groups and the group clue | Discussed: quick baseline |
+| **Input** | Clues of one login | Habits of one user | Clues of one login, plus a label |
+| **Data availability** | Good: trains on normal logins | Good: no labels, but users with few logins give weak evidence | Weak: needs attack examples; I had to simulate them |
+| **Time to set up** | Medium: clues, scaling, network size | Low to medium: profile and choice of k | Low once clues exist, but the examples must be made |
+| **Time to train** | 10.8 to 17.9 s by version | 0.055 s (chosen k only) | 0.134 s |
+| **Time to score 55,081 logins** | 0.0041 s (version C) | 0.0018 s | 0.0017 s |
+| **Output** | Surprise score and a mistake per clue | Group number | Attack score or probability |
+| **Main strength** | No attack examples in training | Finds users with similar habits | Quick, caught most simulated attacks |
+| **Main weakness** | Can copy attacks well | Groups may not be real | Only shown the attacks it is given |
+| **Caught, simulated** | C: 0.904 / 0.419 / 0.222 | No score of its own | 0.991 / 0.734 / 0.664 |
+| **Caught, marked takeovers** | C: 0.576 | No score of its own | 0.559 |
 
-The comparison shows that the techniques do different jobs. The autoencoder and logistic regression both score logins, so they are direct alternatives. K-means groups users, so it supports the scoring model and does not replace it.
+The scoring times assume the clues are ready. Making them for the same logins took another 0.396 s.
 
 ## Choice for Part C
 
-**Chosen technique.** The autoencoder is chosen as the main model, with k-means supplying the peer groups. Both are module techniques. There are three reasons:
+**Chosen technique.** I implement the autoencoder, with k-means supplying the peer groups in version C. I chose it before any model was trained, for two reasons. First, it trains without attack examples, and a real service has very few. Second, it gives a reason for each alarm. It also let me add user and group knowledge step by step, a comparison that Carcillo et al. (2021, pp. 5-6) had already made on card fraud.
 
-1. **Data.** The 87 takeovers in the original data are too few to train a supervised model with confidence. The autoencoder learns from normal logins, and k-means needs no labels.
-2. **Output.** The autoencoder gives an error for each clue. An alarm can then be explained, for example as "new country and new network". K-means alone gives no direct takeover score.
-3. **Fit with the question.** The same model can be trained with shared clues only (version A), then with personal clues added (B), then with group clues added (C). This shows what each kind of clue contributes. Carcillo et al. (2021, pp. 5-6) made a similar comparison on card fraud, so the comparison itself is not new. The project applies it to public login data, with one label-free model.
+**What the results say about that choice.** It was not the best detector. All three versions caught fewer simulated attacks of each type, on average, than logistic regression or the network clue alone. Part of logistic regression's lead may come from having seen similar attacks, but the network clue learned from none. The first reason is also weaker than it looks: training uses no attacks, but I used simulated ones to choose the network size and learning rate. The second is not unique, because logistic regression can list what pushed its score.
 
-The cost is a longer set-up than logistic regression.
+I keep the autoencoder as the technique studied here, but I would not recommend it over the simpler scores on this evidence. If a service had good examples of the attacks it fears, logistic regression would be my first choice. These results come from artificial data and simulated attacks, so they may not hold for a live service.
 
-**Making categories usable.** Wiefling et al. (2022, p. 5) tested machine learning outlier detection on part of their login data and rejected it for four reasons. This is a direct argument against the chosen approach, so the design has to respond to it.
+**Making categories usable.** Wiefling et al. (2022, p. 5) rejected machine learning outlier detection on part of their login data for four reasons, so my design has to answer them. For each value, such as a browser, I take its share among everyone divided by its share for this user, an idea from Freeman et al. (2016, p. 3). I blend the user's share with everyone's share using the m-estimate (Zadrozny and Elkan, 2001, p. 2), with m = 2, my own choice. A never-used value then scores high however rare it is for others.
 
-Values such as browser and country are categories with no order. The project turns each one into a ratio based on Freeman et al. (2016, p. 3): how common the value is for everyone, divided by how common it is for this user. A high ratio means that the value is much more common among everyone than it is for this user. A value the user has never used gets a small smoothed probability instead of zero (Freeman et al., 2016, p. 4). The autoencoder then receives numbers with a meaningful order. The ratio has a limit: a new value that is also rare for everyone can still get a low ratio. The shared clues and the new-for-this-user flags are kept beside it for this reason.
+*Table 2. Reasons for rejecting outlier detection, and my answer.*
 
-| Reason for rejection (Wiefling et al., 2022, p. 5) | Response in this design | Answered? |
+| Reason (Wiefling et al., 2022, p. 5) | My answer | Answered? |
 |---|---|---|
-| Features are categories, and one-hot encoding (a yes/no column for each value) was also inaccurate | Ratios replace the raw categories in the personal clues | Largely, but a ratio does not show which value was used, and it can be low for a new, rare value |
-| Too little data for the average user, while models without the user's own history missed most outliers | One model is trained on all users, but the personal clues already compare each login with that user's past | Partly: version A has no personal clues, so it may repeat this problem, and a ratio built from very few logins is still uncertain |
-| No link between global and personal frequencies | Each ratio directly compares the two | Yes, by design |
-| Retraining at each login was slow | One shared model is not retrained at each login; only the user's counts change | Partly: scoring time must be measured, and the model will still need retraining as habits change |
+| Features are categories, and one-hot encoding (a yes/no column per value) was inaccurate | Each value becomes a number | Partly: the number does not say which value it was |
+| Too little data for the average user | One model is trained on all users, and short histories are blended with everyone | Partly: version B still did badly on targeted attacks |
+| No link between global and personal frequencies | Each ratio compares the two directly | Yes, by design |
+| Retraining at each login was slow | One shared model; only the user's counts change | Partly: scoring is fast, but habits change and I did not test retraining |
 
-These are design arguments, not results. Part C must test whether the ratios work in practice.
+## An extra rival: the Freeman score
 
-**What could go wrong, and how it is checked.**
-
-- **Takeovers may be rebuilt well.** Results are reported separately for four attacker types. Three are simulated, and the fourth uses the takeover rows in the dataset. Simple tests also check that normal logins rebuild better than shuffled ones, and that a naive attacker ranks above a normal login.
-- **Genuine but rare logins may raise alarms.** The project measures the catch rate at 5% false alarms, and how often real users would be asked for an extra check.
-- **Group clues may add nothing.** That group clues help new users most is this project's hypothesis, not a published finding. Carcillo et al. (2021, p. 10) kept only cards with at least 10 training transactions, so their study cannot support it. Freeman et al. (2016, p. 12) found that compromised accounts with fewer than eight past logins were only slightly less likely to be caught, so any gain may be small. Versions B and C are compared for new and long-time users separately.
-- **The data may not reflect live logins.** The released dataset is a synthesised copy that "resembles the statistical properties" of the original (Wiefling et al., 2022, p. 4). Results will show how the method behaves on this data, not how it would perform in a live service.
-
-**Why the Freeman score is added.** The Freeman score is not a module technique. The coursework brief (pp. 2-3) allows other techniques as additions if they are justified. It has two uses here. First, it is an industry-style baseline: Wiefling et al. (2022, p. 6) report that Google, Amazon and LinkedIn used this kind of model and "probably still use it in some form". Its label-free version is the closest comparison, because the autoencoder also trains without takeover labels. However, LinkedIn's version also used reputation scores for IP addresses and user agents (Freeman et al., 2016, p. 9), so its published results are not a target here. [TO FILL: how the baseline sets these attack terms]. Second, it is the source of the ratios. It is not the project's main technique. If the autoencoder does not beat it, the simpler score would be the better choice, and the report will say so.
+The Freeman score is not a module technique and is not one of my three. I added it because it is a known login risk score that needs no attack labels: Wiefling et al. (2022, p. 6) report that Google, Amazon and LinkedIn used this kind of model and "probably still use it in some form". My version is weaker than LinkedIn's, which also used reputation scores for addresses and browsers (Freeman et al., 2016, p. 9). I have no such data, so I treat those attack terms as equal for every login. I also left out how often each user logs in. It caught 0.028 / 0.197 / 0.002 of the simulated attacks and none of the marked takeovers. Of versions B and C, only C beat it by my rule. This says nothing about LinkedIn's full system.
 
 ## References (Part B)
 
@@ -117,6 +113,7 @@ Page numbers for Bouman and Heskes, Carcillo et al., Carminati et al., Fuentes e
 - scikit-learn developers (no date a) 'Clustering', *scikit-learn documentation*. Available at: https://scikit-learn.org/stable/modules/clustering.html (Accessed: 28 December 2026).
 - scikit-learn developers (no date b) 'Linear Models', *scikit-learn documentation*. Available at: https://scikit-learn.org/stable/modules/linear_model.html (Accessed: 28 December 2026).
 - Wiefling, S., Jørgensen, P.R., Thunem, S. and Lo Iacono, L. (2022) 'Pump Up Password Security! Evaluating and Enhancing Risk-Based Authentication on a Real-World Large-Scale Online Service', *ACM Transactions on Privacy and Security*, 26(1), Article 6, pp. 1-35. doi: 10.1145/3546069.
+- Zadrozny, B. and Elkan, C. (2001) 'Obtaining calibrated probability estimates from decision trees and naive Bayesian classifiers', *Proceedings of the 18th International Conference on Machine Learning*, pp. 609-616. Available at: https://cseweb.ucsd.edu/~elkan/calibrated.pdf (Accessed: 29 December 2026).
 
 <!--
 References with details not confirmed at the source (from sources.md). Check before submitting.
@@ -127,5 +124,4 @@ References with details not confirmed at the source (from sources.md). Check bef
 - Schubert (2023): volume, issue, pages and DOI come from search results only.
 - scikit-learn developers (no date a, b): documentation version not identified.
 - Nguyen and An (2026) and Bouman and Heskes (2025): preprints.
-The coursework brief is named in the text but has no entry, because sources.md gives none.
 -->
