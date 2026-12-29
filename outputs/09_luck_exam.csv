@@ -1,0 +1,6 @@
+,low,middle,high
+"network score, new",0.488,0.508,0.526
+logistic regression,0.514,0.542,0.565
+decision tree,0.549,0.57,0.59
+logistic regression minus rival,0.02,0.035,0.046
+logistic regression minus tree,-0.047,-0.028,-0.012
