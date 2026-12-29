@@ -171,3 +171,83 @@ toy_scores = np.concatenate([np.arange(1, 101), np.arange(1, 101) / 10])
 toy_past = np.repeat([0, 20], 100)
 toy_alarms = raises_alarm(toy_scores, toy_past, alarm_lines(toy_scores, toy_past))
 assert toy_alarms[:100].sum() == 5 and toy_alarms[100:].sum() == 5  # each kind gets its own 5%
+
+# %% [markdown]
+# ## One training of each version
+# The clues are worked out once and then split by the part each user belongs to. Below is one seed; the results section repeats
+# the training with all five.
+
+# %%
+import time
+
+shown_seed = SETTINGS["seeds"][0]
+kept = logins[logins["part"] != ""]
+kept_clues = all_clues(kept)
+clues_fit, clues_tune, clues_alarm = (kept_clues[kept["part"] == part] for part in ("fit", "tune", "alarm"))
+
+autoencoders, summary = {}, []
+for version in VERSIONS:
+    started = time.perf_counter()
+    model = train_version(version, clues_fit, clues_tune, shown_seed)
+    seconds = time.perf_counter() - started
+    autoencoders[version] = model
+    best = model.history["tune"].idxmin()
+    summary.append({"version": version, "clues": len(model.columns), "rounds": len(model.history), "best_round": best,
+                    "tune_mistake": round(model.history.loc[best, "tune"], 4), "seconds": round(seconds, 1)})
+save_table(pd.DataFrame(summary).set_index("version"), "04_training")
+
+# %% [markdown]
+# **Training curves.** Both lines should fall and then level off. The dotted line marks the round that was kept. The mistakes of
+# two versions cannot be compared, because they copy different numbers of clues.
+
+# %%
+figure, panels = plt.subplots(1, len(VERSIONS), figsize=(12, 3.2))
+for panel, (version, model) in zip(panels, autoencoders.items()):
+    panel.plot(model.history.index, model.history["fit"], label="fit logins (learned from)")
+    panel.plot(model.history.index, model.history["tune"], label="tune logins (not learned from)")
+    panel.axvline(model.history["tune"].idxmin(), color="grey", linestyle=":", label="kept round")
+    panel.set(title=f"Version {version}", xlabel="round", ylabel="average squared mistake", yscale="log")
+panels[0].legend(fontsize=8)
+figure.tight_layout()
+save_chart(figure, "04_training_curves")
+
+# %% [markdown]
+# ## Has it learned how clues go together?
+# I take the normal "tune" logins and shuffle every clue column on its own. Each value is still a real one, but the values in one
+# row no longer belong together. A network that has learned the connections must copy the real rows better than the shuffled
+# ones. These shuffled rows are made up, for this check only.
+
+
+# %%
+def shuffle_each_column(clues, seed):
+    draw = np.random.default_rng(seed)
+    return pd.DataFrame({name: draw.permutation(clues[name].to_numpy()) for name in clues.columns}, index=clues.index)
+
+
+shuffled_tune = shuffle_each_column(clues_tune, shown_seed)
+rebuilt = pd.DataFrame(
+    {version: {"real logins": model.score(clues_tune).mean(), "shuffled logins": model.score(shuffled_tune).mean()}
+     for version, model in autoencoders.items()}
+).T.rename_axis("version")
+rebuilt["times_worse"] = rebuilt["shuffled logins"] / rebuilt["real logins"]
+save_table(rebuilt.round(3), "04_real_against_shuffled")
+assert (rebuilt["real logins"] < rebuilt["shuffled logins"]).all()
+
+# %% [markdown]
+# ## Where the alarm lines are
+# The last two columns show the share of the "alarm" logins above their line. It is close to 5% because the lines were set on
+# these very logins. On later months it will differ.
+
+# %%
+ae_lines, ae_alarms, line_table = {}, {}, {}
+past_alarm = clues_alarm["past_logins"]
+short_alarm = past_alarm < SETTINGS["short_past_below"]
+for version, model in autoencoders.items():
+    scores = model.score(clues_alarm)
+    ae_lines[version] = alarm_lines(scores, past_alarm)
+    ae_alarms[version] = raises_alarm(scores, past_alarm, ae_lines[version])
+    line_table[version] = {
+        "line_short": ae_lines[version]["short"], "line_long": ae_lines[version]["long"],
+        "share_short": ae_alarms[version][short_alarm].mean(), "share_long": ae_alarms[version][~short_alarm].mean()}
+save_table(pd.DataFrame(line_table).T.rename_axis("version").round(3), "04_alarm_lines")
+print(f"'alarm' logins: {short_alarm.sum():,} with a short history, {(~short_alarm).sum():,} with a long one")
