@@ -140,3 +140,34 @@ two_rounds = {**SETTINGS["autoencoder"], "max_rounds": 2}
 first_try, second_try = (train_version("B", few_fit, few_tune, 1, two_rounds).score(few_tune) for _ in range(2))
 assert np.array_equal(first_try, second_try)
 print("the same seed gives the same scores")
+
+# %% [markdown]
+# ## Two alarm lines
+# A score needs a line above which it raises an alarm. I set it on the "alarm" logins: normal logins of users that the network
+# neither learned from nor used to stop. The line is the score that 5% of them go above, so it costs about 5% false alarms.
+# Fuentes et al. (2025, p. 9) set theirs in a similar way.
+#
+# There are **two lines**, one for users with fewer than 8 earlier logins and one for 8 or more. With little history the personal
+# clues can say little, so the two kinds of login score differently. With one shared line, one kind would get more than its
+# share of false alarms. No test login is used here.
+
+
+# %%
+def alarm_lines(scores, past_logins):
+    """The score that the allowed share of normal logins goes above, for short and for long histories."""
+    short = np.asarray(past_logins) < SETTINGS["short_past_below"]
+    keep_quiet = 1 - SETTINGS["false_alarms"]
+    scores = np.asarray(scores)
+    return {"short": np.quantile(scores[short], keep_quiet), "long": np.quantile(scores[~short], keep_quiet)}
+
+
+def raises_alarm(scores, past_logins, lines):
+    short = np.asarray(past_logins) < SETTINGS["short_past_below"]
+    return np.asarray(scores) > np.where(short, lines["short"], lines["long"])
+
+
+# Made-up scores: 100 short histories scoring 1 to 100, and 100 long ones scoring ten times lower.
+toy_scores = np.concatenate([np.arange(1, 101), np.arange(1, 101) / 10])
+toy_past = np.repeat([0, 20], 100)
+toy_alarms = raises_alarm(toy_scores, toy_past, alarm_lines(toy_scores, toy_past))
+assert toy_alarms[:100].sum() == 5 and toy_alarms[100:].sum() == 5  # each kind gets its own 5%
