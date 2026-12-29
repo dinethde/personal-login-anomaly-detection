@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# One folder per working branch when several agents work at once
+.worktrees/
