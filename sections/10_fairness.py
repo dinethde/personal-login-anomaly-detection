@@ -207,3 +207,14 @@ fair_figure.suptitle(f"False alarms by group, two alarm lines ({WHERE}). Under e
 fair_figure.legend(*fair_axes[0, 0].get_legend_handles_labels(), ncols=3, loc="upper center", bbox_to_anchor=(0.5, 0))
 fair_figure.tight_layout()
 save_chart(fair_figure, f"10_false_alarms_{PERIOD}")
+
+# %% [markdown]
+# **What the test months showed**, in this one training of each model:
+#
+# * **Country.** Logins from outside the main country raised a false alarm more often than logins from it, in all three versions
+#   and under both ways of drawing the line. The gap was smallest in version C, but it did not go away.
+# * **Device.** Tablet logins raised one more often than desktop logins, again in all six cases.
+# * **History.** No version treated all lengths of past alike, and which length was asked most differed between the versions.
+#   With the two lines, version B asked first logins far more often than the others did.
+# * **Single countries.** The very large worst-against-best figures by name come from dividing by a share close to zero in a
+#   small group. They should not be quoted as sizes.
