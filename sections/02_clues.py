@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 2. Turning a login into clues
 #
-# A model needs numbers. "Norway" is not a number, but "83% of logins come from Norway" is. This section turns every login into
+# A model needs numbers. "Norway" is not a number, but "80% of logins come from Norway" is. This section turns every login into
 # clues of two kinds.
 #
 # * **Shared clues** ask: how rare is this for *everyone*?
@@ -169,13 +169,13 @@ print("the clues of 200 random logins match a slow recount")
 
 # %% [markdown]
 # **Do the personal clues say anything?** The table shows how often each value is new for the user, for normal training logins and
-# for the real takeovers of the training months. Both rows leave out logins without a past, where nothing can be new.
+# for the marked takeovers of the training months. Both rows leave out logins without a past, where nothing can be new.
 
 # %%
 takeovers_training = logins[logins["takeover"] & (logins["period"] == "train")]
 clues_takeovers = build_clues(takeovers_training)
 flags = [f"new_{c}" for c in VALUES]
-with_past = {"normal logins": clues_training[~no_past], "real takeovers": clues_takeovers[clues_takeovers["past_logins"] > 0]}
+with_past = {"normal logins": clues_training[~no_past], "marked takeovers": clues_takeovers[clues_takeovers["past_logins"] > 0]}
 new_values = pd.DataFrame({name: table[flags].mean() for name, table in with_past.items()}).T.round(3)
 new_values.insert(0, "logins", [len(table) for table in with_past.values()])
 save_table(new_values, "02_new_values")

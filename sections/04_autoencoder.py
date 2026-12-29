@@ -174,8 +174,8 @@ assert toy_alarms[:100].sum() == 5 and toy_alarms[100:].sum() == 5  # each kind 
 
 # %% [markdown]
 # ## One training of each version
-# The clues are worked out once and then split by the part each user belongs to. Below is one seed; the results section repeats
-# the training with all five.
+# The clues are worked out once and then split by the part each user belongs to. Below is one seed; section 9 repeats the
+# training with all five.
 
 # %%
 import time

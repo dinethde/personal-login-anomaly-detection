@@ -14,9 +14,9 @@ MODEL_NAMES = {
     "A": "A: everyone", "B": "B: + this user", "C": "C: + similar users",
     "freeman": "Freeman score", "logistic": "Logistic regression", "network": "One clue: network ratio",
 }
-ATTACK_NAMES = {**NAMES, "takeover": "real takeovers"}
+ATTACK_NAMES = {**NAMES, "takeover": "marked takeovers"}
 PERIOD = "test" if OPEN_TEST else "train"
-WHERE = "test months" if OPEN_TEST else "training months, users kept aside"
+WHERE = "test months, one seed" if OPEN_TEST else "training months, users kept aside, one seed"
 
 
 def alarm_point(normal_scores, false_alarms=0.05, weights=None):
@@ -51,6 +51,9 @@ assert alarm_point(np.array([1, 2]), 0.05, weights=[1, 99]) == 2  # a heavy logi
 # ## What is judged
 # Until the settings are locked, this section uses logins of the training months from users the models never learned from. The
 # final run uses the test months.
+#
+# **All of this section is one training of each model.** Another seed can give quite different numbers, so nothing is decided here.
+# Section 9 repeats it with five seeds.
 
 
 # %%
@@ -89,7 +92,7 @@ def judge(seed, trained=None):
     models = train_all(seed, trained)
     victims = None if OPEN_TEST else users_of("alarm")  # before the test: only users that no model learned from
     events = {"normal": judged_logins(), **{kind: make_attacks(kind, PERIOD, seed, victims) for kind in KINDS},
-              "takeover": real_takeovers(PERIOD)}
+              "takeover": marked_takeovers(PERIOD)}
     scored = {}
     for name, rows in events.items():
         clues = all_clues(rows)
@@ -118,21 +121,21 @@ def catch_table(scored, everyone=False):
 
 
 main_table = catch_table(scored)
-save_table(main_table.round(3), "07_catch_rate")
+save_table(main_table.round(3), f"07_catch_rate_{PERIOD}")
 
 figure, axis = plt.subplots(figsize=(10, 4))
 main_table.T.plot.bar(ax=axis, rot=0, width=0.8)
 axis.axhline(SETTINGS["false_alarms"], color="black", linestyle=":", linewidth=1)
 axis.set(ylabel="share of attacks caught", ylim=(0, 1), title=f"Attacks caught when 5% of normal logins raise an alarm ({WHERE})")
 axis.legend(fontsize=8, ncols=3, loc="upper center", bbox_to_anchor=(0.5, -0.12))
-save_chart(figure, "07_catch_rate")
+save_chart(figure, f"07_catch_rate_{PERIOD}")
 
 # %% [markdown]
 # **For all users.** The same table, with the 5% counted on regular and short users weighed by their size in the full file. Many
 # of those logins are a user's first or second, where nobody's habits are known.
 
 # %%
-save_table(catch_table(scored, everyone=True).round(3), "07_catch_rate_all_users")
+save_table(catch_table(scored, everyone=True).round(3), f"07_catch_rate_all_users_{PERIOD}")
 
 # %% [markdown]
 # ## More than one line: precision and recall
@@ -164,8 +167,8 @@ for axis, kind in zip(axes, KINDS):
     axis.set(title=ATTACK_NAMES[kind], xlabel="recall: attacks caught")
 axes[0].set_ylabel("precision: alarms that are right")
 figure.legend(*axes[0].get_legend_handles_labels(), fontsize=8, ncols=6, loc="upper center", bbox_to_anchor=(0.5, 0))
-save_chart(figure, "07_precision_recall")
-save_table(pd.DataFrame(areas).T.rename_axis("area under the curve (PR-AUC)").round(3), "07_pr_auc")
+save_chart(figure, f"07_precision_recall_{PERIOD}")
+save_table(pd.DataFrame(areas).T.rename_axis("area under the curve (PR-AUC)").round(3), f"07_pr_auc_{PERIOD}")
 
 # %% [markdown]
 # ## Does a longer past help?
@@ -190,11 +193,12 @@ def by_past(scored, model):
 
 for model in ("A", "B", "C"):
     print(MODEL_NAMES[model])
-    save_table(by_past(scored, model), f"07_by_past_{model}")
+    save_table(by_past(scored, model), f"07_by_past_{model}_{PERIOD}")
 
 # %% [markdown]
-# ## The real takeovers
-# There are few of them, so I show counts and not only shares. Most come from one country, Romania, so the table also leaves it out.
+# ## The marked takeovers
+# These are the takeovers the data marks. I did not simulate them, but the data itself is artificial (section 1). There are few of
+# them, so I show counts and not only shares. Most come from one country, Romania, so the table also leaves it out.
 
 # %%
 def takeover_counts(scored):
@@ -206,10 +210,10 @@ def takeover_counts(scored):
     for model, label in MODEL_NAMES.items():
         caught = taken[f"score_{model}"] > alarm_point(normal[f"score_{model}"], SETTINGS["false_alarms"])
         table[label] = {part: f"{caught[rows].sum()} of {np.sum(rows)}" for part, rows in parts.items()}
-    return pd.DataFrame(table).T.rename_axis("real takeovers caught")
+    return pd.DataFrame(table).T.rename_axis("marked takeovers caught")
 
 
-save_table(takeover_counts(scored), "07_real_takeovers")
+save_table(takeover_counts(scored), f"07_marked_takeovers_{PERIOD}")
 
 # %% [markdown]
 # ## The two alarm lines, as a real service would use them
@@ -235,7 +239,7 @@ def alarm_lines_in_use(models, scored):
     return pd.DataFrame(table).round(3)
 
 
-save_table(alarm_lines_in_use(models, scored), "07_alarm_lines")
+save_table(alarm_lines_in_use(models, scored), f"07_alarm_lines_{PERIOD}")
 
 # %% [markdown]
 # ## Why did it raise an alarm?
@@ -252,4 +256,4 @@ def top_reasons(models, scored, version="C"):
     return pd.DataFrame(reasons).fillna(0).sort_values("targeted (simulated)", ascending=False).head(10).rename_axis("worst clue")
 
 
-save_table(top_reasons(models, scored).round(2), "07_reasons")
+save_table(top_reasons(models, scored).round(2), f"07_reasons_{PERIOD}")

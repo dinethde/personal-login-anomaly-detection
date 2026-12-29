@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 5. Simulated attackers
 #
-# The data marks very few real takeovers, too few to compare models on. So I build **simulated** attacks. Each one starts from a
+# The data marks very few takeovers, too few to compare models on. So I build **simulated** attacks. Each one starts from a
 # real failed login from a known attack address, and is given a victim and a moment. The three types differ in what the
 # attacker knows (the idea of Wiefling et al., 2022).
 #
@@ -144,19 +144,19 @@ assert build_clues(training).equals(clues_training)
 print("the simulated attacks pass their checks")
 
 # %% [markdown]
-# ## Real takeovers, kept apart
-# The fourth type, "very targeted", is **not simulated**: these are the takeovers marked in the data. They are never put in one
+# ## Marked takeovers, kept apart
+# The fourth type, "very targeted", is **not simulated by me**: these are the takeovers marked in the data. They are never put in one
 # number with the simulated attacks.
 
 # %%
-def real_takeovers(period):
+def marked_takeovers(period):
     """The marked takeovers of a period, in the same columns as the simulated attacks."""
     rows = logins[logins["takeover"] & (logins["period"] == period)]
     return rows[["time", "user", *VALUES]].assign(attacker="very targeted").reset_index(drop=True)
 
 
-assert len(real_takeovers("train")) == len(takeovers_training)
-print(f"real takeovers in the training months (not simulated): {len(real_takeovers('train'))}")
+assert len(marked_takeovers("train")) == len(takeovers_training)
+print(f"marked takeovers in the training months (not simulated by me): {len(marked_takeovers('train'))}")
 
 # %% [markdown]
 # ## What the simulated attackers look like

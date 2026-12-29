@@ -16,7 +16,8 @@
 # * **How likely an attack is from each value.** They filled this with a reputation system that knows abusive addresses. I have none,
 #   so I treat it as equal for every login.
 # * **How likely each user is to be attacked.** Equal for all users, which they also call reasonable.
-# * **How often each user logs in.** I left this out. In the training months it caught fewer simulated attacks with it than without.
+# * **How often each user logs in.** I left this out. In the training months, adding it caught fewer naive and VPN attacks and no
+#   more targeted ones.
 
 # %%
 FREEMAN_M = 2  # Freeman's assumed number of unseen values; not the same thing as the m of my own blend

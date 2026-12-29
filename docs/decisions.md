@@ -89,7 +89,7 @@ rows from the test months. One attack of each type for every 100 normal logins o
 
 - **Victim:** a random regular user with at least one earlier login. Attacks that train or tune a model use only users of that part. For VPN and targeted, one whose usual country is the main country.
 - **Time:** a random moment after one of the victim's normal logins, inside the same months.
-- Real takeovers and simulated attacks are never mixed into one number. Takeovers are shown as counts, split by length of the
+- Marked takeovers and simulated attacks are never mixed into one number. Takeovers are shown as counts, split by length of the
   past, and with and without Romania, where 79 of the 141 come from.
 
 ## How I judge it
