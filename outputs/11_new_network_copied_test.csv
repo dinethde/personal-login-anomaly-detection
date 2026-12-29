@@ -1,0 +1,11 @@
+version,seed,attacks,goes in,comes out
+B: + this user,1,330,3.56,3.71
+C: + similar users,1,330,3.56,3.63
+B: + this user,2,333,3.56,3.83
+C: + similar users,2,333,3.56,3.24
+B: + this user,3,331,3.56,3.65
+C: + similar users,3,331,3.56,3.26
+B: + this user,4,349,3.56,3.44
+C: + similar users,4,349,3.56,3.41
+B: + this user,5,340,3.56,3.74
+C: + similar users,5,340,3.56,3.78

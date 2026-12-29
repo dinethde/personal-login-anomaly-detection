@@ -1,0 +1,10 @@
+version,logins,network,country,"browser, system, device",time of login,"length of past, burst",similar users,total
+A: everyone,"normal, no alarm",0.07,0.0,0.05,0.22,,,0.35
+A: everyone,"normal, false alarm",0.43,0.04,0.32,0.7,,,1.49
+A: everyone,targeted (simulated),0.6,0.01,0.07,0.38,,,1.05
+B: + this user,"normal, no alarm",0.02,0.02,0.09,0.07,0.02,,0.23
+B: + this user,"normal, false alarm",0.11,0.08,1.15,0.12,0.25,,1.7
+B: + this user,targeted (simulated),0.18,0.03,0.04,0.13,0.03,,0.4
+C: + similar users,"normal, no alarm",0.03,0.01,0.07,0.15,0.05,0.01,0.33
+C: + similar users,"normal, false alarm",0.13,0.04,0.79,0.23,0.32,0.12,1.63
+C: + similar users,targeted (simulated),0.14,0.02,0.14,0.23,0.07,0.13,0.72

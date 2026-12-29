@@ -139,3 +139,7 @@ and why, in plain words. Do not import one section from another.
 
 `events` is any table with `time`, `user` and the five values. **The test months stay closed:** unless `OPEN_TEST` is True, no section
 scores a login or attack with `period == "test"`. Building clues for tests on training logins is fine.
+
+## Added after the test months were opened (29 December 2026)
+Section 11 looks inside the finished models to explain the result. It changes no setting, model or verdict. The success rule and
+all earlier decisions stay as they were.
