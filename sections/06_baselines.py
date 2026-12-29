@@ -72,3 +72,48 @@ print("the Freeman score of 200 random training logins matches a slow recount")
 # * **No earlier login.** Every $s$ is $1/M$, so the score is the sum of $\ln(M \cdot P)$. It then says nothing about the user, and
 #   a login with rarer values scores *lower*. So it cannot be expected to flag a first login.
 # * **Used once.** A value seen once has the same $s$ as a new one, $1/(N+M)$.
+
+# %% [markdown]
+# ## Logistic regression
+# This one does learn from attacks. It gives each clue of version C a weight, adds them up, and is taught to give normal logins a
+# low total and attacks a high one. There are far fewer attacks than normal logins, so both kinds are made to weigh the same.
+#
+# **This comparison is not fair to the autoencoder.** Logistic regression has seen attacks built the same way as the test attacks.
+# The autoencoder has never seen an attack.
+
+# %%
+from sklearn.linear_model import LogisticRegression  # noqa: E402 - imported where it is first used
+
+
+class LogisticBaseline:
+    """A trained logistic regression, with the scaling it was trained with."""
+
+    def __init__(self, names, average, spread, model):
+        self.names, self.average, self.spread, self.model = names, average, spread, model
+
+    def scale(self, clues):
+        return (clues[self.names] - self.average) / self.spread
+
+    def score(self, clues):
+        """High = looks like an attack. The total before it is squeezed into 0 to 1, so very sure cases do not all tie at 1."""
+        return self.model.decision_function(self.scale(clues))
+
+    @property
+    def weights(self):
+        """One row per clue, the largest first. Above 0 pushes towards "attack"."""
+        table = pd.DataFrame({"weight": self.model.coef_[0]}, index=pd.Index(self.names, name="clue"))
+        return table.sort_values("weight", key=abs, ascending=False)
+
+
+def train_logistic(clues_normal, clues_attack, settings=None):
+    settings = SETTINGS if settings is None else settings
+    names = VERSIONS["C"]
+    average = clues_normal[names].mean()
+    spread = clues_normal[names].std().replace(0, 1)  # a clue that never varies must not divide by zero
+    # sklearn 1.10 takes alpha, which is 1 / C
+    model = LogisticRegression(alpha=1 / settings["logistic"]["strength"], class_weight="balanced", max_iter=1000)
+    baseline = LogisticBaseline(names, average, spread, model)
+    clues = pd.concat([clues_normal, clues_attack])
+    is_attack = np.repeat([0, 1], [len(clues_normal), len(clues_attack)])
+    model.fit(baseline.scale(clues), is_attack)
+    return baseline
