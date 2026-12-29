@@ -77,7 +77,7 @@ has never seen an attack.
 - The share of false alarms in the test months will not be exactly 5%. I report what it really is.
 
 ## Attackers
-Simulated from **real failed logins from attack IPs**. The training attacks use rows from the training months, the test attacks
+Simulated from **failed logins in the file from attack IPs**. The training attacks use rows from the training months, the test attacks
 rows from the test months. One attack of each type for every 100 normal logins of regular users.
 
 | Attacker | Knows | How it is built |

@@ -65,7 +65,7 @@ show(raw.groupby("group").agg(rows=("time", "size"), attack_ip=("attack_ip", "su
 # %% [markdown]
 # **What the groups are.** `regular`: 20,000 random users with five or more normal logins in the training months. `short`: 5,000
 # random users with fewer, or who first appear later. `takeover`: every user whose account was taken over. The `pool` rows are
-# real failed logins from known attack addresses. The simulated attackers are built from them later.
+# failed logins in the file from known attack addresses. The simulated attackers are built from them later.
 #
 # The sample holds far more regular users than their fair share, because personal clues need a past. The next table keeps the true
 # sizes, so that results for *all* users can be weighed correctly.

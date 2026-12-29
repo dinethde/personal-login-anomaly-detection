@@ -1,6 +1,6 @@
 """Tries settings on the training months only and saves every try to tuning.csv. The test months stay closed.
 
-python tune.py             train all tries (about 15 minutes)
+python tune.py             train all tries (about 5 minutes)
 python tune.py --quick     few users and one seed, to see that it runs; saves nothing
 
 The list of tries and the rule for choosing were written down before the first run.

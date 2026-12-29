@@ -37,7 +37,7 @@ Different tests make results hard to compare. Hashemi et al. (2023, p. 7) split 
 | Approach | Example study | Data | Notable result | Main weakness |
 |---|---|---|---|---|
 | Supervised models with class weights | Hashemi et al. (2023) | Two days of card payments (p. 3) | Recall 0.79 to 0.81 for boosting and voting models (p. 8) | Random split, so not tested on later fraud (p. 7) |
-| Model alongside bank rules | Wei et al. (2013) | Australian bank: 8,000,000 genuine transactions, 1,500 frauds (p. 23) | Caught a further 16.8% of all frauds, which the rules had missed (p. 24) | Private data; weights set using test data (p. 23) |
+| Model alongside bank rules | Wei et al. (2013) | Australian bank: 8,000,000 genuine transactions, 1,500 frauds (p. 23) | With 200 alerts a day, caught a further 16.8% of frauds, which the rules had missed (p. 24) | Private data; weights set using test data (p. 23) |
 | Learning normal behaviour with autoencoders | Fuentes et al. (2025) | One year of real staff logs (pp. 7, 10) | Flagged 5.09% and 4.61% of records against a 5% target; not a detection rate (pp. 10-11) | Too few known attacks for standard measures (p. 17) |
 | Personal login score | Freeman et al. (2016) | Real LinkedIn logins, one real botnet attack and confirmed compromised accounts (p. 9) | At 10% false alarms: 75% caught without labels (AUC 0.913), 89% with labels (AUC 0.955) (p. 11) | Labels may be unrepresentative; accounts with no history left out (p. 9) |
 | Personal login score at large scale | Wiefling et al. (2022) | 31.3 million real login attempts (p. 7) | 78.16% of the strongest attackers blocked at one threshold, with 12 past logins and a median of six logins before an extra check (p. 11) | One country and service (p. 26); three of four attacker types simulated, the fourth only 87 cases (p. 9) |
@@ -65,12 +65,12 @@ I use the public version of their dataset. It is artificial but follows real pat
 I used Claude, a large language model made by Anthropic, for much of this coursework.
 
 - **Finding sources and planning (26-27 December 2026):** Claude helped to find papers and datasets, made notes on 22 papers, and helped to write the project plan.
-- **Sources and first drafts (28 December 2026):** Claude Code (Claude Opus 5.6) searched the web and alphaXiv, compared claims with the papers, recorded a page number or web address for each fact, and prepared references. It wrote first drafts of Parts A to C, drew a system diagram in Figma and reviewed the drafts.
+- **Sources and first drafts (28 December 2026):** Claude Code (Claude Opus 5.6) searched the web and alphaXiv, compared claims with the papers, recorded a page number or web address for each fact, and prepared references. It wrote first drafts of Parts A to C, drew an early diagram (since replaced) and reviewed the drafts.
 - **Design (29 December 2026):** Claude Code (Claude Opus and Sonnet 5.6) counted facts in the dataset, listed weak points in the design and recommended solutions. I chose the solutions.
 - **Code (29 December 2026):** Claude Code wrote the prototype code for data preparation, clues, peer groups, models, simulated attacks, results and tests. It tuned the settings on the training months, and a separate Claude agent reviewed the code.
-- **This part:** Claude Code rewrote this review to match the prototype.
+- **Final writing (29 December 2026):** Claude Code (Claude Opus and Sonnet 5.6) ran the final test, rewrote Parts A to C from the finished prototype, wrote Parts D and E and the fairness analysis from the saved results, drew the final diagram with a Python script, and checked facts and references.
 
-[Student to confirm: that this list is accurate; how you checked and edited the work; and any LLM use for Parts D and E and the video.]
+[Student to confirm: that this list is accurate; how you checked and edited the work; and any LLM use for the video.]
 
 ## References (Part A)
 
@@ -91,15 +91,3 @@ Page numbers in the citations refer to the PDF copies read, which are sometimes 
 - Sasikumar, K. and Nagarajan, S. (2026) 'A hybrid machine learning and explainable AI framework for optimizing risk-based authentication', *PLOS ONE*, 21(5), e0349095. doi: 10.1371/journal.pone.0349095.
 - Wei, W., Li, J., Cao, L., Ou, Y. and Chen, J. (2013) 'Effective detection of sophisticated online banking fraud on extremely imbalanced data', *World Wide Web*, 16(4), pp. 449-475. doi: 10.1007/s11280-012-0178-0.
 - Wiefling, S., Jørgensen, P.R., Thunem, S. and Lo Iacono, L. (2022) 'Pump Up Password Security! Evaluating and Enhancing Risk-Based Authentication on a Real-World Large-Scale Online Service', *ACM Transactions on Privacy and Security*, 26(1), Article 6, pp. 1-35. doi: 10.1145/3546069.
-
-<!--
-Reference details not confirmed on the copy read (see sources.md). Check these before submitting:
-- Ali et al. (2022): issue number 19.
-- das-group (2022): year and title style, taken from the dataset README and its linked article.
-- Carcillo et al. (2021): journal, volume, pages, year and DOI. Pages cited are those of the authors' manuscript (1 April 2019).
-- Carminati et al. (2015): volume, pages, DOI and author order (the preprint lists Zanero before Epifani). Pages cited are preprint pages.
-- Dal Pozzolo et al. (2015): venue, pages and DOI.
-- Jesus et al. (2022): volume and pages.
-- Wei et al. (2013): year, volume and pages (the copy read is the online-first version with 2012 copyright).
-Not a problem, for information: pages cited for Fuentes et al. (2025) are arXiv pages (2505.11542v2).
--->
