@@ -132,3 +132,18 @@ for kind, attacks in simulated.items():
 # Building attacks must leave the past alone: the normal logins get the same clues as before any attack existed.
 assert build_clues(training).equals(clues_training)
 print("the simulated attacks pass their checks")
+
+# %% [markdown]
+# ## Real takeovers, kept apart
+# The fourth type, "very targeted", is **not simulated**: these are the takeovers marked in the data. They are never put in one
+# number with the simulated attacks.
+
+# %%
+def real_takeovers(period):
+    """The marked takeovers of a period, in the same columns as the simulated attacks."""
+    rows = logins[logins["takeover"] & (logins["period"] == period)]
+    return rows[["time", "user", *VALUES]].assign(attacker="very targeted").reset_index(drop=True)
+
+
+assert len(real_takeovers("train")) == len(takeovers_training)
+print(f"real takeovers in the training months (not simulated): {len(real_takeovers('train'))}")
