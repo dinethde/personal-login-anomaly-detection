@@ -1,0 +1,11 @@
+worst clue,normal (false alarms),naive (simulated),VPN (simulated),targeted (simulated),marked takeovers
+ratio_device,0.21,0.08,0.18,0.18,0.0
+surprise_system,0.05,0.06,0.07,0.18,0.0
+surprise_device,0.02,0.03,0.05,0.12,0.0
+burst,0.05,0.01,0.02,0.11,0.06
+surprise_network,0.03,0.02,0.07,0.11,0.29
+hour_cos,0.01,0.04,0.12,0.1,0.12
+ratio_system,0.09,0.04,0.13,0.06,0.0
+past_length,0.2,0.01,0.03,0.04,0.0
+ratio_network,0.05,0.0,0.08,0.03,0.0
+weekday_sin,0.01,0.0,0.0,0.03,0.0

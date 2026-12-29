@@ -1,0 +1,25 @@
+attack,model,average,lowest,highest
+naive (simulated),A: everyone,0.406,0.339,0.43
+VPN (simulated),A: everyone,0.397,0.383,0.409
+targeted (simulated),A: everyone,0.393,0.375,0.42
+marked takeovers,A: everyone,0.312,0.059,0.471
+naive (simulated),B: + this user,0.829,0.683,0.936
+VPN (simulated),B: + this user,0.458,0.442,0.494
+targeted (simulated),B: + this user,0.107,0.002,0.226
+marked takeovers,B: + this user,0.406,0.265,0.618
+naive (simulated),C: + similar users,0.92,0.893,0.947
+VPN (simulated),C: + similar users,0.457,0.412,0.482
+targeted (simulated),C: + similar users,0.247,0.14,0.339
+marked takeovers,C: + similar users,0.629,0.529,0.735
+naive (simulated),Freeman score,0.031,0.023,0.047
+VPN (simulated),Freeman score,0.219,0.21,0.23
+targeted (simulated),Freeman score,0.003,0.002,0.006
+marked takeovers,Freeman score,0.0,0.0,0.0
+naive (simulated),Logistic regression,0.992,0.988,0.996
+VPN (simulated),Logistic regression,0.74,0.72,0.759
+targeted (simulated),Logistic regression,0.668,0.658,0.685
+marked takeovers,Logistic regression,0.559,0.559,0.559
+naive (simulated),One clue: network ratio,0.991,0.986,0.996
+VPN (simulated),One clue: network ratio,0.709,0.689,0.739
+targeted (simulated),One clue: network ratio,0.688,0.675,0.704
+marked takeovers,One clue: network ratio,0.446,0.446,0.446

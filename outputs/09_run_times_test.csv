@@ -1,0 +1,10 @@
+technique,step,middle,average,lowest,highest,"energy of the middle run, joules (estimate)"
+k-means,training (chosen k only),0.0547,0.0548,0.0539,0.0558,0.5469
+autoencoder A,training,15.5387,16.7007,7.4562,27.2907,155.387
+autoencoder B,training,10.752,10.4961,7.2339,12.4128,107.5197
+autoencoder C,training,17.8893,18.8369,11.2778,28.5,178.8929
+logistic regression,training,0.1342,0.1337,0.1323,0.1352,1.3422
+all three,making the clues,0.3956,0.397,0.3947,0.4027,3.9555
+k-means,scoring,0.0018,0.0018,0.0017,0.0018,0.0178
+autoencoder C,scoring,0.0041,0.0044,0.0039,0.0058,0.041
+logistic regression,scoring,0.0017,0.0018,0.0017,0.002,0.0171

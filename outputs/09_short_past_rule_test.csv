@@ -1,0 +1,4 @@
+comparison,part,challenger,to beat,met
+C: + similar users against B: + this user,VPN (simulated): worst of five above rival's best,0.2381,0.2471,no
+C: + similar users against B: + this user,targeted (simulated): worst of five above rival's best,0.0714,0.1456,no
+C: + similar users against B: + this user,naive (simulated): average not below rival's average minus spread,0.872,0.2875,yes

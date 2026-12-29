@@ -1,0 +1,31 @@
+model,marked takeovers,seed 1,seed 2,seed 3,seed 4,seed 5
+A: everyone,all,18 of 34,7 of 34,10 of 34,13 of 34,18 of 34
+A: everyone,with a past,14 of 26,5 of 26,7 of 26,9 of 26,15 of 26
+A: everyone,no past,4 of 8,2 of 8,3 of 8,4 of 8,3 of 8
+A: everyone,from Romania,10 of 19,5 of 19,7 of 19,9 of 19,11 of 19
+A: everyone,from elsewhere,8 of 15,2 of 15,3 of 15,4 of 15,7 of 15
+B: + this user,all,17 of 34,7 of 34,10 of 34,9 of 34,10 of 34
+B: + this user,with a past,10 of 26,3 of 26,6 of 26,9 of 26,10 of 26
+B: + this user,no past,7 of 8,4 of 8,4 of 8,0 of 8,0 of 8
+B: + this user,from Romania,11 of 19,5 of 19,7 of 19,6 of 19,6 of 19
+B: + this user,from elsewhere,6 of 15,2 of 15,3 of 15,3 of 15,4 of 15
+C: + similar users,all,17 of 34,25 of 34,16 of 34,18 of 34,22 of 34
+C: + similar users,with a past,13 of 26,18 of 26,12 of 26,17 of 26,17 of 26
+C: + similar users,no past,4 of 8,7 of 8,4 of 8,1 of 8,5 of 8
+C: + similar users,from Romania,12 of 19,15 of 19,13 of 19,12 of 19,15 of 19
+C: + similar users,from elsewhere,5 of 15,10 of 15,3 of 15,6 of 15,7 of 15
+Freeman score,all,0 of 34,0 of 34,0 of 34,0 of 34,0 of 34
+Freeman score,with a past,0 of 26,0 of 26,0 of 26,0 of 26,0 of 26
+Freeman score,no past,0 of 8,0 of 8,0 of 8,0 of 8,0 of 8
+Freeman score,from Romania,0 of 19,0 of 19,0 of 19,0 of 19,0 of 19
+Freeman score,from elsewhere,0 of 15,0 of 15,0 of 15,0 of 15,0 of 15
+Logistic regression,all,19 of 34,19 of 34,19 of 34,19 of 34,19 of 34
+Logistic regression,with a past,19 of 26,19 of 26,19 of 26,19 of 26,19 of 26
+Logistic regression,no past,0 of 8,0 of 8,0 of 8,0 of 8,0 of 8
+Logistic regression,from Romania,12 of 19,12 of 19,12 of 19,12 of 19,12 of 19
+Logistic regression,from elsewhere,7 of 15,7 of 15,7 of 15,7 of 15,7 of 15
+One clue: network ratio,all,8 of 34,8 of 34,8 of 34,8 of 34,8 of 34
+One clue: network ratio,with a past,8 of 26,8 of 26,8 of 26,8 of 26,8 of 26
+One clue: network ratio,no past,0 of 8,0 of 8,0 of 8,0 of 8,0 of 8
+One clue: network ratio,from Romania,6 of 19,6 of 19,6 of 19,6 of 19,6 of 19
+One clue: network ratio,from elsewhere,2 of 15,2 of 15,2 of 15,2 of 15,2 of 15
