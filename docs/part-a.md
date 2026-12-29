@@ -65,12 +65,12 @@ I use the public version of their dataset. It is artificial but follows real pat
 I used Claude, a large language model made by Anthropic, for much of this coursework.
 
 - **Finding sources and planning (26-27 December 2026):** Claude helped to find papers and datasets, made notes on 22 papers, and helped to write the project plan.
-- **Sources and first drafts (28 December 2026):** Claude Code (Claude Opus 5.6) searched the web and alphaXiv, compared claims with the papers, recorded a page number or web address for each fact, and prepared references. It wrote first drafts of Parts A to C, drew a system diagram in Figma and reviewed the drafts.
+- **Sources and first drafts (28 December 2026):** Claude Code (Claude Opus 5.6) searched the web and alphaXiv, compared claims with the papers, recorded a page number or web address for each fact, and prepared references. It wrote first drafts of Parts A to C, drew an early diagram (since replaced) and reviewed the drafts.
 - **Design (29 December 2026):** Claude Code (Claude Opus and Sonnet 5.6) counted facts in the dataset, listed weak points in the design and recommended solutions. I chose the solutions.
 - **Code (29 December 2026):** Claude Code wrote the prototype code for data preparation, clues, peer groups, models, simulated attacks, results and tests. It tuned the settings on the training months, and a separate Claude agent reviewed the code.
-- **This part:** Claude Code rewrote this review to match the prototype.
+- **Final writing (29 December 2026):** Claude Code (Claude Opus and Sonnet 5.6) ran the final test, rewrote Parts A to C from the finished prototype, wrote Parts D and E and the fairness analysis from the saved results, drew the final diagram with a Python script, and checked facts and references.
 
-[Student to confirm: that this list is accurate; how you checked and edited the work; and any LLM use for Parts D and E and the video.]
+[Student to confirm: that this list is accurate; how you checked and edited the work; and any LLM use for the video.]
 
 ## References (Part A)
 

@@ -4,20 +4,28 @@
 
 I tested two things: whether the code does what I say, and whether my idea works.
 
-**Correctness tests.** The notebook runs 16 small tests, each with the expected answer written next to the actual one. Some use made-up logins, where I can work out the answer by hand. All 16 passed (Table 1).
+**Correctness tests.** The notebook runs 16 small tests, each with the expected answer written next to the actual one. Some use made-up logins, where I can work out the answer by hand. All 16 passed. Table 1 shows the main ones.
 
-*Table 1. Correctness tests, grouped.*
+*Table 1. Correctness tests: expected against actual.*
 
-| Tests | What was expected | Actual result |
+| Test | Expected | Actual |
 |---|---|---|
-| 1, 2: new value, user with no past | A new value scores above a usual one; a first login has no personal clues | As expected |
-| 3, 4: looking ahead | Later logins, attacks and same-moment logins do not change a clue | As expected |
-| 5, 6: group ratio, Freeman score | Match my hand calculations (Freeman: -3.961) | As expected (-3.961) |
-| 7, 8: autoencoder | A very odd made-up login scores higher; a seed repeats a run | For C, 46.66 against 0.30; repeated |
-| 9, 10: alarm line, catch rate | 4% to 6% of the line's own logins alarm; made-up catch rate 0.50 | 5.0%; 0.50 |
-| 11: simulated attackers | Built as described | As described; largest naive network 1.0% |
-| 12, 13: split | Kept-aside users do not overlap; test months can be kept closed | 0 overlaps; 0 test logins judged |
-| 14-16: odd input, row order | No crash; Namibia (`NA`) is kept; order does not matter | As expected |
+| 1. New value against a usual one (made up) | Usual -0.560, new 1.386, rare or popular | -0.560, 1.386 |
+| 2. User with no past (made up) | 0 personal clues differ from 0 | 0 |
+| 3. Later logins and attacks (made up, and 500 logins from the file) | Earlier clues do not change | Unchanged |
+| 5. Group ratio (made up) | Usual -2.350, popular elsewhere 8.047 | -2.350, 8.047 |
+| 6. Freeman score (made up) | -3.961 | -3.961 |
+| 7. A very odd login (made up) | Scores higher than a familiar one | Version C: 46.66 against 0.30 |
+| 9. Alarm lines on their own logins | 4% to 6% raise an alarm | 5.0% |
+| 10. Catch rate (made-up scores) | 0.50 | 0.50 |
+| 11. Simulated attackers | No network above 5% of naive attacks | Largest 1.0% |
+| 12. Kept-aside users | 0 users on both sides | 0 |
+| 14. Missing and never-seen values (made up) | A score, not a crash | 4 of 4 logins scored |
+| 16. Row order (200 logins) | Same clues in any order | Same |
+
+Tests 4, 8, 13 and 15 check logins at the same moment, repeatable seeds, the closed test months and raw input at its edges. I also recounted the clues, groups and Freeman score of 100 to 200 logins with a slow, separate method, and they matched.
+
+**Does the autoencoder learn?** I shuffled each clue among kept-aside logins, so that the clues of one login no longer belong together. The copying mistake rose from 0.352 to 0.570 for version A, from 0.126 to 0.433 for B and from 0.263 to 0.681 for C. So the networks learned how clues go together, not only their usual sizes.
 
 **Testing the idea.** I trained on the early months and judged on the later ones (8 September to 30 November). The test set for regular users has 51,368 normal logins. Each run adds 514 **simulated** attacks of each type (naive, VPN and targeted), and I also judge 34 **marked takeovers**.
 
@@ -82,13 +90,15 @@ Over five seeds, PR-AUC on naive attacks rose from 0.142 (A) to 0.249 (B) and 0.
 | Regular | 3.3-5.0% | 6.3-6.8% | 4.1-6.1% |
 | All, weighed to the full file | 4.4-5.8% | 5.3-7.2% | 5.0-5.7% |
 
-A share of logins is not a share of people. With seed 1, B asked 6.8% of regular users' logins for more proof, but 15.3% of those users were asked at least once.
+A share of logins is not a share of people. With seed 1, B asked for more proof at 6.8% of regular users' logins, but 15.3% of those users were asked at least once. For C it was 6.1% of logins and 17.4% of users.
 
 **What-if checks (seed 1 only).** With m (how strongly a user's share is pulled towards everyone's) set to 1, 5 or 10 instead of 2, neither B nor C reached A's 0.414 on targeted attacks. I also moved every login time by up to one hour, because the published times contain randomness (das-group, 2022). The simpler rivals moved by 0.003 or less, but C on VPN attacks fell from 0.407 to 0.319. This check retrains the networks and moves the attacks together, so I cannot say which caused the fall.
 
+**Is the reason for an alarm any good?** The system names the clue it copied worst. With C and seed 1, false alarms were most often blamed on the device ratio (21%) and the length of the past (20%). For targeted attacks, which copy the victim's most used device, the device ratio was still named in 18%. So the named clue is not yet a reason I would show to a user.
+
 ## What the results mean
 
-**The answer to my question is no.** Knowing the user, or similar users, did not make the autoencoder better at the harder attacks.
+**The answer to my question is no.** Knowing the user, or similar users, did not make the autoencoder better at the harder attacks. Similar users did help compared with knowing the user alone: C was above B on average on all three simulated types and on marked takeovers (0.576 against 0.312), but not reliably enough to pass the rule.
 
 It did help against simulated naive attackers, who know only the password. C caught 0.904 against A's 0.473. For a login service, that is the case where a stolen password list is tried from elsewhere. On targeted attacks, where the thief also copies the country and device, B and C were clearly worse than A. On VPN attacks B was worse and C about the same. Weighed to all users, B and C averaged more than A on VPN (0.458 and 0.457 against 0.397), but still less on targeted.
 
@@ -98,7 +108,7 @@ It did help against simulated naive attackers, who know only the password. C cau
 
 **For login security**, I would draw three lessons:
 
-- Watch the network against the user's own history. It is cheap and was a strong signal.
+- Compare the network with the user's own history. In my simulations this was a cheap and strong signal. But the simulated attacker keeps their own network, and on marked takeovers the clue caught only 0.235, so I would test it on real attacks first.
 - Do not rely on history for new users. Ask them for a second check in another way.
 - Treat an alarm as a request for more proof, not a block, and count how many people are asked.
 

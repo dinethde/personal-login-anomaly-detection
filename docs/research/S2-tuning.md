@@ -28,6 +28,9 @@ The starting setting was a middle layer of 8, learning rate 0.001 and patience 5
   C, so those two may not have been finished.
 - The "tune" logins also decide when training stops. Both uses are choices made before the test.
 
+## Time
+The run of all 112 tries took 268 s on 29 December, with several trainings side by side.
+
 ## Tries before this list
 On the same day I looked for the reason why B misses targeted attacks: 18 combinations of layout, activation and way of adding up
 the mistakes for each version, then two layouts with three seeds. That was before the code review corrected the group clue. The
