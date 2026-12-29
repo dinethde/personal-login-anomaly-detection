@@ -1,0 +1,10 @@
+period,group,logins,normal,takeovers
+train,regular,157214,154697,3
+train,short,2553,2432,0
+train,takeover,1571,1158,99
+gap,regular,4962,4890,0
+gap,short,93,89,0
+gap,takeover,52,36,4
+test,regular,61323,60481,0
+test,short,1049,999,0
+test,takeover,737,506,34
