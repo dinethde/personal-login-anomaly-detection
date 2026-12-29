@@ -218,7 +218,7 @@ run_check("9. Alarm lines on their own logins", "Each line costs about 5% false 
 
 def catch_on_made_up_scores():
     found = catch_rate(np.arange(200), [10, 189, 190, 500])
-    return f"{found:.2f}", found == 0.5
+    return f"{found:.2f}", close_to(found, 0.5)
 
 
 run_check("10. Catch rate (made-up scores)", "Only attacks above the 5% line count as caught; one on the line does not",

@@ -28,15 +28,23 @@ def alarm_point(normal_scores, false_alarms=0.05, weights=None):
 
 
 def catch_rate(normal_scores, attack_scores, false_alarms=0.05, weights=None):
-    """Share of attacks above the line that `false_alarms` of the normal logins go above."""
-    return float(np.mean(np.asarray(attack_scores) > alarm_point(normal_scores, false_alarms, weights)))
+    """Share of attacks caught when exactly `false_alarms` of the normal logins raise an alarm.
+
+    Many logins can sit exactly on the line, above all with a score made of counts. Then the same part of the tied normal logins
+    and of the tied attacks raises an alarm, so that every model is judged at exactly the same number of false alarms.
+    """
+    normal, attacks = np.asarray(normal_scores), np.asarray(attack_scores)
+    line = alarm_point(normal, false_alarms, weights)
+    above, tied = np.average(normal > line, weights=weights), np.average(normal == line, weights=weights)
+    return float(np.mean(attacks > line) + (false_alarms - above) / tied * np.mean(attacks == line))
 
 
 # Made-up scores with known answers: 100 normal logins score 1 to 100, so 5% are above 95
 hundred = np.arange(1, 101)
 assert alarm_point(hundred) == 95
-assert catch_rate(hundred, [94, 95, 96, 200]) == 0.5
-assert catch_rate(hundred, hundred) == 0.05  # "attacks" that look like normal logins are caught 5% of the time
+assert np.isclose(catch_rate(hundred, [94, 95, 96, 200]), 0.5)
+assert np.isclose(catch_rate(hundred, hundred), 0.05)  # "attacks" that look like normal logins are caught 5% of the time
+assert np.isclose(catch_rate([0] * 90 + [1] * 10, [0, 1]), 0.25)  # 10% tie on the line: half of them count, attacks too
 assert alarm_point(np.array([1, 2]), 0.05, weights=[1, 99]) == 2  # a heavy login moves the line
 
 # %% [markdown]
