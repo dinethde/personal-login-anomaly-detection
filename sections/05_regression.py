@@ -3,6 +3,10 @@
 # Logistic regression gives each clue a **weight**, multiplies, and adds everything up. A high total means "looks like a thief".
 # Training finds the weights that separate honest logins from thieves best.
 #
+# $$p = \frac{1}{1 + e^{-(b + w_1 x_1 + \dots + w_{16} x_{16})}}$$
+#
+# Each $x$ is one clue, each $w$ its weight, and $b$ one fixed number. The answer $p$ lies between 0 (honest) and 1 (thief).
+#
 # * **Training data:** the honest training logins, and as many simulated thieves: a third each of easy, same country and copycat.
 # * **One scale:** each clue is first turned into "how far from the average", so that the weights can be compared.
 # * **Two settings are tried:** the strength $C$ (a small $C$ keeps the weights small, which protects against learning by heart), and

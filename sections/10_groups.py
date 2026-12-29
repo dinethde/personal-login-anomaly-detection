@@ -48,6 +48,9 @@ for period in PERIODS:
     save(by_history(period).round(3), f"10_history_{period}")
 
 # %% [markdown]
+# *First the practice months, then the exam. The fewer earlier logins, the more false alarms. At the very first login every value is new,
+# so many honest people look like thieves.*
+#
 # ## Who is asked for more proof too often?
 # The honest logins of the main people, split by device type, by country and by whether the person is in a country that is new for them. Fair would
 # be about 1% everywhere. **Age, gender and disability are not in the data, so nothing can be said about them.**
@@ -96,3 +99,8 @@ for period in PERIODS:
         title=f"False alarms of logistic regression\n({LABELS[period]})",
     )
     save(figure, f"10_false_alarms_{period}")
+
+
+# %% [markdown]
+# *First the practice months, then the exam. Every method raises far more false alarms in the small countries grouped as "all others" than in
+# Norway. An empty cell means fewer than 100 logins.*

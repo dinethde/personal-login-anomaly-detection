@@ -95,6 +95,9 @@ for period in PERIODS:
     main_result(period)
 
 # %% [markdown]
+# *First the practice months, then the exam. In the exam, logistic regression caught more simulated copycats than the network score in
+# all five repeats. The decision tree caught more than both.*
+#
 # ## All four simulated thieves
 # The average of the five repeats. The home-network copycat was held back from training and from all choices.
 
@@ -110,6 +113,9 @@ for period in PERIODS:
     )
 
 # %% [markdown]
+# *Every method finds almost all easy simulated thieves. On the held-back home-network copycat of the exam months, logistic regression
+# caught the most at 1%, and the tree fell behind the network score.*
+#
 # ## More or fewer false alarms
 # The choice of 1% is a choice. This chart shows the first repeat for every allowance up to 10%.
 
@@ -134,6 +140,9 @@ for period in PERIODS:
     save(figure, f"09_allowances_{period}")
 
 # %% [markdown]
+# *First the practice months, then the exam: the share of simulated copycats caught (upwards) for each share of honest logins that may raise
+# an alarm (to the right). Higher is better.*
+#
 # ## How much is luck?
 # The five repeats share the same honest logins, so they show only part of the luck. Here the people of the first repeat are drawn again
 # 500 times, each time with all their logins. The range holds the middle 95% of the results. It is not part of the win rule.
@@ -168,3 +177,8 @@ for period in PERIODS:
         redrawn.quantile([0.025, 0.5, 0.975]).T.set_axis(["low", "middle", "high"], axis=1).round(3),
         f"09_luck_{period}",
     )
+
+
+# %% [markdown]
+# *Shares of simulated copycats caught, and differences between two methods. In the exam months, neither range of differences includes 0:
+# logistic regression is above the rival, and below the tree. In the practice months, the first of these two ranges does include 0.*
