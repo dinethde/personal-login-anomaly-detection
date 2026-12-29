@@ -42,7 +42,7 @@ The user starts from "everyone" and moves towards their own habits as N grows.
 | New for this user, five flags | 1 when c = 0 and N > 0. 0 when N = 0 | B, C |
 | Length of the past | ln(1 + N) | B, C |
 | Burst | ln((logins in the last 24 hours + 1) / (usual logins per day + 1)). 0 when N = 0 | B, C |
-| Group ratio, one number | Sum over the five values of ln(P / g). g is the blend above, with the group's training logins in place of the user's. 0 when N = 0 | C |
+| Group ratio, one number | Sum over the five values of ln(P / g). g is the blend above, with the training logins of the *other* users in the group in place of the user's. 0 when N = 0 | C |
 
 - **What the ratio means.** Below 0: usual for this user. Above 0: less usual for this user than for everyone.
   A never-used value always gives ln((N + m) / m), however rare it is. This repairs a fault in the usual ratio, where a value

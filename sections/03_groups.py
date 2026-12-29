@@ -191,6 +191,9 @@ print(f"groups match a slow recount; {len(before_cut):,} earlier logins keep the
 #
 # Each group's counts come from the normal training logins I train on, each filed under the group it had **at that moment**. Like the
 # shares for everyone, this is a fixed reference table from the training months.
+#
+# **The user's own logins are taken out of the count.** Otherwise a login I train on would be compared with a table that already
+# holds it, and nothing would ever be new to its group. The clue asks what *other* users like this one do.
 
 # %%
 fit_logins = logins[logins["part"] == "fit"]
@@ -198,16 +201,23 @@ fit_groups = group_of(fit_logins)
 with_group = fit_logins[fit_groups >= 0].assign(peer_group=fit_groups[fit_groups >= 0])
 GROUP_SIZES = np.bincount(with_group["peer_group"], minlength=CHOSEN_K)
 GROUP_COUNTS = {column: with_group.groupby(["peer_group", column]).size() for column in VALUES}
+OWN_SIZES = with_group.groupby(["user", "peer_group"]).size()
+OWN_COUNTS = {column: with_group.groupby(["user", "peer_group", column]).size() for column in VALUES}
 GROUP_CLUES = ["group_ratio"]
+
+
+def look_up(counts, *keys):
+    """The count stored for each combination of keys, 0 where there is none."""
+    return counts.reindex(pd.MultiIndex.from_arrays(keys), fill_value=0).to_numpy()
 
 
 def group_ratio(events, m):
     groups = group_of(events)
-    size = np.where(groups >= 0, GROUP_SIZES[groups], 0)
+    size = np.where(groups >= 0, GROUP_SIZES[groups], 0) - look_up(OWN_SIZES, events["user"], groups)
     total = np.zeros(len(events))
     for column in VALUES:
-        wanted = pd.MultiIndex.from_arrays([groups, events[column]])
-        count = GROUP_COUNTS[column].reindex(wanted, fill_value=0).to_numpy()
+        count = look_up(GROUP_COUNTS[column], groups, events[column])
+        count = count - look_up(OWN_COUNTS[column], events["user"], groups, events[column])
         total += blend_ratio(share_for_everyone(events, column), count, size, m)
     return np.where(groups >= 0, total, 0.0)
 
@@ -233,7 +243,7 @@ assert (training_clues.loc[training_groups == -1, "group_ratio"] == 0).all()
 def slow_group_ratio(login, group, m):
     if group < 0:
         return 0.0
-    members = with_group[with_group["peer_group"] == group]
+    members = with_group[(with_group["peer_group"] == group) & (with_group["user"] != login["user"])]  # the others
     total = 0.0
     for column in VALUES:
         share = share_for_everyone(login.to_frame().T, column)[0]
