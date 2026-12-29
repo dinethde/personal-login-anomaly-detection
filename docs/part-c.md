@@ -8,9 +8,9 @@ This topic and technique differ from those of my final year project.
 
 ![Figure 1. How the parts work together](diagram.png)
 
-*Figure 1. How the parts work together: prepare the data, learn from February to August 2020, then judge logins from December 2020 to February 2021.*
+*Figure 1. How the parts work together: prepare the data, learn from February to August 2020, then judge logins from December 2020 to February 2021. The box numbers are steps, not the notebook sections of Table C4.*
 
-**Prepare and learn.** The sample is unpacked (1), cleaned (2) and split by date (3). Each login is then turned into clues (4), which compare it with the person's earlier logins and with everyone else's logins. In the learning months, I put simulated thieves in the place of real logins (5). Logistic regression and a decision tree learn to tell the two apart, using 8,000 people (6). Another 2,000 people are kept aside. They never train a model, so I use them to choose the settings and the rival to beat (7). Then everything is locked before the exam.
+**Prepare and learn.** The sample is unpacked (1), cleaned (2) and split by date (3). Each login is then turned into clues (4), which compare it with the person's earlier logins and with everyone else's logins. In the learning months, I put simulated thieves in the place of real logins (5). Logistic regression and a decision tree learn to tell the two apart, using logins of 6,714 of the 8,000 training people (6). The others have no login left after their first 10, which only serve as history. Another 2,000 people are kept aside. They never train a model, so I use them to choose the settings and the rival to beat (7). The same steps first ran on the practice months. Then the settings, code and rules are locked. In the exam, each of five repeats trains new models with those settings.
 
 **Judge.** A later login arrives, from the honest person or from a simulated thief (8). It gets the same clues, made by the same code, and each method gives it a score (9). If the score is above the alarm line (10), the service should ask for more proof, such as a code sent to the phone. Otherwise it lets the person in (11). The prototype makes this decision but does not send any code. The results are the simulated thieves caught, the false alarms for each group of people, and the computing cost (12).
 
@@ -20,13 +20,13 @@ This topic and technique differ from those of my final year project.
 
 The input is a public data set of logins to a single sign-on service in Norway, where one account opens several services (Wiefling et al., 2022, pp. 6-7). It is shared under the CC BY 4.0 licence (das-group, 2022).
 
-The values are **artificial**. The authors rebuilt them from real logins and call them "plausible, but still totally artificial" (das-group, 2022). How often each category appears, for each person and overall, was kept. So "is this network new for this person?" still makes sense, but a good result here does not prove that the system would work on a live website. Country names were also assigned at random, so I draw no conclusions about any real country.
+The values are **artificial**. The authors rebuilt them from real logins and call them "plausible, but still totally artificial" (das-group, 2022). How often each category appears, for each person and overall, was kept. So "is this network new for this person?" still makes sense, but a good result here does not prove that the system would work on a live website. Country names were also assigned at random, so a name such as "Brazil" is only a label, and I draw no conclusions about any real country.
 
 ### The format and the sample
 
 The data is a table with one row for each login attempt.
 
-*Table 1. The columns of the sample.*
+*Table C1. The columns of the sample.*
 
 | Column | Format | Use |
 |---|---|---|
@@ -40,7 +40,7 @@ The data is a table with one row for each login attempt.
 | successful, attack_ip, theft | 0 or 1 | choosing rows, never a clue |
 | group | text | how the row was sampled |
 
-The full file has 31 million rows, too many for a notebook. My sample has **330,741 rows, far more than the 1,000 data points required**. It is packed as text inside the first code cell, which unpacks it, so no download is needed. The appendix shows the script that cut it.
+The full file has 31 million rows, too many for a notebook. My sample has **330,741 rows, far more than the 1,000 data points required**. It is packed as text inside the first code cell, which unpacks it, so no download is needed. Appendix 2 shows the script that cut it.
 
 I sampled people, not single rows, because a history with holes would make normal logins look new. For each person I kept all successful logins:
 
@@ -56,7 +56,7 @@ I left out cities and regions because their real relations were not kept, and th
 
 All of it is done by code. Nothing was corrected by hand.
 
-*Table 2. Preprocessing steps, in order.*
+*Table C2. Preprocessing steps, in order.*
 
 | Step | What the code does | Why |
 |---|---|---|
@@ -64,12 +64,12 @@ All of it is done by code. Nothing was corrected by hand.
 | 2. Shorten names | `Opera Mobile 52.1.2254` becomes `Opera Mobile` | An update should not look like a new browser |
 | 3. Fill gaps | An empty device becomes "unknown" | Every login needs a value |
 | 4. Remove repeats | Looks for repeated attack rows. This sample had none | One busy attacker should not count many times |
-| 5. Split by date | See Table 3 | A real service learns from the past and judges the future |
+| 5. Split by date | See Table C3 | A real service learns from the past and judges the future |
 | 6. Mark honest logins | Successful, not from a known attack address, not marked as a theft | The models need examples of normal behaviour |
 | 7. Make clues | 16 numbers for each login | A model needs numbers, not names |
 | 8. Put on one scale | Subtracts the average and divides by the spread, both from the training logins only | Weights can be compared, and nothing leaks from the exam |
 
-*Table 3. The split by date.*
+*Table C3. The split by date.*
 
 | Period | Dates | Used for |
 |---|---|---|
@@ -82,7 +82,7 @@ Version 1 of this project had already seen the practice months, so they are not 
 
 ## (c) The prototype
 
-*Table 4. What each notebook section does.*
+*Table C4. What each notebook section does.*
 
 | Section | Content |
 |---|---|
@@ -109,7 +109,7 @@ For each of five values (country, network, browser, system, device) I make three
 
 $N$ is the number of the person's earlier logins, $c$ is how many of those had this value, and $P$ is the value's share among other people. The formula inside "surprise" is a published one, the m-estimate (Zadrozny and Elkan, 2001, p. 2). It blends a person's own count with everyone's share, so a person with few logins is not judged on almost no evidence. The strength of 2 is my own choice.
 
-*Table 5. A made-up example: a person with 18 earlier logins, all on network A.*
+*Table C5. A made-up example: a person with 18 earlier logins, all on network A.*
 
 | Login from | Share among others, P | new | surprise | rare |
 |---|---|---|---|---|
@@ -118,19 +118,19 @@ $N$ is the number of the person's earlier logins, $c$ is how many of those had t
 
 Network B gets a much higher surprise, although one in ten other logins uses it. That is the idea of the project: strange for *you*, not only rare.
 
-**No looking ahead.** The personal counts use only logins from strictly before the one being judged. $P$ is counted once, over the honest logins of the 8,000 training people in the learning months, without the person's own. For the exam, all of that is in the past.
+**No looking ahead for a person.** The personal counts use only logins from strictly before the one being judged. $P$ is counted once, over the honest logins of the 8,000 training people in the learning months, without the person's own. So for a training login it includes some later logins of other people. For the exam, all of it is in the past.
 
 ### The simulated thieves
 
 The exam months hold no marked theft, and the other months hold few. So I simulate thieves, as Freeman et al. (2016, p. 1) and Wiefling et al. (2022, p. 9) also did. The kinds below are my own versions.
 
-*Table 6. The four simulated thieves.*
+*Table C6. The four simulated thieves.*
 
 | Simulated thief | Knows | How it is built | Trained on? |
 |---|---|---|---|
 | Easy | the password | a random failed attack row, each network equally likely | yes |
 | Same country | also the country | an attack row from Norway, with the browser, system and device of a random honest login | yes |
-| Copycat | also the victim's device | an attack row from Norway, with the victim's most used browser, system and device | yes |
+| Copycat | also the victim's device | an attack row from Norway, with the victim's most used browser, system and device. The network may be one the victim knows | yes |
 | Home-network copycat | also how to hide on an ordinary network | like the copycat, but with a network from another person's honest login that is new for the victim | **no** |
 
 Each thief takes the place of a real login: same person, same moment. So the hour and the length of the history give nothing away. The exam thieves are built from attack rows of the exam months, not from the rows used in training.
@@ -143,7 +143,7 @@ Logistic regression turns the clues into one score:
 
 $$\text{score} = b + w_1 z_1 + w_2 z_2 + \dots + w_{16} z_{16}$$
 
-Here $z$ is a clue on one scale, $w$ is its weight, and $b$ is a fixed number. Training finds the weights that best separate honest logins from thieves. A higher score means "more like a thief".
+Here $z$ is a clue on one scale, $w$ is its weight, and $b$ is a fixed number. Training finds the weights with the lowest log loss (it punishes confident wrong answers most) plus a penalty on large weights. The setting $C$ says how weak that penalty is. A higher score means "more like a thief".
 
 I chose it for three reasons:
 
@@ -159,7 +159,7 @@ It learns from 36,520 honest logins, at most 10 for each person, and 36,519 simu
 
 All settings were chosen on the 2,000 people kept aside, in the learning months, by simulated copycats caught at 1% false alarms.
 
-*Table 7. The settings and how they were chosen.*
+*Table C7. The settings and how they were chosen.*
 
 | Setting | Tried | Chosen | Comment |
 |---|---|---|---|
@@ -180,4 +180,4 @@ A method that stops everybody catches every thief. So each method gets the same 
 
 For each login the output is a score, a decision ("ask for more proof" or "let in") and, for logistic regression, the points of each clue. Section 7 shows this for one honest login and one simulated copycat. The later sections show tables and charts.
 
-The measure is the share of simulated copycats caught at 1% false alarms. The exam is repeated five times, with new training logins and new thieves. I fixed the rule before the exam: **logistic regression wins only if it catches more copycats than the network score in all five repeats.** If it catches fewer in all five, it loses. Anything else is a tie. The results are in Part D.
+The measure is the share of simulated copycats caught at 1% false alarms. The exam is repeated five times, with new training logins and new thieves. I fixed the rule before the exam: **logistic regression wins only if it catches more copycats than the network score in all five repeats.** If it catches fewer in all five, it loses. Anything else is a tie. The network score is the opponent because my question is whether learning beats one simple clue. The tree also learns, so it is reported beside them but is not part of the rule. The results are in Part D.

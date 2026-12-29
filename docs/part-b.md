@@ -13,9 +13,9 @@ I compare the three techniques named in Part A: logistic regression, a decision 
 
 ## 1. Logistic regression
 
-**How it works.** Logistic regression is supervised: it learns from logins already labelled as honest or theft. It gives each clue a weight and adds up the results. Despite its name, it is "a linear model for classification rather than regression" (scikit-learn developers, no date b, 'Logistic regression').
+**How it works.** Logistic regression is supervised: it learns from logins already labelled as honest or theft. It gives each clue a weight and adds up the results. Training looks for the weights with the lowest log loss, a measure that punishes confident wrong answers most, plus a penalty on large weights. Despite its name, it is "a linear model for classification rather than regression" (scikit-learn developers, no date b, 'Logistic regression').
 
-**Used elsewhere.** LinkedIn's login data gives the closest example. With learnt weights, Freeman et al. (2016, pp. 11-12) caught 95% of a real botnet attack and 77% of confirmed stolen accounts, at 10% false alarms. Zhang et al. (2012, p. 6) used it to find stolen university accounts. It can also fail: with only 27 frauds in 19,964 simulated transactions, it reached 99.82% accuracy but caught no test fraud (Manorom et al., 2024, pp. 3-4).
+**Used elsewhere.** LinkedIn's login data gives the closest example. With learnt weights, Freeman et al. (2016, pp. 11-12) caught 95% of a real botnet attack (many hijacked computers acting together) and 77% of confirmed stolen accounts, at 10% false alarms. Zhang et al. (2012, p. 6) used it to find stolen university accounts. It can also fail: with only 27 frauds in 19,964 simulated transactions, it reached 99.82% accuracy but caught no test fraud (Manorom et al., 2024, pp. 3-4).
 
 **Input and output.** The input is the 16 clues of one login, plus a label during training. My labels are honest logins and simulated thieves. The output is a score, which can be turned into a probability. I use it only to rank logins.
 
@@ -33,7 +33,7 @@ I compare the three techniques named in Part A: logistic regression, a decision 
 
 **Input and output.** The input is the same 16 clues and labels as for logistic regression. The output is the share of simulated thieves among the training logins in the leaf that the login reaches.
 
-**Strengths and advantages.** It can learn that clues matter together, such as "new network *and* a common one". A small tree can be drawn, and an alarm is explained by the questions on its path. The clues do not need to be put on one scale.
+**Strengths and advantages.** It can learn that clues matter together, such as "new network *and* a rare one". A small tree can be drawn, and an alarm is explained by the questions on its path. The clues do not need to be put on one scale.
 
 **Weaknesses and disadvantages.** It also needs theft examples. Without limits, it can grow "over-complex trees that do not generalize the data well", and a small change in the data "might result in a completely different tree being generated" (scikit-learn developers, no date a). Each step picks only the best next question, not the best whole tree. Its scores come in steps: my tree has 30 leaves, so it can give at most 30 different scores. Many logins then tie at the alarm line. It can also learn exact cut-offs that fit only the thieves it was shown.
 
@@ -51,25 +51,25 @@ I compare the three techniques named in Part A: logistic regression, a decision 
 
 **Weaknesses and disadvantages.** It can copy odd records very well too, so a small mistake does not prove that a login is safe (Bouman and Heskes, 2025, p. 1). Their tests used made-up data and digit images, not logins. Honest but rare behaviour can cause false alarms (Le Borgne et al., 2022, 'Autoencoders'). It has more to set up, such as the number and size of its layers, and some thefts are still needed to test it.
 
-**How it did here.** I did not build it in this version. It was planned only as a comparison, and I left it out to keep time for testing the other two. Version 1 of this project did build one. It caught fewer simulated copycats than a one-line network score, although one form of it caught more marked thefts.
+**How it did here.** I did not build it in this version. I left it out to keep time for testing the other two. Version 1 of this project did build one, tested on September to November at 5% false alarms. Its best form caught 41% of version 1's copycats (simulated), against 68% for a one-line network score. Another form caught more of the 34 marked thefts: 16 to 25, against 8.
 
 ## Comparison
 
-*Table 1. The three techniques compared.*
+*Table B1. The three techniques compared.*
 
 | | Logistic regression | Decision tree | Autoencoder |
 |---|---|---|---|
 | **Input** | 16 clues of one login, plus a label in training | The same | Clues of one login, no label |
 | **Data availability** | Weak: needs thefts, so I simulated them | Weak: the same | Good: honest logins are plentiful |
 | **Time to set up** (my judgement) | Low once the clues exist, but the thieves must be made | Low, with the same extra work | Medium: layers, sizes and training length |
-| **Time to train** | 0.06 s | 0.16 s | Not measured here |
-| **Time to score 10,000 logins** | 0.0006 s | 0.0004 s | Not measured here |
+| **Time to train** | 0.06 s | 0.16 s | 9 to 16 s (version 1) |
+| **Time to score 10,000 logins** | 0.0006 s | 0.0004 s | About 0.001 s (version 1, scaled from 55,081 logins) |
 | **Output** | A smooth score | A score in steps, one for each leaf | A copying mistake, in total and for each clue |
 | **Main strength** | Combines clues in a way that can be read | Finds clues that matter together | Learns without thefts |
 | **Main weakness** | Only adds clues up | Can fit too closely to the thieves it was shown | Can copy odd logins well |
 | **Can it explain an alarm?** | Yes: points for each clue | Yes: the questions on the path | Partly: the clues it copied worst |
 
-The measured times are the middle of three runs without a graphics card. They leave out making the clues, which took 0.47 s for the training logins and 0.35 s for 10,000 logins. They come from the run in which the exam was opened. Section 12 measures them again each time, so its numbers differ a little. So the speed of the first two models is not a reason to choose between them: both are fast enough.
+The times of the first two are the middle of three runs without a graphics card. They leave out making the clues, which took 0.47 s for the training logins and 0.35 s for 10,000 logins. They come from the run in which the exam was opened. Section 12 measures them again each time, so its numbers differ a little. So the speed of the first two models is not a reason to choose between them: both are fast enough. The autoencoder's times come from version 1, with other clues and training logins, so only their rough size can be compared.
 
 ## Choice for Part C
 
@@ -84,9 +84,9 @@ The autoencoder's advantage, learning without thefts, is real. But its evidence 
 **Was it the right choice?** The evidence is mixed:
 
 - **Against it: ordinary copycats.** The tree caught 57.4% of simulated copycats in the exam, and logistic regression 54.7%. This was not a surprise. The tree was already ahead on the people kept aside, but I kept my choice for the reasons above.
-- **For it: a thief it had not seen.** On the simulated home-network copycat, which was held back from training, logistic regression caught 68.5% and the tree 43.7%. On the people kept aside, both caught fewer of this kind than of ordinary copycats, but logistic regression lost much less: it went from 53.6% to 49.9%, and the tree from 57.5% to 36.2%. My reading is that the tree partly learned which networks my simulated thieves use. A real thief need not use those.
+- **For it: a thief it had not seen.** On the simulated home-network copycat, which was held back from training, logistic regression caught 68.5% and the tree 43.7%. The 68.5% cannot be set beside the 54.7% above, because this thief always uses a network that is new for the victim (Part D). My reading is that the tree partly learned which networks my simulated thieves use. A real thief need not use those.
 - **Against it: marked thefts.** Of the 34 marked thefts in the practice months, logistic regression caught 20 and the tree 26 to 28. These are few, and version 1 had already seen these months, but they are the only thefts here that I did not simulate.
 
-All these figures are at 1% false alarms. So I do not claim that logistic regression is the best detector of the three. I chose it because it is easy to explain and held up better against a new kind of simulated thief. A service with many real theft examples should test both again.
+All these figures use the line that gives 1% false alarms for the main people. The tree's lead on ordinary copycats exists only near that line: at 5%, logistic regression caught 72.3% and the tree 65.2%. So I do not claim that logistic regression is the best detector of the three. I chose it because it is easy to explain and held up better against a new kind of simulated thief. A service with many real theft examples should test both again.
 
 The points checklist and the network score in Part C are simple baselines. They show whether learning is worth the effort, and are not among the three techniques compared here.
