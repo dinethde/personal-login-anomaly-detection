@@ -13,8 +13,8 @@ of false alarms? Does knowing **similar users** help further?
 |---|---|---|
 | 1 | Use 3 February to 30 November 2020. Train to 31 August, leave out 1 to 7 September, test from 8 September | The file has no takeover after 23 November. The empty week stops near-identical logins from sitting on both sides of the cut, because the published times contain some randomness |
 | 2 | **Normal login** = successful, not from an attack IP, not marked as takeover | The model should learn only normal behaviour. The marks remove rows; they are never a clue |
-| 3 | 20,000 random users with 5 or more normal logins ("regular"), 2,000 random users with 1 to 4 ("short"), and every user who was taken over | Personal clues need a past. Short users are reported on their own: in the full file they are about 80% of users, but 9% of my random ones |
-| 4 | False alarms are counted on **regular random users**. Taken-over users never count towards them | They were picked because they were attacked, so they are not typical |
+| 3 | 20,000 random users with 5 or more normal logins **in the training months** ("regular"), 5,000 random users with fewer or who first appear later ("short"), and every user who was taken over | Personal clues need a past. Only the training months decide: my first version also counted test-month logins, which favours predictable users, and an independent check caught it |
+| 4 | False alarms are counted on **random users only**, first for regular users, then for all users. In the full file short users make 64% of normal test logins, so the number for all users weighs the two groups by `population.csv` | Taken-over users were picked because they were attacked. Regular users alone would hide how the system treats people it hardly knows |
 | 5 | Keep only the name of the browser and the system: `Chrome 73.0.3654` becomes `Chrome` | An update should not look like a new browser |
 | 6 | Empty device type becomes `unknown`. Round-trip time is dropped | It is empty in 96% of rows |
 
@@ -70,7 +70,7 @@ The user starts from "everyone" and moves towards their own habits as N grows.
 has never seen an attack.
 
 ## Kept-aside logins and alarm lines
-- 10% of the random training users are kept aside, chosen by user: half ("tune") to stop training and to compare settings, half
+- 10% of the random users are kept aside, chosen by user: half ("tune") to stop training and to compare settings, half
   ("alarm") to set the alarm lines. The model learns from the other 90% ("fit").
 - **Two alarm lines**, one for logins with fewer than 8 earlier logins and one for 8 or more. Each is the score that 5% of the
   "alarm" logins go above.
@@ -95,6 +95,7 @@ rows from the test months. One attack of each type for every 100 normal logins o
 ## How I judge it
 - **Main number:** the share of attacks caught when 5% of the normal test logins of regular users raise an alarm. The same point
   for every model, so the comparison is fair. The two alarm lines are judged separately, as a real system would use them.
+- **All users:** the same catch rate, with the 5% counted on regular and short logins weighed by their size in the full file.
 - Also: precision-recall curve and its area, share of users asked to log in again, false alarms by length of the past.
 - **Five seeds.** Each changes the training and draws new attacks. All models see the same attacks within a seed.
 
