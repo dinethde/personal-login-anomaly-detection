@@ -64,7 +64,7 @@ than to be read.**
 Conventional Commits: `type(scope): subject`.
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - The scope is optional: `data`, `clues`, `groups`, `model`, `attackers`, `baselines`, `tune`, `results`, `checks`, `fairness`,
-  `notebook`, `git`.
+  `notebook`, `report`, `research`, `git`.
 
 1. **The subject says the effect, not the file.**
    `fix(clues): keep a login out of its own history`, not `fix: update 02_clues.py`.
