@@ -147,3 +147,38 @@ def real_takeovers(period):
 
 assert len(real_takeovers("train")) == len(takeovers_training)
 print(f"real takeovers in the training months (not simulated): {len(real_takeovers('train'))}")
+
+# %% [markdown]
+# ## What the simulated attackers look like
+# Training months only. "Nothing new" counts the attacks where the victim had already used all five values: for the values, the
+# attack looks like the victim. Such attacks stay in, because a real attacker can be that lucky too.
+
+# %%
+NAMES = {"naive": "naive (simulated)", "vpn": "VPN (simulated)", "targeted": "targeted (simulated)"}
+NEW_FLAGS = [f"new_{column}" for column in VALUES]
+
+
+def summary(attacks):
+    nothing_new = (build_clues(attacks)[NEW_FLAGS] == 0).all(axis=1)
+    return {
+        "attacks": len(attacks),
+        "victims": attacks["user"].nunique(),
+        "countries": attacks["country"].nunique(),
+        "networks": attacks["network"].nunique(),
+        "largest network share": round(attacks["network"].value_counts(normalize=True).iloc[0], 3),
+        "nothing new": int(nothing_new.sum()),
+        "nothing new share": round(nothing_new.mean(), 3),
+    }
+
+
+table = pd.DataFrame({NAMES[kind]: summary(attacks) for kind, attacks in simulated.items()}).T
+table = table.astype({column: int for column in ["attacks", "victims", "countries", "networks", "nothing new"]})
+save_table(table.rename_axis("simulated attacker, training months"), "05_attacks")
+
+# %% [markdown]
+# A few simulated attacks of each type, to see what they are made of.
+
+# %%
+examples = pd.concat([attacks.sample(3, random_state=SETTINGS["seed"]) for attacks in simulated.values()])
+examples["attacker"] = examples["attacker"].map(NAMES)
+save_table(examples.set_index("attacker")[["time", "user", *VALUES]], "05_examples")
