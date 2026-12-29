@@ -15,8 +15,9 @@
 #
 # One extra clue asks if the exact IP address is new for the person. Section 5 tests whether it helps.
 #
-# **The rule that matters most:** a clue may never look into the future. The next function counts only logins from strictly
-# before the one being judged, and every personal clue is made with it.
+# **The rule that matters most:** a person's own counts may never look into the future. The next function counts only logins from
+# strictly before the one being judged, and every personal clue is made with it. The shares $P$ are counted once, over the learning months. So for a
+# training login they include some later logins of other people. For the exam, everything is in the past.
 
 
 # %%

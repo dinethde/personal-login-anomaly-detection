@@ -55,7 +55,8 @@ save(figure, "06_tree")
 
 # %% [markdown]
 # *"samples" is the share of training logins that get there, and "value" is the share of honest logins and of simulated thieves among
-# them. The whole tree as text:*
+# them. The whole tree as text. "class: True" means mostly simulated thieves. Two leaves can have the same class but different shares, and
+# the share is the score:*
 
 # %%
 print(export_text(tree, feature_names=MODEL_CLUES, decimals=2))

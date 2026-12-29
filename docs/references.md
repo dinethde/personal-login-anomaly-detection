@@ -1,6 +1,6 @@
 # References
 
-One list for all parts. Page numbers in the text are those of the PDF copies I read. Some are preprints, so they may differ from the published page numbers.
+One list for all parts. Page numbers in the text are those of the PDF copies used. Some are preprints, so they may differ from the published page numbers.
 
 - Abd, N.S., Maher, S.M., Alahmed, S., Hadi, R.N., Khalid, N.W. and Mohammed, M.T.A. (2026) 'A Leakage-Aware Walk-Forward Evaluation Framework for Detecting Suspicious User Activity in Enterprise Authentication Logs', *Babylonian Journal of Artificial Intelligence*, 2026, pp. 220-241. doi: 10.58496/BJAI/2026/020.
 - AL-Smadi, M. (2026) 'Multi-Axis Trust Modeling for Interpretable Account Hijacking Detection', *arXiv*, 2603.13246. Available at: https://arxiv.org/abs/2603.13246 (Accessed: 30 December 2026).

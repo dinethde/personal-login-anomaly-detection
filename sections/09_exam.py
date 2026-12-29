@@ -114,7 +114,8 @@ for period in PERIODS:
 
 # %% [markdown]
 # *Every method finds almost all easy simulated thieves. On the held-back home-network copycat of the exam months, logistic regression
-# caught the most at 1%, and the tree fell behind the network score.*
+# caught the most at 1%, and the tree fell behind the network score. This thief always uses a network that is new for the victim, so its column cannot be
+# compared directly with the ordinary copycat's.*
 #
 # ## More or fewer false alarms
 # The choice of 1% is a choice. This chart shows the first repeat for every allowance up to 10%.
@@ -141,7 +142,7 @@ for period in PERIODS:
 
 # %% [markdown]
 # *First the practice months, then the exam: the share of simulated copycats caught (upwards) for each share of honest logins that may raise
-# an alarm (to the right). Higher is better.*
+# an alarm (to the right). Higher is better. In the exam months the tree leads only up to about 1.6%. After that logistic regression stays ahead.*
 #
 # ## How much is luck?
 # The five repeats share the same honest logins, so they show only part of the luck. Here the people of the first repeat are drawn again

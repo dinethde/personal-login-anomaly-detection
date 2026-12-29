@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 5. The main method: logistic regression
 # Logistic regression gives each clue a **weight**, multiplies, and adds everything up. A high total means "looks like a thief".
-# Training finds the weights that separate honest logins from thieves best.
+# Training finds the weights with the lowest log loss, which punishes confident wrong answers most, plus a penalty on large weights.
 #
 # $$p = \frac{1}{1 + e^{-(b + w_1 x_1 + \dots + w_{16} x_{16})}}$$
 #
@@ -57,10 +57,11 @@ print(f"chosen: {best_clues}, C = {STRENGTH}")
 # ## What did it learn?
 # The chart shows the weight of each clue. Towards "thief" push: a new address, a country that is unusual for the person and a
 # network that is unusual for the person. "Rare for everyone" pushes the other way. The reason: a rare value that this person *always* uses, such as a
-# foreigner's home country, is no sign of a thief. Only the difference between "unusual for you" and "rare for everyone" counts.
+# foreigner's home country, is no sign of a thief. So the two work against each other. For the network, one more point of surprise adds 0.59 and one more point of rarity takes away 0.27.
+# For the country they nearly cancel: +1.00 and -1.18. That is a weakness, and Part D shows what it costs.
 #
-# Two cautions. Related clues share their weight, so one weight should not be read on its own. And the last two kinds of simulated thief only target people from
-# Norway, which makes rare countries look a little safer than they may be.
+# Two cautions. Related clues share their weight, so one weight should not be read on its own. And two of the three kinds of simulated thief used in
+# training only target people from Norway, which probably makes rare countries look safer than they are.
 
 # %%
 regression = train_regression(train_clues, train_is_thief, MODEL_CLUES, STRENGTH)
