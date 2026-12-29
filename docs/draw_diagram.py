@@ -50,9 +50,9 @@ row(8.1, GREY, [
 lane(4.95, "LEARN: February to August 2020", BLUE)
 row(5.1, BLUE, [
     ("5. Simulated thieves", "Failed attack rows in the place\nof real logins, with the same\nclues as honest ones"),
-    ("6. Train", "Logistic regression and one\ndecision tree, on honest logins\nand thieves of 8,000 people"),
+    ("6. Train", "Logistic regression and one\ndecision tree, on honest logins\nof 6,714 people, and thieves"),
     ("7. Choose", "Settings and the rival, on\n2,000 people kept aside"),
-    ("Locked", "Models, settings and exam\nrules are saved before the\nexam is opened"),
+    ("Locked", "Settings, code and exam rules\nare saved, after a trial on the\npractice months"),
 ])
 lane(1.95, "JUDGE: December 2020 to February 2021", ORANGE)
 row(2.1, ORANGE, [
@@ -67,7 +67,7 @@ axis.plot([2.05, 13.15, 13.15], [7.62, 7.62, 8.1], color=INK, linewidth=1.7)
 axis.text(7.6, 7.75, "clues of logins from the learning months", fontsize=10.5, style="italic", ha="center", va="center")
 arrow((2.05, 7.62), (2.05, 6.6))
 axis.plot([5.75, 13.15, 13.15], [4.62, 4.62, 5.1], color=INK, linewidth=1.7)
-axis.text(9.4, 4.75, "trained models and settings", fontsize=10.5, style="italic", ha="center", va="center")
+axis.text(9.4, 4.75, "settings, and models trained anew for each of five repeats", fontsize=10.5, style="italic", ha="center", va="center")
 arrow((5.75, 4.62), (5.75, 3.6))
 arrow((9.45, 2.1), (9.45, 1.65), "alarms", (9.6, 1.83))
 figure.savefig(Path(__file__).with_name("diagram.png"), dpi=120, bbox_inches="tight", facecolor="white")
