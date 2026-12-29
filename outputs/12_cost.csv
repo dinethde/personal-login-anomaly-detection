@@ -1,10 +1,10 @@
 ,measured
-make the training clues (s),0.4662
-train logistic regression (s),0.0561
-train the decision tree (s),0.1565
-"make the clues of 10,000 logins (s)",0.334
+make the training clues (s),0.4702
+train logistic regression (s),0.0582
+train the decision tree (s),0.1561
+"make the clues of 10,000 logins (s)",0.3498
 "score 10,000 logins, logistic regression (s)",0.0006
 "score 10,000 logins, decision tree (s)",0.0004
 "score 1 login, logistic regression (s)",0.0004
 sample file (MB),4.2012
-this whole notebook so far (s),39.0192
+this whole notebook so far (s),55.9961
