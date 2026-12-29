@@ -1,0 +1,10 @@
+comparison,passes the rule
+B: + this user against A: everyone,no
+C: + similar users against A: everyone,no
+C: + similar users against B: + this user,no
+B: + this user against Freeman score,no
+C: + similar users against Freeman score,yes
+B: + this user against Logistic regression,no
+C: + similar users against Logistic regression,no
+B: + this user against One clue: network ratio,no
+C: + similar users against One clue: network ratio,no

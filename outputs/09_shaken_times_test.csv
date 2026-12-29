@@ -1,0 +1,13 @@
+times,model,naive (simulated),VPN (simulated),targeted (simulated),marked takeovers
+published times,A: everyone,0.506,0.428,0.414,0.529
+published times,B: + this user,0.78,0.405,0.191,0.5
+published times,C: + similar users,0.874,0.407,0.14,0.5
+published times,Freeman score,0.025,0.204,0.002,0.0
+published times,Logistic regression,0.996,0.735,0.652,0.559
+published times,One clue: network ratio,0.996,0.685,0.661,0.235
+shaken by up to 1 hour,A: everyone,0.547,0.412,0.385,0.471
+shaken by up to 1 hour,B: + this user,0.881,0.399,0.156,0.559
+shaken by up to 1 hour,C: + similar users,0.872,0.319,0.125,0.5
+shaken by up to 1 hour,Freeman score,0.025,0.204,0.002,0.0
+shaken by up to 1 hour,Logistic regression,0.996,0.732,0.65,0.559
+shaken by up to 1 hour,One clue: network ratio,0.996,0.685,0.661,0.235

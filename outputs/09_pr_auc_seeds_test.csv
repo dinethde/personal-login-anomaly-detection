@@ -1,0 +1,19 @@
+attack,model,average,lowest,highest
+naive (simulated),A: everyone,0.142,0.132,0.15
+VPN (simulated),A: everyone,0.097,0.082,0.115
+targeted (simulated),A: everyone,0.094,0.082,0.109
+naive (simulated),B: + this user,0.249,0.181,0.319
+VPN (simulated),B: + this user,0.052,0.048,0.059
+targeted (simulated),B: + this user,0.016,0.011,0.021
+naive (simulated),C: + similar users,0.421,0.374,0.528
+VPN (simulated),C: + similar users,0.072,0.065,0.081
+targeted (simulated),C: + similar users,0.031,0.02,0.05
+naive (simulated),Freeman score,0.006,0.006,0.007
+VPN (simulated),Freeman score,0.025,0.023,0.027
+targeted (simulated),Freeman score,0.007,0.007,0.008
+naive (simulated),Logistic regression,0.856,0.848,0.87
+VPN (simulated),Logistic regression,0.335,0.317,0.351
+targeted (simulated),Logistic regression,0.219,0.195,0.232
+naive (simulated),One clue: network ratio,0.228,0.22,0.24
+VPN (simulated),One clue: network ratio,0.129,0.124,0.134
+targeted (simulated),One clue: network ratio,0.124,0.114,0.133

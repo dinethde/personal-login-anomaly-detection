@@ -1,0 +1,10 @@
+attack,model,average,lowest,highest,attacks
+naive (simulated),A: everyone,0.482,0.408,0.563,103.8
+naive (simulated),B: + this user,0.678,0.469,0.86,103.8
+naive (simulated),C: + similar users,0.872,0.817,0.939,103.8
+VPN (simulated),A: everyone,0.443,0.405,0.518,92.2
+VPN (simulated),B: + this user,0.196,0.096,0.247,92.2
+VPN (simulated),C: + similar users,0.312,0.238,0.424,92.2
+targeted (simulated),A: everyone,0.395,0.333,0.464,96.4
+targeted (simulated),B: + this user,0.045,0.0,0.146,96.4
+targeted (simulated),C: + similar users,0.189,0.071,0.31,96.4
