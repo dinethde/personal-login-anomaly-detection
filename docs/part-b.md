@@ -61,15 +61,15 @@ The set-up ratings are my own judgement. Times are the middle of five runs on on
 | **Input** | Clues of one login | Habits of one user | Clues of one login, plus a label |
 | **Data availability** | Good: trains on normal logins | Good: no labels, but users with few logins give weak evidence | Weak: needs attack examples; I had to simulate them |
 | **Time to set up** | Medium: clues, scaling, network size | Low to medium: profile and choice of k | Low once clues exist, but the examples must be made |
-| **Time to train** | 10.8 to 17.9 s by version | 0.055 s (chosen k only) | 0.134 s |
-| **Time to score 55,081 logins** | 0.0041 s (version C) | 0.0018 s | 0.0017 s |
+| **Time to train** | 9.2 to 15.5 s by version | 0.054 s (chosen k only) | 0.131 s |
+| **Time to score 55,081 logins** | 0.0044 s (version C) | 0.0017 s | 0.0017 s |
 | **Output** | Surprise score and a mistake per clue | Group number | Attack score or probability |
 | **Main strength** | No attack examples in training | Finds users with similar habits | Quick, caught most simulated attacks |
 | **Main weakness** | Can copy attacks well | Groups may not be real | Only shown the attacks it is given |
 | **Caught, simulated** | C: 0.904 / 0.419 / 0.222 | No score of its own | 0.991 / 0.734 / 0.664 |
 | **Caught, marked takeovers** | C: 0.576 | No score of its own | 0.559 |
 
-The scoring times assume the clues are ready. Making them for the same logins took another 0.396 s.
+The scoring times assume the clues are ready. Making them for the same logins took another 0.394 s.
 
 ## Choice for Part C
 

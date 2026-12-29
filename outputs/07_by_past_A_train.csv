@@ -1,5 +1,5 @@
 earlier logins,normal (false alarms),naive (simulated),VPN (simulated),targeted (simulated),marked takeovers
-0,"4% of 1,131",-,-,-,80% of 46
-1 to 7,"4% of 5,738","23% of 1,251","2% of 1,292","1% of 1,280",84% of 45
-8 to 19,"4% of 2,236",23% of 632,2% of 590,1% of 616,100% of 8
-20 or more,"14% of 1,034",23% of 128,5% of 129,2% of 115,67% of 3
+0,"6% of 1,131",-,-,-,33% of 46
+1 to 7,"5% of 5,738","40% of 1,251","37% of 1,292","36% of 1,280",40% of 45
+8 to 19,"5% of 2,236",43% of 632,38% of 590,36% of 616,25% of 8
+20 or more,"3% of 1,034",45% of 128,36% of 129,42% of 115,67% of 3

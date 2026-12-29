@@ -10,7 +10,7 @@ or the network ratio alone, with one point to remember: logistic regression has 
 - Judged: test months (8 September to 30 November). 51,368 normal logins of regular users and 3,713 of short users; for each
   seed 514 naive, 514 VPN and 514 targeted **simulated** attacks; 34 **marked takeovers** (not simulated by me).
 - Seeds 1 to 5: each trains again and draws new attacks. The m check and the shaken times use seed 1 only.
-- Section 9 took 384 s in this run, a little over the 6 minutes aimed for.
+- Section 9 took 336 s in the corrected run (see the end of this note).
 
 All files named below are in `outputs/`.
 
@@ -149,15 +149,15 @@ autoencoder times are those of the five seeds, so they also differ by the number
 
 | Step | Middle, s | Average, s | Lowest to highest, s | Energy estimate, J |
 |---|---|---|---|---|
-| k-means training (chosen k only) | 0.055 | 0.055 | 0.054-0.056 | 0.55 |
-| Autoencoder A training | 15.5 | 16.7 | 7.5-27.3 | 155 |
-| Autoencoder B training | 10.8 | 10.5 | 7.2-12.4 | 108 |
-| Autoencoder C training | 17.9 | 18.8 | 11.3-28.5 | 179 |
-| Logistic regression training | 0.134 | 0.134 | 0.132-0.135 | 1.34 |
-| Making the clues (needed by all) | 0.396 | 0.397 | 0.395-0.403 | 3.96 |
-| k-means scoring (profile ready) | 0.0018 | 0.0018 | 0.0017-0.0018 | 0.018 |
-| Autoencoder C scoring | 0.0041 | 0.0044 | 0.0039-0.0058 | 0.041 |
-| Logistic regression scoring | 0.0017 | 0.0018 | 0.0017-0.0020 | 0.017 |
+| k-means training (chosen k only) | 0.054 | 0.053 | 0.053-0.054 | 0.54 |
+| Autoencoder A training | 13.4 | 14.4 | 7.0-23.2 | 134 |
+| Autoencoder B training | 9.2 | 9.1 | 6.3-11.1 | 92 |
+| Autoencoder C training | 15.5 | 16.4 | 9.8-25.1 | 155 |
+| Logistic regression training | 0.131 | 0.132 | 0.131-0.134 | 1.3 |
+| Making the clues (needed by all) | 0.394 | 0.393 | 0.388-0.397 | 3.9 |
+| k-means scoring (profile ready) | 0.0017 | 0.0017 | 0.0017-0.0018 | 0.017 |
+| Autoencoder C scoring | 0.0044 | 0.0048 | 0.0044-0.0063 | 0.044 |
+| Logistic regression scoring | 0.0017 | 0.0017 | 0.0016-0.0020 | 0.017 |
 
 **The energy is an estimate, not a measurement:** seconds times an assumed 10 watts for one busy core with its memory. The 10
 watts is my own round figure with no source behind it. The task cards mention an agreed energy estimate, but the gap list holds
@@ -182,7 +182,10 @@ no method for it, so this one is new.
 - The "why" of these results is not shown by any table here. A guess, not tested: the autoencoder learns to copy personal clues
   such as a "new" flag well enough that a changed value adds little to the average mistake.
 
-## A fault in the repository, not in the results
-The files `outputs/01` to `08` committed before this run were made before the settings were locked: a rerun of the same code
-gives other numbers (for example `04_training.csv`), and two reruns agree with each other. The test files above all come from
-the locked settings. I left the older files as they were; they need one fresh full run and a commit.
+## Checked again from a fresh copy
+The same day I ran everything again from a fresh copy of the code. Every catch rate, verdict, what-if check and fairness share
+came out the same. Two things were corrected:
+
+- The one-core setting did not reach all of the maths library, and idle threads slowed the training. The times above come from
+  the corrected run, which took 6 min 50 s in all. No result changed.
+- The files `outputs/01` to `08` had been saved before the settings were locked. They now come from the locked settings.
