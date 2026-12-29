@@ -82,6 +82,8 @@ print("the Freeman score of 200 random training logins matches a slow recount")
 # The autoencoder has never seen an attack.
 
 # %%
+import warnings  # noqa: E402
+
 from sklearn.linear_model import LogisticRegression  # noqa: E402 - imported where it is first used
 
 
@@ -110,12 +112,13 @@ def train_logistic(clues_normal, clues_attack, settings=None):
     names = VERSIONS["C"]
     average = clues_normal[names].mean()
     spread = clues_normal[names].std().replace(0, 1)  # a clue that never varies must not divide by zero
-    # sklearn 1.10 takes alpha, which is 1 / C
-    model = LogisticRegression(alpha=1 / settings["logistic"]["strength"], class_weight="balanced", max_iter=1000)
+    model = LogisticRegression(C=settings["logistic"]["strength"], class_weight="balanced", max_iter=1000)
     baseline = LogisticBaseline(names, average, spread, model)
     clues = pd.concat([clues_normal, clues_attack])
     is_attack = np.repeat([0, 1], [len(clues_normal), len(clues_attack)])
-    model.fit(baseline.scale(clues), is_attack)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", FutureWarning)  # the newest sklearn renames C, older ones only know C
+        model.fit(baseline.scale(clues), is_attack)
     return baseline
 
 
