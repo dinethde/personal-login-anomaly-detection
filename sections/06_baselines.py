@@ -20,6 +20,10 @@
 #   more targeted ones.
 
 # %%
+import warnings
+
+from sklearn.linear_model import LogisticRegression
+
 FREEMAN_M = 2  # Freeman's assumed number of unseen values; not the same thing as the m of my own blend
 
 
@@ -87,11 +91,6 @@ print("the Freeman score of 200 random training logins matches a slow recount")
 # The autoencoder has never seen an attack.
 
 # %%
-import warnings  # noqa: E402
-
-from sklearn.linear_model import LogisticRegression  # noqa: E402 - imported where it is first used
-
-
 class LogisticBaseline:
     """A trained logistic regression, with the scaling it was trained with."""
 
@@ -133,8 +132,7 @@ def train_logistic(clues_normal, clues_attack, settings=None):
 # read on its own.
 
 # %%
-normal_fit = logins[logins["part"] == "fit"]
-simulated = pd.concat([make_attacks(kind, "train", SETTINGS["seed"], users_of("fit")) for kind in KINDS], ignore_index=True)
-logistic = train_logistic(all_clues(normal_fit), all_clues(simulated))
-print(f"logistic regression learned from {len(normal_fit):,} normal logins and {len(simulated):,} simulated attacks")
+known_attacks = pd.concat([make_attacks(kind, "train", SETTINGS["seed"], users_of("fit")) for kind in KINDS], ignore_index=True)
+logistic = train_logistic(clues_fit, all_clues(known_attacks))
+print(f"logistic regression learned from {len(clues_fit):,} normal logins and {len(known_attacks):,} simulated attacks")
 save_table(logistic.weights.round(3), "06_logistic_weights")

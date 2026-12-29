@@ -78,12 +78,11 @@ def rows_of_random_networks(pool, count, rng):
 
 def common_devices(victims, rng):
     """Browser, system and device of random normal training logins, never one of the victim's own."""
-    everyone = logins[logins["part"] != ""]
-    owners = everyone["user"].to_numpy()
-    picks = rng.integers(len(everyone), size=len(victims))
+    owners = training["user"].to_numpy()
+    picks = rng.integers(len(training), size=len(victims))
     while (own := owners[picks] == victims.to_numpy()).any():
-        picks[own] = rng.integers(len(everyone), size=own.sum())
-    return everyone[DEVICE_VALUES].iloc[picks].to_numpy()
+        picks[own] = rng.integers(len(training), size=own.sum())
+    return training[DEVICE_VALUES].iloc[picks].to_numpy()
 
 
 def users_of(part):
@@ -140,7 +139,7 @@ for kind, attacks in simulated.items():
             assert devices[(attack.browser, attack.system, attack.device)] == devices.max()
 
 # Building attacks must leave the past alone: the normal logins get the same clues as before any attack existed.
-assert build_clues(training).equals(clues_training)
+assert build_clues(training).equals(clues_so_far)
 print("the simulated attacks pass their checks")
 
 # %% [markdown]
@@ -168,7 +167,7 @@ NAMES = {"naive": "naive (simulated)", "vpn": "VPN (simulated)", "targeted": "ta
 NEW_FLAGS = [f"new_{column}" for column in VALUES]
 
 
-def summary(attacks):
+def describe_attacks(attacks):
     nothing_new = (build_clues(attacks)[NEW_FLAGS] == 0).all(axis=1)
     return {
         "attacks": len(attacks),
@@ -181,7 +180,7 @@ def summary(attacks):
     }
 
 
-table = pd.DataFrame({NAMES[kind]: summary(attacks) for kind, attacks in simulated.items()}).T
+table = pd.DataFrame({NAMES[kind]: describe_attacks(attacks) for kind, attacks in simulated.items()}).T
 table = table.astype({column: int for column in ["attacks", "victims", "countries", "networks", "nothing new"]})
 save_table(table.rename_axis("simulated attacker, training months"), "05_attacks")
 

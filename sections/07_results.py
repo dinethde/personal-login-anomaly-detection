@@ -10,6 +10,8 @@
 # user, compared with everyone? If a model cannot beat one clue, that is worth knowing.
 
 # %%
+from sklearn.metrics import average_precision_score, precision_recall_curve
+
 MODEL_NAMES = {
     "A": "A: everyone", "B": "B: + this user", "C": "C: + similar users",
     "freeman": "Freeman score", "logistic": "Logistic regression", "network": "One clue: network ratio",
@@ -72,8 +74,6 @@ def weights_for_all_users(rows):
 
 def train_all(seed, trained=None):
     """The models that learn. `trained` can hold autoencoders that were already trained with this seed."""
-    fit, tune = logins[logins["part"] == "fit"], logins[logins["part"] == "tune"]
-    clues_fit, clues_tune = all_clues(fit), all_clues(tune)
     known_attacks = pd.concat([make_attacks(kind, "train", 1000 + seed, users_of("fit")) for kind in KINDS], ignore_index=True)
     models = dict(trained or {version: train_version(version, clues_fit, clues_tune, seed) for version in VERSIONS})
     models["logistic"] = train_logistic(clues_fit, all_clues(known_attacks))
@@ -144,9 +144,6 @@ save_table(catch_table(scored, everyone=True).round(3), f"07_catch_rate_all_user
 # So the curves are for comparing models. A real service sees far fewer attacks, and its precision would be much lower.
 
 # %%
-from sklearn.metrics import average_precision_score, precision_recall_curve
-
-
 print(", ".join(f"{len(regular) / len(scored[kind]):.0f} normal logins for each {ATTACK_NAMES[kind]} attack" for kind in KINDS))
 
 

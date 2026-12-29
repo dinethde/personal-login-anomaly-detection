@@ -144,7 +144,7 @@ save_table(GROUP_TABLE, "03_groups")
 
 # %%
 training_groups = group_of(training)
-assert ((training_groups == -1) == (clues_training["past_logins"] == 0)).all()  # no group only with no past
+assert ((training_groups == -1) == (clues_so_far["past_logins"] == 0)).all()  # no group only with no past
 
 
 def slow_group(login):
@@ -234,10 +234,10 @@ def all_clues(events, m=None):
 # ## Checks on the group clue
 
 # %%
-training_clues = all_clues(training)
-assert training_clues.index.equals(training.index)
-assert np.isfinite(training_clues.to_numpy()).all()
-assert (training_clues.loc[training_groups == -1, "group_ratio"] == 0).all()
+clues_training = all_clues(training)
+assert clues_training.index.equals(training.index)
+assert np.isfinite(clues_training.to_numpy()).all()
+assert (clues_training.loc[training_groups == -1, "group_ratio"] == 0).all()
 
 
 def slow_group_ratio(login, group, m):
@@ -253,5 +253,5 @@ def slow_group_ratio(login, group, m):
 
 for position in np.random.default_rng(SETTINGS["seed"]).choice(len(training), 100, replace=False):
     slow = slow_group_ratio(training.iloc[position], training_groups[position], SETTINGS["m"])
-    assert np.isclose(slow, training_clues["group_ratio"].iloc[position]), training.index[position]
+    assert np.isclose(slow, clues_training["group_ratio"].iloc[position]), training.index[position]
 print("the group clue of 100 random logins matches a slow recount")
