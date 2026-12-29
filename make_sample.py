@@ -1,4 +1,5 @@
-"""Makes the small sample that goes inside the notebook. Every row is real: nothing is made up here.
+"""Makes the small sample that goes inside the notebook. The rows are copied as they are: this script makes nothing up. The published data itself is
+artificial, made by its authors to follow the patterns of real logins.
 
 Usage: python make_sample.py <path to rba-dataset.csv>
 Data: Wiefling et al. (2022), https://github.com/das-group/rba-dataset, licence CC BY 4.0.
@@ -12,8 +13,8 @@ import pandas as pd
 SEED = 42
 START, END = "2020-02-03", "2020-12-01"  # December to February has no takeovers, so it is not used
 TRAIN_END, TEST_START = "2020-09-01", "2020-09-08"
-N_REGULAR = 20_000  # random users with 5 or more normal logins
-N_SHORT = 2_000  # random users with 1 to 4 normal logins
+N_REGULAR = 20_000  # random users with 5 or more normal logins in the training months
+N_SHORT = 5_000  # random users with fewer than that, also those who first appear later
 N_POOL = 4_000  # failed logins from attack IPs, per period and place
 MAIN_COUNTRY = "NO"
 CHUNK = 2_000_000
@@ -35,17 +36,27 @@ def read(path, names):
 
 
 def choose_users(path):
-    """Counts normal logins per user, then picks the users. Returns {user: group}."""
+    """Counts normal logins per user, then picks the users. Returns {user: group}.
+
+    Only the training months decide the group. Choosing by later logins would favour users who stay active and predictable
+    in the test months, and make the false alarms look too low.
+    """
     counts, taken_over = [], set()
     for part in read(path, ["Login Timestamp", "User ID", "Login Successful", "Is Attack IP", "Is Account Takeover"]):
         normal = part["successful"] & ~part["attack_ip"] & ~part["takeover"]
-        counts.append(part.loc[normal, "user"].value_counts())
+        months = np.select([part["time"] < TRAIN_END, part["time"] >= TEST_START], ["train", "test"], default="gap")
+        counts.append(pd.crosstab(part.loc[normal, "user"], months[normal]))
         taken_over |= set(part.loc[part["takeover"], "user"])
-    counts = pd.concat(counts).groupby(level=0).sum().sort_index()
+    counts = pd.concat(counts).fillna(0).groupby(level=0).sum().sort_index()
+    is_regular = counts["train"] >= 5
     rng = np.random.default_rng(SEED)
-    regular = rng.choice(counts.index[counts >= 5], N_REGULAR, replace=False)
-    short = rng.choice(counts.index[counts < 5], N_SHORT, replace=False)
-    print(f"users to choose from: {(counts >= 5).sum():,} regular, {(counts < 5).sum():,} short, {len(taken_over)} taken over")
+    regular = rng.choice(counts.index[is_regular], N_REGULAR, replace=False)
+    short = rng.choice(counts.index[~is_regular], N_SHORT, replace=False)
+    # How large each group is in the full file: needed to weigh the groups when one number for all users is wanted.
+    group = np.where(is_regular, "regular", "short")
+    population = counts.groupby(group).agg(users=("train", "size"), normal_train=("train", "sum"), normal_test=("test", "sum"))
+    population.astype(int).rename_axis("group").to_csv(Path(__file__).with_name("population.csv"))
+    print(population.astype(int), f"\n{len(taken_over)} users taken over")
     # A random user who was also taken over stays "random": they were picked by chance.
     return {u: "takeover" for u in taken_over} | {u: "short" for u in short} | {u: "regular" for u in regular}
 
