@@ -1,0 +1,9 @@
+,A: everyone,B: + this user,C: + similar users
+"normal logins asked again, regular users",0.033,0.068,0.061
+"users asked at least once, regular users",0.078,0.153,0.174
+"normal logins asked again, short users",0.05,0.074,0.051
+"users asked at least once, short users",0.062,0.112,0.086
+caught: naive (simulated),0.416,0.854,0.901
+caught: VPN (simulated),0.405,0.5,0.461
+caught: targeted (simulated),0.381,0.284,0.193
+caught: marked takeovers,0.324,0.706,0.618
