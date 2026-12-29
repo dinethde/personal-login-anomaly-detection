@@ -119,7 +119,8 @@ save(
 )
 
 # %% [markdown]
-# *Only the network can give these simulated copycats away.*
+# *Only the network and the IP address can give these simulated copycats away. The address is new for nearly every simulated thief, but also for
+# about a quarter of honest logins, so it helps little (section 5).*
 
 # %%
 for kind, thieves in example_thieves.items():

@@ -1,5 +1,5 @@
 # %% [markdown]
-# # 11. The marked real thefts
+# # 11. The marked thefts
 # The data marks 34 successful logins of September to November as thefts. I did not make these, but version 1 of this project already saw its results on them, so
 # this is **not a fresh test**. They were not used for training or for any choice. There are few of them, so the table counts them
 # and never mixes them with simulated thieves. The exam months hold no marked theft.
@@ -29,4 +29,5 @@ for allowance in ALLOWANCES:
 save(pd.DataFrame(counted).T.rename_axis(["false alarms", "marked thefts caught"]), "11_real_thefts")
 
 # %% [markdown]
-# *Already seen in version 1. Where two numbers are given, they are the lowest and the highest count of the five repeats.*
+# *Already seen in version 1. Where two numbers are given, they are the lowest and the highest count of the five repeats. The line gives 1% false
+# alarms for the main people. 29 of the 34 victims have a shorter history, where the same line gives more false alarms (section 10).*

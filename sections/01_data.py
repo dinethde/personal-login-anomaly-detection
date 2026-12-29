@@ -114,14 +114,8 @@ print(
 # devices.*
 #
 # ## Split by date
-# A real service learns from the past and judges the future, so the split is by date.
-#
-# | Period | Dates | Used for |
-# |---|---|---|
-# | learn | 3 February to 31 August 2020 | training, and choosing the settings |
-# | gap | 1 to 7 September | nothing, so that near-identical logins do not sit on both sides |
-# | practice | 8 September to 30 November | trying out the whole exam. **Version 1 of this project already saw these months** |
-# | exam | 1 December 2020 to 28 February 2021 | the final test, opened once |
+# A real service learns from the past and judges the future, so the split is by date. The four periods are in Table C3. **Version 1 of
+# this project already saw the practice months**, so only the exam months are a fresh test.
 #
 # A login is **honest** if it worked, does not come from a known attack address and is not marked as a theft.
 
@@ -173,8 +167,8 @@ assert split.loc["practice", "last"] < pd.Timestamp("2020-12-01") <= split.loc["
 assert not set(training_people) & set(aside_people)
 
 # %% [markdown]
-# **The lock on the exam.** The logins to be judged can only be fetched with this function. It refuses to give the exam logins
-# while the exam is closed.
+# **The lock on the exam.** All scoring of honest logins goes through this function. It refuses to give the exam logins while the exam is
+# closed. It is a reminder, not a real barrier: the exam rows sit in the same table.
 
 
 # %%

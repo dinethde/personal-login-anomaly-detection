@@ -1,7 +1,8 @@
 # %% [markdown]
 # # 7. Following one login from start to end
 # Here is one honest login, and one simulated copycat who takes its place: the same person at the same moment. Both are followed from
-# the raw row to the decision. The person was kept aside, so neither model has seen them.
+# the raw row to the decision. The person was kept aside, so neither model has seen them. I show the first pair where the thief is caught and the honest
+# login passes. Nearly half of the simulated copycats are not caught.
 
 # %%
 regression_score = METHODS["logistic regression"]

@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 8. Tests with known answers
-# Each part is tested on a tiny made-up example. The right answers were worked out by hand first. The table shows them beside what the
-# code gives.
+# Most tests use a tiny made-up example, and a few use the sample. For the made-up ones, the right answer was worked out from the rule, not
+# taken from the code. The table shows it beside what the code gives.
 
 # %%
 from io import StringIO
