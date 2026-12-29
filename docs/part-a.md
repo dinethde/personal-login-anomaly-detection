@@ -1,20 +1,18 @@
 # Part A: Application area review
 
-The chosen domain is data mining, applied to login records. The problem is account takeover, where someone logs in with a stolen password. The password is correct, so the service must look for other warning signs. This review also covers payment fraud, where harmful cases are also rare.
+The chosen domain is data mining, applied to login records. The problem is account takeover, where someone logs in with a stolen password. The service must then look for other warning signs. I also review payment fraud, where harmful cases are rare too.
 
 ## Learning from labelled fraud
 
-In supervised learning, a model learns from records already marked as fraud or normal. Ali et al. (2022, p. 19) found that earlier financial fraud studies focused on supervised methods. They ask for more work on anomaly detection, which looks for records that do not fit the normal pattern.
+In supervised learning, a model learns from records already marked as fraud or normal. Ali et al. (2022, p. 19) found that earlier financial fraud studies focused on supervised methods. They ask for more work on anomaly detection, which looks for unusual records.
 
-Rare fraud makes accuracy misleading. Manorom et al. (2024, pp. 3-4) tested five models on simulated customers. Four reached at least 99.82% accuracy but caught none of the eight test frauds. Naive Bayes, with the lowest accuracy (94.14%), caught two. Eight frauds are too few to rank models, but accuracy clearly hid the failure.
+Rare fraud makes accuracy misleading. Manorom et al. (2024, pp. 3-4) tested five models on simulated customers. Four reached at least 99.82% accuracy but caught none of the eight test frauds. Naive Bayes, with the lowest accuracy (94.14%), caught two. Eight frauds cannot rank models, but accuracy clearly hid the failure.
 
-Hashemi et al. (2023, pp. 5, 8) gave the rare class more weight. Their boosting and voting models, which combine many simpler models, reached a recall (the share of frauds caught) of 0.79 to 0.81. Without an unweighted comparison, the paper does not show that weighting caused this.
-
-Learned models can also add to fixed rules. In Wei et al. (2013, p. 24), frauds caught by a new system but missed by an Australian bank's rules made up 16.8% of all frauds. However, the system's weights were set using test data, so the result may be optimistic (p. 23).
+Hashemi et al. (2023, pp. 5, 8) gave the rare class more weight and reached a recall (the share of frauds caught) of 0.79 to 0.81 with boosting and voting models, but reported no unweighted comparison. Wei et al. (2013, pp. 23-24) show that a learned model can add to a bank's fixed rules, although they set its weights using test data.
 
 ## Learning what is normal
 
-Other models need no fraud labels for training. Fuentes et al. (2025, pp. 7-10) trained autoencoders on one year of staff activity logs from a financial institution. An autoencoder is a neural network that learns to rebuild its input. Badly rebuilt records are treated as unusual. The models flagged 5.09% and 4.61% of test records against a 5% target (pp. 10-11). This shows that the alarm threshold was well set, not that attacks were caught. The study had very few known attacks to test on (p. 11).
+Other models need no fraud labels for training. Fuentes et al. (2025, pp. 7-10) trained autoencoders on one year of staff activity logs from a financial institution. An autoencoder is a neural network that learns to rebuild its input. Badly rebuilt records are treated as unusual. The models flagged 5.09% and 4.61% of test records against a 5% target (pp. 10-11). This shows a well-set alarm threshold, not that attacks were caught; there were very few known attacks (p. 11).
 
 ## Judging people against their own past
 
@@ -26,13 +24,13 @@ Wiefling et al. (2022, p. 6) tested this type of score on a Norwegian login serv
 
 ## Using peer groups
 
-Peer groups may help when a user has little history. Carminati et al. (2015, p. 11) also score such customers using similar customers. For one type of synthetic bank-transfer fraud, 70% to 74% of cases against these customers were ranked correctly. For brand-new customers, who are compared with everyone instead, it was only 3% to 7% (pp. 11, 17).
+A peer group is a set of similar users. It may help when a user has little history. K-means is a common way to form groups: it splits records into k clusters around their centres. Carminati et al. (2015, p. 11) also score such customers using similar customers. For one type of synthetic bank-transfer fraud, 70% to 74% of cases against these customers were ranked correctly. For brand-new customers, compared with everyone instead, it was 3% to 7% (pp. 11, 17).
 
-Carcillo et al. (2021, pp. 5-7) already compare three views on card payments: everyone, one card, and a cluster of similar cardholders found with k-means. They call the cluster view the most promising (p. 20), but their evidence is mixed. Adding all the cluster scores to a supervised model made it worse. Adding one improved PR-AUC (defined below the table), but not precision among the top 100 cards (pp. 13, 17). Cards with fewer than 10 training transactions were removed (p. 10), so the study cannot show whether groups help new users.
+Carcillo et al. (2021, pp. 5-7) compare three views on card payments: everyone, one card, and a cluster of similar cardholders found with k-means. They call the cluster view the most promising (p. 20), but adding all the cluster scores to a supervised model made it worse. Adding one improved PR-AUC (defined below the table), but not precision among the top 100 cards (pp. 13, 17). Cards with fewer than 10 training transactions were removed (p. 10), so the study cannot show whether groups help new users. On the login data used in my project, Sasikumar and Nagarajan (2026, pp. 5-6, 11) applied k-means to set risk thresholds, not to group users.
 
 ## How fair the tests are
 
-Different tests make these results hard to compare. Hashemi et al. (2023, p. 7) split their data at random, as do Sasikumar and Nagarajan (2026, p. 7), who use the same login dataset as this project. A random split can train on later records and test on earlier ones, unlike real use. Jesus et al. (2022, p. 6) split by time and compare false alarms between age groups, although their data is synthetic (p. 5). Dal Pozzolo et al. (2015, pp. 3, 5) measure precision among the 100 riskiest transactions each day, to match what staff can check.
+Different tests make results hard to compare. Hashemi et al. (2023, p. 7) split their data at random, as do Sasikumar and Nagarajan (2026, p. 7). This can train on later records and test on earlier ones. Jesus et al. (2022, p. 6) split by time and compare false alarms between age groups, although their data is synthetic (p. 5). Dal Pozzolo et al. (2015, pp. 3, 5) measure precision among the 100 riskiest transactions each day, to match what staff can check. I also split by time, and compare models at equal false-alarm shares.
 
 ## Comparison of approaches
 
@@ -48,25 +46,31 @@ Different tests make these results hard to compare. Hashemi et al. (2023, p. 7) 
 
 AUC measures how well a score ranks attacks above normal logins (1 is perfect, 0.5 is guessing). PR-AUC is a similar measure based on precision and recall.
 
-## The gap and the project's question
+## What I take into my prototype
 
-Comparing everyone, one person and a group is not new. However, none of the papers reviewed was found to compare these three views on login data and report new users separately.
+My goal is to find out whether knowing the user, and similar users, catches more takeovers without more false alarms. I take three module techniques into Part B:
 
-A second gap concerns the type of data. Wiefling et al. (2022, p. 5) tested machine learning outlier methods on some of their logins and rejected them. One reason was that login features are categories with no order, such as browser names. This project will turn them into numbers for an autoencoder, using ratios like those of Freeman et al. (2016, p. 3). This may not solve their other concerns, such as sparse data per user.
+- **Autoencoder** (a neural network), my main model. It learns from normal logins only.
+- **K-means** (clustering), to form peer groups of users.
+- **Logistic regression** (a supervised model), as a comparison. It learns from simulated attacks.
 
-The project uses the public version of this dataset, which is synthesised from the real logins (das-group, 2022). It asks: does adding personal clues (the user's own past) and group clues (similar users) catch more takeovers, with fewer false alarms, than a model that only knows what is normal for everyone? And does it beat the Freeman score?
+A version of the Freeman score, which is not a module technique, is an extra rival.
+
+There is evidence against my choice. Wiefling et al. (2022, p. 5) tested machine learning outlier methods on some of their logins and rejected them. One reason was that login features are categories with no order, such as browser names. I turn them into numbers, partly with ratios like Freeman's. This may not answer their concern about too little data per user.
+
+I use the public version of their dataset. It is artificial but follows real patterns: its authors state that the probabilities of the categorical values match the original logins (das-group, 2022). I counted 31,269,264 login attempts in the file, with 141 marked takeovers. These are too few to test on alone, so I also simulate attackers.
 
 ## Use of large language models
 
-I used Claude, a large language model made by Anthropic, for this coursework.
+I used Claude, a large language model made by Anthropic, for much of this coursework.
 
-- **Finding sources and planning (26-27 December 2026):** Claude helped to find papers and datasets, made notes on 22 papers, and helped to write the project plan. [Student to confirm: this is accurate, and which decisions were your own.]
-- **Checking sources (28 December 2026):** Claude Code (Claude Opus 5.6) extracted text from the brief and the papers, searched the web for further sources, compared the plan's claims with the papers, and prepared the references. It recorded a page number or web address for each fact.
-- **Writing and diagram (28 December 2026):** Claude Code wrote the first drafts of Parts A, B and C from those recorded facts, drew the system diagram in Figma, reviewed the drafts against the marking criteria and built the Word file. [Student to confirm: how you edited or rewrote the drafts.]
+- **Finding sources and planning (26-27 December 2026):** Claude helped to find papers and datasets, made notes on 22 papers, and helped to write the project plan.
+- **Sources and first drafts (28 December 2026):** Claude Code (Claude Opus 5.6) searched the web and alphaXiv, compared claims with the papers, recorded a page number or web address for each fact, and prepared references. It wrote first drafts of Parts A to C, drew a system diagram in Figma and reviewed the drafts.
+- **Design (29 December 2026):** Claude Code (Claude Opus and Sonnet 5.6) counted facts in the dataset, listed weak points in the design and recommended solutions. I chose the solutions.
+- **Code (29 December 2026):** Claude Code wrote the prototype code for data preparation, clues, peer groups, models, simulated attacks, results and tests. It tuned the settings on the training months, and a separate Claude agent reviewed the code.
+- **This part:** Claude Code rewrote this review to match the prototype.
 
-[Student to confirm: which papers you read yourself, and how you checked the facts, page numbers and references.]
-
-[Student to complete: any use of an LLM for the code, Parts D and E, or the video, or a statement that there was none.]
+[Student to confirm: that this list is accurate; how you checked and edited the work; and any LLM use for Parts D and E and the video.]
 
 ## References (Part A)
 
