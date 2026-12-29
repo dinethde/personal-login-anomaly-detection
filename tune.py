@@ -72,8 +72,8 @@ if __name__ == "__main__":
     tune = logins["part"] == "tune"
     CLUES = {"fit": all_clues(logins[logins["part"] == "fit"]), "tune": all_clues(logins[tune]),
              "normal": all_clues(logins[tune & (logins["group"] == "regular")]),
-             "known": pd.concat([all_clues(N["make_attacks"](kind, "train", 1000)) for kind in N["KINDS"]]),
-             **{kind: all_clues(N["make_attacks"](kind, "train", ATTACK_SEED)) for kind in N["KINDS"]}}
+             "known": pd.concat([all_clues(N["make_attacks"](kind, "train", 1000, N["users_of"]("fit"))) for kind in N["KINDS"]]),
+             **{kind: all_clues(N["make_attacks"](kind, "train", ATTACK_SEED, N["users_of"]("tune"))) for kind in N["KINDS"]}}
     jobs = list(itertools.product("ABC", LAYERS, LEARNING_RATES, PATIENCE, SEEDS))
     with multiprocessing.get_context("fork").Pool(WORKERS) as pool:
         rows = pool.map(try_autoencoder, jobs, chunksize=1)
