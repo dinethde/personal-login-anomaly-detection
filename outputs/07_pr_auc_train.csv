@@ -1,7 +1,7 @@
 area under the curve (PR-AUC),naive (simulated),VPN (simulated),targeted (simulated)
-A: everyone,0.531,0.24,0.229
-B: + this user,0.823,0.516,0.248
-C: + similar users,0.796,0.476,0.222
+A: everyone,0.553,0.417,0.409
+B: + this user,0.814,0.482,0.309
+C: + similar users,0.875,0.509,0.316
 Freeman score,0.102,0.26,0.129
-Logistic regression,0.979,0.816,0.754
+Logistic regression,0.98,0.816,0.753
 One clue: network ratio,0.857,0.672,0.687

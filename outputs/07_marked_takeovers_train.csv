@@ -1,7 +1,7 @@
 marked takeovers caught,all,with a past,no past,from Romania,from elsewhere
-A: everyone,85 of 102,48 of 56,37 of 46,51 of 56,34 of 46
-B: + this user,69 of 102,30 of 56,39 of 46,41 of 56,28 of 46
-C: + similar users,62 of 102,23 of 56,39 of 46,39 of 56,23 of 46
+A: everyone,37 of 102,22 of 56,15 of 46,16 of 56,21 of 46
+B: + this user,81 of 102,38 of 56,43 of 46,47 of 56,34 of 46
+C: + similar users,76 of 102,43 of 56,33 of 46,47 of 56,29 of 46
 Freeman score,0 of 102,0 of 56,0 of 46,0 of 56,0 of 46
-Logistic regression,48 of 102,46 of 56,2 of 46,26 of 56,22 of 46
+Logistic regression,47 of 102,46 of 56,1 of 46,26 of 56,21 of 46
 One clue: network ratio,21 of 102,21 of 56,0 of 46,10 of 56,11 of 46

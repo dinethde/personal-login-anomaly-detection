@@ -1,7 +1,7 @@
 model,naive (simulated),VPN (simulated),targeted (simulated),marked takeovers
-A: everyone,0.268,0.039,0.026,0.843
-B: + this user,0.798,0.369,0.058,0.637
-C: + similar users,0.744,0.344,0.058,0.608
+A: everyone,0.37,0.36,0.356,0.333
+B: + this user,0.729,0.348,0.197,0.755
+C: + similar users,0.901,0.382,0.166,0.745
 Freeman score,0.014,0.18,0.008,0.0
-Logistic regression,0.994,0.754,0.712,0.48
+Logistic regression,0.994,0.75,0.709,0.471
 One clue: network ratio,0.984,0.716,0.738,0.305
