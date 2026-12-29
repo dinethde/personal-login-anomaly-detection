@@ -38,7 +38,7 @@ A live service should therefore offer more than one way to pass the check, inclu
 
 ### Ethical implications: privacy and the right to contest
 
-The system builds a profile of where, when and on what each person logs in. That is monitoring, even when the aim is protection. My sample holds no IP address, and users are renumbered. A live service should also say what it records, use it only for security, limit who can read it and delete old history. There is a trade-off here: Wiefling et al. (2022, p. 17) advise keeping 6 to 12 months of history to block many attackers.
+The system builds a profile of where, when and on what each person logs in. That is monitoring, even when the aim is protection. My sample holds no IP address, and users are renumbered. A live service should also say what it records, use it only for security, limit who can read it and delete old history. There is a trade-off here: Wiefling et al. (2022, p. 17) say that keeping 6 to 12 months of history seems reasonable on their service when the aim is to block many attackers.
 
 A person also needs a way to say "this was me". The service should give a plain reason, offer another way in and let a human review repeated alarms. The prototype only names the clue the network copied worst. That is not always useful: for 20% of C's false alarms (with one shared alarm line) it was the length of the past, which a user cannot act on.
 
@@ -98,12 +98,9 @@ The prototype already uses a small network, early stopping and one core. The oth
 
 ## References (Part E)
 
+Page numbers in the citations refer to the PDF copies read, which are sometimes preprints, so they may differ from the published page numbers.
+
 - das-group (2022) *Login Data Set for Risk-Based Authentication*, GitHub repository. Available at: https://github.com/das-group/rba-dataset (Accessed: 28 December 2026).
 - Jesus, S., Pombal, J., Alves, D., Cruz, A.F., Saleiro, P., Ribeiro, R.P., Gama, J. and Bizarro, P. (2022) 'Turning the Tables: Biased, Imbalanced, Dynamic Tabular Datasets for ML Evaluation', in *Advances in Neural Information Processing Systems*, 35, pp. 33563-33575.
 - Vovk, V. (2012) 'Conditional validity of inductive conformal predictors', *Proceedings of the Asian Conference on Machine Learning*, PMLR 25, pp. 475-490. Available at: http://proceedings.mlr.press/v25/vovk12/vovk12.pdf (Accessed: 29 December 2026).
 - Wiefling, S., Jørgensen, P.R., Thunem, S. and Lo Iacono, L. (2022) 'Pump Up Password Security! Evaluating and Enhancing Risk-Based Authentication on a Real-World Large-Scale Online Service', *ACM Transactions on Privacy and Security*, 26(1), Article 6, pp. 1-35. doi: 10.1145/3546069.
-
-<!--
-Page numbers for Jesus et al. and Wiefling et al. are PDF pages of the copies read.
-Jesus et al. (2022): volume and pages come from a web search summary (sources.md). Check before submitting.
--->

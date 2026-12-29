@@ -20,7 +20,7 @@ The top row prepares the data and builds the simulated attacks. The blue row lea
 
 The input is a log of events: one row for each login attempt, with a time and a user. Read in time order, it gives each user a history. It is the public RBA dataset (das-group, 2022). RBA means risk-based authentication: asking for more proof only when a login looks risky. It is shared under the CC BY 4.0 licence, and Wiefling et al. (2022) must be cited.
 
-The data comes from a single sign-on service in Norway, where one account opens several services (Wiefling et al., 2022, pp. 6-7). The released values are artificial, but they follow the patterns of the real logins (das-group, 2022). So nothing here proves what would happen to real accounts.
+The data comes from a single sign-on service in Norway, where one account opens several services (Wiefling et al., 2022, pp. 6-7). The released values are artificial, but the probabilities of the categorical values match the original logins (das-group, 2022). So nothing here proves what would happen to real accounts.
 
 I counted the file myself, and it differs from its descriptions in two places. It holds 31,269,264 rows, although its repository says more than 33 million. It marks 141 account takeovers, while the paper reports 87 in the original data (Wiefling et al., 2022, p. 7). I use what the file holds.
 
@@ -69,7 +69,7 @@ Keeping only some users, but all their successful logins, matters: a random samp
 | 8. Make clues | 22 numbers for each login (Table 3) | A network needs numbers |
 | 9. Scale | Takes away the average and divides by the spread, using only the logins the model learns from | Large numbers must not count for more |
 
-I stop at 30 November because the file marks no takeover after 23 November. The empty week keeps near-identical logins from falling on both sides of the cut, since the published times contain some randomness (das-group, 2022). Carcillo et al. (2021, manuscript pp. 9, 11) also split card data by time with a one-week gap.
+I stop at 30 November because the file marks no takeover after 23 November. The empty week keeps near-identical logins from falling on both sides of the cut, since the published times contain some randomness (das-group, 2022). Carcillo et al. (2021, p. 11) also split card data by time with a one-week gap.
 
 ### From a login to clues
 
@@ -142,7 +142,7 @@ The main number is the share of attacks caught when 5% of normal logins raise an
 
 ## References (Part C)
 
-Page numbers for Schubert refer to the arXiv version, and for Carcillo to the authors' manuscript.
+Page numbers in the citations refer to the PDF copies read, which are sometimes preprints, so they may differ from the published page numbers.
 
 - Bouman, R. and Heskes, T. (2025) 'Autoencoders for Anomaly Detection are Unreliable', *arXiv*, 2501.13864. Available at: https://arxiv.org/abs/2501.13864 (Accessed: 28 December 2026).
 - Carcillo, F., Le Borgne, Y.-A., Caelen, O., Kessaci, Y., Oblé, F. and Bontempi, G. (2021) 'Combining unsupervised and supervised learning in credit card fraud detection', *Information Sciences*, 557, pp. 317-331. doi: 10.1016/j.ins.2019.05.042.

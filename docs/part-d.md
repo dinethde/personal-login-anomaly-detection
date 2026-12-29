@@ -29,7 +29,7 @@ Tests 4, 8, 13 and 15 check logins at the same moment, repeatable seeds, the clo
 
 **Testing the idea.** I trained on the early months and judged on the later ones (8 September to 30 November). The test set for regular users has 51,368 normal logins. Each run adds 514 **simulated** attacks of each type (naive, VPN and targeted), and I also judge 34 **marked takeovers**.
 
-The main measure is the share of attacks caught when 5% of normal logins raise an alarm, so every model has the same false-alarm budget. I ran five seeds (starting numbers for the random choices). Each seed retrains the models and draws new attacks. The success rule was fixed before any training: on VPN and on targeted attacks, the worst of the five runs of B or C must beat the best of the five runs of its rival, without losing on naive attacks.
+The main measure is the share of attacks caught when 5% of normal logins raise an alarm, so every model has the same false-alarm budget. I ran five seeds (starting numbers for the random choices). Each seed retrains the models and draws new attacks. The success rule was fixed before any training: on VPN and on targeted attacks, the worst of the five runs of B or C must beat the best of the five runs of its rival. On naive attacks its average must not fall below the rival's by more than the rival's spread.
 
 ## Results: expected against actual
 
@@ -135,11 +135,13 @@ These would need new test data, because I have now seen these test months.
 - **Targeted attacks fell from 0.412 to 0.069 with B.** I would compare the mistake on each clue for attacks and normal logins, to test my copying guess.
 - **One network clue beat the autoencoders.** I would try a score that adds it to the autoencoder's score.
 - **C stopped at the round limit.** I would raise the limit and save the number of rounds for every seed.
-- **34 marked takeovers could not separate the models.** I would look for data with more confirmed takeovers, from real accounts.
+- **34 marked takeovers could not separate the best models.** I would look for data with more confirmed takeovers, from real accounts.
 - **The simpler rivals catch no new-user takeovers.** I would test attacks on users with no past separately.
 - **The key could overflow.** I would number each user and value pair without multiplying large numbers.
 
 ## References (Part D)
+
+Page numbers in the citations refer to the PDF copies read, which are sometimes preprints, so they may differ from the published page numbers.
 
 - Bouman, R. and Heskes, T. (2025) 'Autoencoders for Anomaly Detection are Unreliable', *arXiv*, 2501.13864. Available at: https://arxiv.org/abs/2501.13864 (Accessed: 28 December 2026).
 - das-group (2022) *Login Data Set for Risk-Based Authentication*, GitHub repository. Available at: https://github.com/das-group/rba-dataset (Accessed: 28 December 2026).

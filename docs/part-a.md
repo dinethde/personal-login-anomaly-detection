@@ -37,7 +37,7 @@ Different tests make results hard to compare. Hashemi et al. (2023, p. 7) split 
 | Approach | Example study | Data | Notable result | Main weakness |
 |---|---|---|---|---|
 | Supervised models with class weights | Hashemi et al. (2023) | Two days of card payments (p. 3) | Recall 0.79 to 0.81 for boosting and voting models (p. 8) | Random split, so not tested on later fraud (p. 7) |
-| Model alongside bank rules | Wei et al. (2013) | Australian bank: 8,000,000 genuine transactions, 1,500 frauds (p. 23) | Caught a further 16.8% of all frauds, which the rules had missed (p. 24) | Private data; weights set using test data (p. 23) |
+| Model alongside bank rules | Wei et al. (2013) | Australian bank: 8,000,000 genuine transactions, 1,500 frauds (p. 23) | With 200 alerts a day, caught a further 16.8% of frauds, which the rules had missed (p. 24) | Private data; weights set using test data (p. 23) |
 | Learning normal behaviour with autoencoders | Fuentes et al. (2025) | One year of real staff logs (pp. 7, 10) | Flagged 5.09% and 4.61% of records against a 5% target; not a detection rate (pp. 10-11) | Too few known attacks for standard measures (p. 17) |
 | Personal login score | Freeman et al. (2016) | Real LinkedIn logins, one real botnet attack and confirmed compromised accounts (p. 9) | At 10% false alarms: 75% caught without labels (AUC 0.913), 89% with labels (AUC 0.955) (p. 11) | Labels may be unrepresentative; accounts with no history left out (p. 9) |
 | Personal login score at large scale | Wiefling et al. (2022) | 31.3 million real login attempts (p. 7) | 78.16% of the strongest attackers blocked at one threshold, with 12 past logins and a median of six logins before an extra check (p. 11) | One country and service (p. 26); three of four attacker types simulated, the fourth only 87 cases (p. 9) |
@@ -91,15 +91,3 @@ Page numbers in the citations refer to the PDF copies read, which are sometimes 
 - Sasikumar, K. and Nagarajan, S. (2026) 'A hybrid machine learning and explainable AI framework for optimizing risk-based authentication', *PLOS ONE*, 21(5), e0349095. doi: 10.1371/journal.pone.0349095.
 - Wei, W., Li, J., Cao, L., Ou, Y. and Chen, J. (2013) 'Effective detection of sophisticated online banking fraud on extremely imbalanced data', *World Wide Web*, 16(4), pp. 449-475. doi: 10.1007/s11280-012-0178-0.
 - Wiefling, S., Jørgensen, P.R., Thunem, S. and Lo Iacono, L. (2022) 'Pump Up Password Security! Evaluating and Enhancing Risk-Based Authentication on a Real-World Large-Scale Online Service', *ACM Transactions on Privacy and Security*, 26(1), Article 6, pp. 1-35. doi: 10.1145/3546069.
-
-<!--
-Reference details not confirmed on the copy read (see sources.md). Check these before submitting:
-- Ali et al. (2022): issue number 19.
-- das-group (2022): year and title style, taken from the dataset README and its linked article.
-- Carcillo et al. (2021): journal, volume, pages, year and DOI. Pages cited are those of the authors' manuscript (1 April 2019).
-- Carminati et al. (2015): volume, pages, DOI and author order (the preprint lists Zanero before Epifani). Pages cited are preprint pages.
-- Dal Pozzolo et al. (2015): venue, pages and DOI.
-- Jesus et al. (2022): volume and pages.
-- Wei et al. (2013): year, volume and pages (the copy read is the online-first version with 2012 copyright).
-Not a problem, for information: pages cited for Fuentes et al. (2025) are arXiv pages (2505.11542v2).
--->

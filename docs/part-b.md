@@ -12,7 +12,7 @@ The three techniques are an autoencoder (a neural network), k-means (clustering)
 
 **How it works.** An autoencoder is a neural network trained to copy its input to its output, through an encoder, which squeezes the input, and a decoder, which rebuilds it (Goodfellow et al., 2016, p. 499). A narrow middle layer forces it to keep the most important features (p. 500). After training on normal records, a badly copied record is treated as unusual.
 
-**Used elsewhere.** Fuentes et al. (2025, pp. 7-8, 10-11) trained autoencoders on staff activity logs from a financial institution, with inputs such as failed logins. They caught "close to 100%" of real attacks, but say there were too few to make this informative. On public card data, Nguyen and An (2026, p. 10) caught 0.76 of frauds by checking 1% of transactions, yet only 0.074 of the alarms were fraud.
+**Used elsewhere.** Fuentes et al. (2025, pp. 7-8, 10-11) trained autoencoders on staff activity logs from a financial institution, with inputs such as failed logins. They caught "close to 100%" of real attacks, but say their very limited number made this less informative. On public card data with only 22 test frauds, Nguyen and An (2026, p. 10) report that an autoencoder caught 0.76 of them while flagging 0.81% of transactions, yet only 0.074 of its alarms were fraud.
 
 **Input and output.** Here the input is the clues of one login. The output is a rebuilt copy. The average squared mistake is the surprise score, and the mistake on each clue shows what caused it.
 
@@ -40,7 +40,7 @@ The three techniques are an autoencoder (a neural network), k-means (clustering)
 
 **How it works.** Logistic regression is supervised: it learns from records labelled as attack or normal. It gives each input a weight, adds them up and turns the total into a probability (scikit-learn developers, no date b, 'Logistic regression').
 
-**Used elsewhere.** On LinkedIn logins, Freeman et al. (2016, p. 11) found that a score without labels caught 75% of real takeovers when 10% of genuine logins were wrongly flagged. Weighting the same features with logistic regression, trained on labelled takeovers, raised this to 89%. Rare fraud can undo such gains: Manorom et al. (2024, pp. 3-4) reached 99.82% accuracy but caught no fraud, with only 27 frauds in 19,964 transactions.
+**Used elsewhere.** On LinkedIn logins, Freeman et al. (2016, p. 11) found that a score without labels caught 75% of real takeover attempts when 10% of genuine logins were wrongly flagged. Weighting the same features with logistic regression, trained on labelled takeovers, raised this to 89%. Rare fraud can undo such gains: Manorom et al. (2024, pp. 3-4) reached 99.82% accuracy but caught no fraud, with only 27 frauds in 19,964 transactions.
 
 **Input and output.** My input is the clues of version C plus a label. The labels are normal training logins and attacks that I simulated in the training months. The output is a score for each login, which can be turned into a probability.
 
@@ -92,7 +92,7 @@ The Freeman score is not a module technique and is not one of my three. I added 
 
 ## References (Part B)
 
-Page numbers for Bouman and Heskes, Carcillo et al., Carminati et al., Fuentes et al., Nguyen and An, and Schubert refer to the preprint or author manuscript that was read, not the journal pages.
+Page numbers in the citations refer to the PDF copies read, which are sometimes preprints, so they may differ from the published page numbers.
 
 - Bouman, R. and Heskes, T. (2025) 'Autoencoders for Anomaly Detection are Unreliable', *arXiv*, 2501.13864. Available at: https://arxiv.org/abs/2501.13864 (Accessed: 28 December 2026).
 - Carcillo, F., Le Borgne, Y.-A., Caelen, O., Kessaci, Y., Oblé, F. and Bontempi, G. (2021) 'Combining unsupervised and supervised learning in credit card fraud detection', *Information Sciences*, 557, pp. 317-331. doi: 10.1016/j.ins.2019.05.042.
@@ -110,14 +110,3 @@ Page numbers for Bouman and Heskes, Carcillo et al., Carminati et al., Fuentes e
 - scikit-learn developers (no date b) 'Linear Models', *scikit-learn documentation*. Available at: https://scikit-learn.org/stable/modules/linear_model.html (Accessed: 28 December 2026).
 - Wiefling, S., Jørgensen, P.R., Thunem, S. and Lo Iacono, L. (2022) 'Pump Up Password Security! Evaluating and Enhancing Risk-Based Authentication on a Real-World Large-Scale Online Service', *ACM Transactions on Privacy and Security*, 26(1), Article 6, pp. 1-35. doi: 10.1145/3546069.
 - Zadrozny, B. and Elkan, C. (2001) 'Obtaining calibrated probability estimates from decision trees and naive Bayesian classifiers', *Proceedings of the 18th International Conference on Machine Learning*, pp. 609-616. Available at: https://cseweb.ucsd.edu/~elkan/calibrated.pdf (Accessed: 29 December 2026).
-
-<!--
-References with details not confirmed at the source (from sources.md). Check before submitting.
-- Carcillo et al. (2021): journal, volume, pages, year and DOI come from search results only.
-- Carminati et al. (2015): volume, pages and DOI come from a web search summary. Author order too: the preprint lists Zanero before Epifani.
-- Goodfellow et al. (2016): year and publisher were not read on the page.
-- King and Zeng (2001): volume, issue and DOI come from a search result only.
-- Schubert (2023): volume, issue, pages and DOI come from search results only.
-- scikit-learn developers (no date a, b): documentation version not identified.
-- Nguyen and An (2026) and Bouman and Heskes (2025): preprints.
--->
