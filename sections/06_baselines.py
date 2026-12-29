@@ -117,3 +117,16 @@ def train_logistic(clues_normal, clues_attack, settings=None):
     is_attack = np.repeat([0, 1], [len(clues_normal), len(clues_attack)])
     model.fit(baseline.scale(clues), is_attack)
     return baseline
+
+
+# %% [markdown]
+# It learns from the normal "fit" logins and from simulated attacks of the training months, all three types together. No test login
+# or test attack is used. The table shows the weight of each clue. Related clues share their weight, so one weight should not be
+# read on its own.
+
+# %%
+normal_fit = logins[logins["part"] == "fit"]
+simulated = pd.concat([make_attacks(kind, "train", SETTINGS["seed"]) for kind in ("naive", "vpn", "targeted")], ignore_index=True)
+logistic = train_logistic(all_clues(normal_fit), all_clues(simulated))
+print(f"logistic regression learned from {len(normal_fit):,} normal logins and {len(simulated):,} simulated attacks")
+save_table(logistic.weights.round(3), "06_logistic_weights")
