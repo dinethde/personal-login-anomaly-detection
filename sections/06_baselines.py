@@ -11,8 +11,12 @@
 # s = \begin{cases} \frac{c}{N} \left(1 - \frac{M}{N + M}\right) & \text{value seen before} \\ \frac{1}{N + M} & \text{new value} \end{cases}$$
 #
 # $N$ is the number of the user's earlier logins, $c$ is how many of them had this value, and $M = 2$. **A high score means
-# surprising.** The full score also asks how likely an attack is from each value and against each user. I have no attack history to
-# fill those parts, so I treat them as equal for every login.
+# surprising.** This is only a part of the full score (Freeman et al., 2016, p. 3), so it is weaker than theirs:
+#
+# * **How likely an attack is from each value.** They filled this with a reputation system that knows abusive addresses. I have none,
+#   so I treat it as equal for every login.
+# * **How likely each user is to be attacked.** Equal for all users, which they also call reasonable.
+# * **How often each user logs in.** I left this out. In the training months it caught fewer simulated attacks with it than without.
 
 # %%
 FREEMAN_M = 2  # Freeman's assumed number of unseen values; not the same thing as the m of my own blend
