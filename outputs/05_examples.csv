@@ -1,0 +1,10 @@
+attacker,time,user,country,network,browser,system,device
+naive (simulated),2020-04-11 00:21:52.674,16580,DE,58132,Opera Mini,iOS,mobile
+naive (simulated),2020-07-31 02:46:20.421,6888,ID,46029,Chrome,Mac OS X,desktop
+naive (simulated),2020-04-17 14:45:57.183,5126,PK,138039,Chrome Mobile,Android,mobile
+VPN (simulated),2020-08-22 11:19:54.765,16539,NO,207674,Android,Android,mobile
+VPN (simulated),2020-08-09 01:38:25.516,6556,NO,500021,Chrome,Mac OS X,desktop
+VPN (simulated),2020-08-14 21:06:09.729,4959,NO,500021,Chrome,Chrome OS,desktop
+targeted (simulated),2020-08-03 12:01:23.615,16269,NO,29695,Opera Mobile,Android,mobile
+targeted (simulated),2020-08-27 10:12:39.406,6580,NO,29695,Android,Android,mobile
+targeted (simulated),2020-05-15 10:55:13.966,4856,NO,57423,Opera Mobile,Android,mobile
