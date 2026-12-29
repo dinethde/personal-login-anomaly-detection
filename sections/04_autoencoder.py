@@ -251,3 +251,47 @@ for version, model in autoencoders.items():
         "share_short": ae_alarms[version][short_alarm].mean(), "share_long": ae_alarms[version][~short_alarm].mean()}
 save_table(pd.DataFrame(line_table).T.rename_axis("version").round(3), "04_alarm_lines")
 print(f"'alarm' logins: {short_alarm.sum():,} with a short history, {(~short_alarm).sum():,} with a long one")
+
+# %% [markdown]
+# ## Which clue caused the alarm?
+# The score is an average over clues, so I can look back at the single mistakes. For every "alarm" login above its line, I take
+# the clue with the largest mistake. The table shows how often each clue is that largest one. These are normal logins, so these
+# are the causes of **false** alarms. A clue that the version does not use is shown as 0.
+
+
+# %%
+def largest_clue(model, clues):
+    """For each login, the clue the network copied worst."""
+    return model.mistakes(clues).idxmax(axis=1)
+
+
+causes = pd.DataFrame({
+    version: largest_clue(model, clues_alarm[ae_alarms[version]]).value_counts(normalize=True)
+    for version, model in autoencoders.items()
+}).reindex(VERSIONS["C"]).fillna(0)
+save_table(causes.rename_axis("clue").round(3), "04_alarm_causes")
+
+figure, axis = plt.subplots(figsize=(7, 7))
+causes.plot.barh(ax=axis)
+axis.invert_yaxis()
+axis.set(title="Which clue was copied worst in a false alarm", xlabel="share of the version's alarms", ylabel="")
+axis.legend(title="version")
+save_chart(figure, "04_alarm_causes")
+
+# %% [markdown]
+# **One alarm, explained.** The highest-scoring "alarm" login of version B, with its three worst copied clues. "value" is the
+# clue before scaling. This is the explanation that could be shown beside an alarm.
+
+
+# %%
+def explain(model, clues, how_many=3):
+    """The worst copied clues of one login (a table with one row)."""
+    every_mistake = model.mistakes(clues).iloc[0]
+    worst = every_mistake.nlargest(how_many)
+    return pd.DataFrame(
+        {"value": clues.iloc[0][worst.index], "mistake": worst, "share_of_score": worst / every_mistake.sum()}
+    ).astype(float)
+
+
+highest = np.argmax(autoencoders["B"].score(clues_alarm))
+save_table(explain(autoencoders["B"], clues_alarm.iloc[[highest]]).rename_axis("clue").round(2), "04_one_alarm")
