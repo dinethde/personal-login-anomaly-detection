@@ -83,11 +83,11 @@ rows from the test months. One attack of each type for every 100 normal logins o
 | Attacker | Knows | How it is built |
 |---|---|---|
 | Naive | The password | A random attack row, with every network equally likely, because one network holds 65% of the rows |
-| VPN | Also the country | An attack row from the main country, with the browser, system and device of a random normal training login |
+| VPN | Also the country | An attack row from the main country, with the browser, system and device of a random normal training login of another user |
 | Targeted | Also the device | An attack row from the main country, with the browser, system and device the victim used most |
 | Very targeted | What a real attacker knew | The takeovers marked in the data: 34 in the test months. Not simulated by me |
 
-- **Victim:** a random regular user with at least one earlier login. For VPN and targeted, one whose usual country is the main country.
+- **Victim:** a random regular user with at least one earlier login. Attacks that train or tune a model use only users of that part. For VPN and targeted, one whose usual country is the main country.
 - **Time:** a random moment after one of the victim's normal logins, inside the same months.
 - Real takeovers and simulated attacks are never mixed into one number. Takeovers are shown as counts, split by length of the
   past, and with and without Romania, where 79 of the 141 come from.
@@ -132,7 +132,7 @@ and why, in plain words. Do not import one section from another.
 | `04_autoencoder.py` | `VERSIONS` | `{"A": [...], "B": [...], "C": [...]}`, lists of clue names |
 | | `train_version(version, clues_fit, clues_tune, seed, settings=None)` | Returns a model with `.score(clues)`, an array, high = surprising, and `.mistakes(clues)`, a table with the mistake per clue |
 | | `alarm_lines(scores, past_logins)`, `raises_alarm(scores, past_logins, lines)` | The two lines, and True or False per login |
-| `05_attackers.py` | `make_attacks(kind, period, seed)` | `kind` is `naive`, `vpn` or `targeted`. Rows with `time`, `user`, the five values and `attacker`, ready for `all_clues` |
+| `05_attackers.py` | `make_attacks(kind, period, seed, among=None)` | `kind` is `naive`, `vpn` or `targeted`. Rows with `time`, `user`, the five values and `attacker`, ready for `all_clues` |
 | `06_baselines.py` | `freeman_score(events)` | Array, high = surprising |
 | | `train_logistic(clues_normal, clues_attack, settings=None)` | Returns a model with `.score(clues)` |
 | `07_results.py` | `catch_rate(normal_scores, attack_scores, false_alarms=0.05)` | Share caught |

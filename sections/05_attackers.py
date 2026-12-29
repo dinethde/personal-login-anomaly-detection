@@ -44,9 +44,11 @@ def most_used(values):
     return Counter(values).most_common(1)[0][0]
 
 
-def draw_moments(period, count, rng):
+def draw_moments(period, count, rng, among):
     """A random user, one of their normal logins in the period, and a random time after that login."""
     rows = victim_logins[victim_logins["period"] == period]
+    if among is not None:
+        rows = rows[rows["user"].isin(among)]
     users, starts, sizes = np.unique(rows["user"].to_numpy(), return_index=True, return_counts=True)
     chosen = rng.integers(len(users), size=count)
     after = rows["time"].iloc[starts[chosen] + rng.integers(sizes[chosen])].reset_index(drop=True)
@@ -55,11 +57,11 @@ def draw_moments(period, count, rng):
     return pd.DataFrame({"time": (after + wait).astype(logins["time"].dtype), "user": users[chosen]})
 
 
-def draw_victims(period, count, rng, main_country_only):
+def draw_victims(period, count, rng, main_country_only, among):
     """`count` victims and moments. If asked, only users whose usual country at that moment is the main country."""
     found = []
     while sum(map(len, found)) < count:
-        moments = draw_moments(period, count, rng)
+        moments = draw_moments(period, count, rng, among)
         if main_country_only:
             usual = [most_used(used_before(COUNTRIES, u, t)) for u, t in zip(moments["user"], moments["time"])]
             moments = moments[np.array(usual) == SETTINGS["main_country"]]
@@ -84,17 +86,25 @@ def common_devices(victims, rng):
     return everyone[DEVICE_VALUES].iloc[picks].to_numpy()
 
 
-def make_attacks(kind, period, seed):
-    """Simulated attacks of one kind for the training or the test months. The same call gives the same attacks."""
+def users_of(part):
+    """The random users the models learn from ("fit"), or those kept aside ("tune", "alarm")."""
+    return logins.loc[logins["part"] == part, "user"].unique()
+
+
+def make_attacks(kind, period, seed, among=None):
+    """Simulated attacks of one kind for the training or the test months. The same call gives the same attacks.
+
+    `among` limits the victims to these users. Without it, every regular user can be a victim.
+    """
     # the kind and period are part of the seed, so that no two sets share their random numbers
     rng = np.random.default_rng([seed, 1 + KINDS.index(kind), 1 + PERIODS.index(period)])
     normal = (victim_logins["period"] == period).sum()
     count = round(normal * SETTINGS["attacks_per_100_logins"] / 100)
-    attacks = draw_victims(period, count, rng, main_country_only=kind != "naive")
+    attacks = draw_victims(period, count, rng, main_country_only=kind != "naive", among=among)
 
     pool = attack_pool[attack_pool["period"] == period]
     if kind == "naive":
-        rows = rows_of_random_networks(pool, count, rng)
+        rows = rows_of_random_networks(pool[pool["any_country"]], count, rng)
     else:
         pool = pool[pool["country"] == SETTINGS["main_country"]]
         rows = pool.iloc[rng.integers(len(pool), size=count)]

@@ -63,7 +63,7 @@ def train_all(seed, trained=None):
     """The models that learn. `trained` can hold autoencoders that were already trained with this seed."""
     fit, tune = logins[logins["part"] == "fit"], logins[logins["part"] == "tune"]
     clues_fit, clues_tune = all_clues(fit), all_clues(tune)
-    known_attacks = pd.concat([make_attacks(kind, "train", 1000 + seed) for kind in KINDS], ignore_index=True)
+    known_attacks = pd.concat([make_attacks(kind, "train", 1000 + seed, users_of("fit")) for kind in KINDS], ignore_index=True)
     models = dict(trained or {version: train_version(version, clues_fit, clues_tune, seed) for version in VERSIONS})
     models["logistic"] = train_logistic(clues_fit, all_clues(known_attacks))
     return models
@@ -79,7 +79,8 @@ def score_all(models, events, clues):
 def judge(seed, trained=None):
     """Trains with one seed, draws new attacks, and scores everything. Returns the models and a dictionary of score tables."""
     models = train_all(seed, trained)
-    events = {"normal": judged_logins(), **{kind: make_attacks(kind, PERIOD, seed) for kind in KINDS},
+    victims = None if OPEN_TEST else users_of("alarm")  # before the test: only users that no model learned from
+    events = {"normal": judged_logins(), **{kind: make_attacks(kind, PERIOD, seed, victims) for kind in KINDS},
               "takeover": real_takeovers(PERIOD)}
     scored = {}
     for name, rows in events.items():

@@ -122,9 +122,11 @@ def part_of(users):
 
 
 from_pool = cleaned["group"].str.startswith("pool")
-attack_pool = cleaned[from_pool].drop_duplicates(["time", *VALUES]).reset_index(drop=True)
+attack_pool = cleaned[from_pool].sort_values("group", kind="stable")  # "any" comes before "home"
+attack_pool = attack_pool.drop_duplicates(["time", *VALUES]).reset_index(drop=True)
+attack_pool["any_country"] = attack_pool["group"].str.endswith("_any")  # the others were picked from the main country only
 attack_pool["period"] = period_of(attack_pool["time"])
-attack_pool = attack_pool[["time", *VALUES, "period"]]
+attack_pool = attack_pool[["time", *VALUES, "period", "any_country"]]
 
 logins = cleaned[~from_pool & cleaned["successful"]].sort_values(["user", "time"], kind="stable").reset_index(drop=True)
 if QUICK:
