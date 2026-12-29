@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 started = time.perf_counter()
-OPEN_EXAM = False  # the lock: while this is False, no exam login can be judged
+OPEN_EXAM = True  # the lock: opened once, on 30 December 2026, after the rules and code were saved in git
 
 SEED = 42
 VALUES = ["country", "network", "browser", "system", "device"]
