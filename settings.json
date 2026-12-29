@@ -15,7 +15,7 @@
     "A": {"layers": [16, 8, 16], "learning_rate": 0.001},
     "B": {"layers": [16, 8, 16], "learning_rate": 0.001},
     "C": {"layers": [16, 8, 16], "learning_rate": 0.001},
-    "batch": 256, "max_rounds": 60, "patience": 5
+    "batch": 256, "max_rounds": 120, "patience": 5
   },
   "logistic": {"strength": 1.0}
 }
