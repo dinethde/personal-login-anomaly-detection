@@ -25,7 +25,8 @@ TRAINING_KINDS = ["easy", "same country", "copycat"]
 
 def draw_home_rows(thieves, period, rng):
     """For each thief, a random honest login from Norway by somebody else, on a network that is new for the victim."""
-    pool = logins[logins["honest"] & (logins["period"] == period) & (logins["group"] == "main") & (logins["country"] == HOME)]
+    pool = logins[logins["honest"] & (logins["period"] == period) & (logins["group"] == "main")]
+    pool = pool[pool["country"] == HOME]
     rows = pool.sample(len(thieves), replace=True, random_state=rng)
     while (known := count_before(thieves.assign(network=rows["network"].to_numpy()), history, "network") > 0).any():
         rows = pd.concat([rows[~known], pool.sample(known.sum(), replace=True, random_state=rng)])
@@ -45,7 +46,9 @@ def make_thieves(kind, honest_logins, count, seed):
     if kind == "home-network copycat":
         rows = draw_home_rows(thieves, period, rng)
     else:
-        rows = attack_rows[(attack_rows["period"] == period) & (attack_rows["place"] == ("any" if kind == "easy" else "home"))]
+        rows = attack_rows[
+            (attack_rows["period"] == period) & (attack_rows["place"] == ("any" if kind == "easy" else "home"))
+        ]
         weights = 1 / rows.groupby("network")["network"].transform("size") if kind == "easy" else None
         rows = rows.sample(len(thieves), replace=True, weights=weights, random_state=rng)
     for column in ["ip", *VALUES]:
@@ -68,14 +71,22 @@ def make_thieves(kind, honest_logins, count, seed):
 def describe(rows):
     clues = build_clues(rows, history, everyone)
     values_new, hour = clues[[f"new_{column}" for column in VALUES]] == 1, rows["time"].dt.hour
-    return {"logins": len(rows), "average hour": hour.mean(), "at night (0 to 6)": (hour < 6).mean(), "typical history": clues["earlier_logins"].median(),
-            "new network": values_new["new_network"].mean(), "nothing new": (~values_new).all(axis=1).mean(),
-            "nothing new, not even the IP": ((~values_new).all(axis=1) & (clues["new_ip"] == 0)).mean()}
+    return {
+        "logins": len(rows),
+        "average hour": hour.mean(),
+        "at night (0 to 6)": (hour < 6).mean(),
+        "typical history": clues["earlier_logins"].median(),
+        "new network": values_new["new_network"].mean(),
+        "nothing new": (~values_new).all(axis=1).mean(),
+        "nothing new, not even the IP": ((~values_new).all(axis=1) & (clues["new_ip"] == 0)).mean(),
+    }
 
 
 example_thieves = {kind: make_thieves(kind, training_logins, 5_000, SEED) for kind in TRAINING_KINDS}
 from_norway = logins.loc[training_logins.index, "usual_country"] == HOME
-looks = {"honest": describe(training_logins), "honest, mostly from Norway": describe(training_logins[from_norway])} | {f"{kind} (simulated)": describe(rows) for kind, rows in example_thieves.items()}
+looks = {
+    "honest": describe(training_logins), "honest, mostly from Norway": describe(training_logins[from_norway])
+} | {f"{kind} (simulated)": describe(rows) for kind, rows in example_thieves.items()}
 save(pd.DataFrame(looks).T.round(3), "03_thieves")
 
 # %% [markdown]
@@ -89,17 +100,31 @@ save(pd.DataFrame(looks).T.round(3), "03_thieves")
 some = example_thieves["copycat"].head(5)
 moments = logins.set_index(["user", "time"])[["usual_country", "usual_device"]]
 usual = moments.loc[list(zip(some["user"], some["time"]))].reset_index(drop=True)
-usual_networks = [logins.loc[(logins["user"] == user) & (logins["time"] < time), "network"].mode()[0] for user, time in zip(some["user"], some["time"])]
-save(pd.DataFrame({"victim's usual country": usual["usual_country"], "thief's country": some["country"],
-                   "victim's usual network": usual_networks, "thief's network": some["network"],
-                   "victim's usual device": usual["usual_device"].map(", ".join), "thief's device": some[DEVICE].agg(", ".join, axis=1)}), "03_copycats")
+usual_networks = [
+    logins.loc[(logins["user"] == user) & (logins["time"] < time), "network"].mode()[0]
+    for user, time in zip(some["user"], some["time"])
+]
+save(
+    pd.DataFrame(
+        {
+            "victim's usual country": usual["usual_country"],
+            "thief's country": some["country"],
+            "victim's usual network": usual_networks,
+            "thief's network": some["network"],
+            "victim's usual device": usual["usual_device"].map(", ".join),
+            "thief's device": some[DEVICE].agg(", ".join, axis=1),
+        }
+    ),
+    "03_copycats",
+)
 
 # %% [markdown]
 # *Only the network can give these simulated copycats away.*
 
 # %%
 for kind, thieves in example_thieves.items():
-    assert thieves.equals(make_thieves(kind, training_logins, 5_000, SEED))  # the same seed gives the same thieves
+    # the same seed gives the same thieves
+    assert thieves.equals(make_thieves(kind, training_logins, 5_000, SEED))
     assert not thieves.equals(make_thieves(kind, training_logins, 5_000, SEED + 1))
 for thief in example_thieves["copycat"].sample(100, random_state=SEED).itertuples():  # worked out again the long way
     before = logins[(logins["user"] == thief.user) & logins["honest"] & (logins["time"] < thief.time)]

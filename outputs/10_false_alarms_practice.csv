@@ -1,0 +1,20 @@
+split,group,logins,people,"network score, new",logistic regression,decision tree
+device type,desktop,29754,5034,0.009,0.0104,0.0081
+device type,mobile,17021,4609,0.0122,0.0097,0.0135
+device type,tablet,2489,1060,0.0068,0.0072,0.0088
+device type,unknown,119,31,0.0,0.0034,0.0067
+country,NO,44295,6713,0.0062,0.0088,0.0083
+country,GB,1306,234,0.0084,0.0,0.0009
+country,all others,787,171,0.1156,0.0777,0.0874
+country,BR,696,118,0.0345,0.0216,0.024
+country,BE,597,4,0.005,0.0034,0.0037
+country,PL,438,77,0.0571,0.0023,0.0142
+country,IN,292,50,0.0548,0.0,0.0034
+country,US,280,46,0.025,0.0,0.0053
+country,FR,205,28,0.0585,0.0488,0.0507
+country,IR,142,15,0.0563,0.0423,0.0465
+country,UA,117,38,0.0256,0.0,0.0034
+country,ID,115,26,0.1217,0.0759,0.0852
+country,DE,113,18,0.0265,0.0,0.0
+in a new country,no,49268,7327,0.008,0.008,0.008
+in a new country,yes,115,105,0.8696,0.8829,0.8737

@@ -1,0 +1,17 @@
+,weight
+new_ip,3.34
+surprise_country,3.16
+surprise_network,3.11
+rare_country,-3.05
+rare_network,-1.11
+new_browser,0.74
+surprise_browser,-0.41
+new_system,0.32
+new_country,-0.31
+rare_browser,-0.17
+new_device,-0.08
+surprise_device,0.06
+surprise_system,-0.01
+rare_device,-0.0
+new_network,-0.0
+rare_system,0.0

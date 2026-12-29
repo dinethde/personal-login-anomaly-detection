@@ -50,19 +50,28 @@ def simple_scores(clues):
 # All choices in this notebook are made on the 20% of main people who never train a model, in the learning months only.
 
 # %%
-aside_logins = logins[logins["honest"] & (logins["period"] == "learn") & logins["user"].isin(aside_people) & (logins["earlier_logins"] >= HISTORY)]
-aside = {"honest": aside_logins} | {kind: make_thieves(kind, aside_logins, 5_000, SEED) for kind in TRAINING_KINDS}
+aside_logins = judged_logins("learn", OPEN_EXAM)
+aside_logins = aside_logins[aside_logins["user"].isin(aside_people) & (aside_logins["earlier_logins"] >= HISTORY)]
+aside = {"honest": aside_logins} | {
+    kind: make_thieves(kind, aside_logins, 5_000, SEED)
+    for kind in TRAINING_KINDS
+}
 aside_clues = {name: build_clues(rows, history, everyone) for name, rows in aside.items()}
 
 
 def catches_on_aside(score, allowance=0.01):
     """Catch rate for each kind of thief on the people kept aside. `score` turns clues into scores."""
     honest = score(aside_clues["honest"])
-    return {f"{kind} (simulated)": catch_rate(honest, score(aside_clues[kind]), allowance) for kind in aside_clues if kind != "honest"}
+    return {
+        f"{kind} (simulated)": catch_rate(honest, score(aside_clues[kind]), allowance)
+        for kind in aside_clues if kind != "honest"
+    }
 
 
 SIMPLE = list(simple_scores(aside_clues["honest"]))
-choice = pd.DataFrame({name: catches_on_aside(lambda clues: simple_scores(clues)[name]) for name in SIMPLE}).T.rename_axis("caught at 1% false alarms")
+choice = pd.DataFrame(
+    {name: catches_on_aside(lambda clues: simple_scores(clues)[name]) for name in SIMPLE}
+).T.rename_axis("caught at 1% false alarms")
 save(choice.round(3), "04_rivals")
 RIVAL = choice.loc[SIMPLE[:2], "copycat (simulated)"].idxmax()
 print(f"the rival to beat: {RIVAL}")
@@ -72,9 +81,11 @@ print(f"the rival to beat: {RIVAL}")
 # most 2 points, for its network, and more than 1% of the honest logins get 3 points or more.*
 
 # %%
-assert (simple_scores(aside_clues["honest"])["checklist"] >= 3).mean() > 0.01 and simple_scores(aside_clues["copycat"])["checklist"].max() <= 2
+assert (simple_scores(aside_clues["honest"])["checklist"] >= 3).mean() > 0.01
+assert simple_scores(aside_clues["copycat"])["checklist"].max() <= 2
 halves = np.random.default_rng(SEED).permutation(len(aside_logins)) % 2 == 0
 for name in SIMPLE:
     scores = simple_scores(aside_clues["honest"])[name]
     assert not np.isnan(scores).any()
-    assert abs(catch_rate(scores[halves], scores[~halves], 0.01) - 0.01) < 0.005  # "thieves" that are honest logins: about 1%
+    # "thieves" that are honest logins: about 1%
+    assert abs(catch_rate(scores[halves], scores[~halves], 0.01) - 0.01) < 0.005

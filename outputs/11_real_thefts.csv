@@ -1,0 +1,9 @@
+false alarms,marked thefts caught,all,10 or more earlier logins,1 to 9,none
+1%,checklist,26 of 34,1 of 5,17 of 21,8 of 8
+1%,"network score, new",29 of 34,1 of 5,20 of 21,8 of 8
+1%,logistic regression,20 of 34,1 of 5,12 of 21,7 of 8
+1%,decision tree,26 to 28 of 34,1 of 5,17 to 19 of 21,8 of 8
+5%,checklist,30 of 34,2 of 5,20 of 21,8 of 8
+5%,"network score, new",30 of 34,2 of 5,20 of 21,8 of 8
+5%,logistic regression,27 of 34,1 of 5,18 of 21,8 of 8
+5%,decision tree,29 of 34,1 of 5,20 of 21,8 of 8

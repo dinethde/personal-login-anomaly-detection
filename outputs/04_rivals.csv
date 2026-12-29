@@ -1,0 +1,4 @@
+caught at 1% false alarms,easy (simulated),same country (simulated),copycat (simulated)
+"network score, old",0.586,0.42,0.407
+"network score, new",0.949,0.502,0.491
+checklist,0.974,0.395,0.0

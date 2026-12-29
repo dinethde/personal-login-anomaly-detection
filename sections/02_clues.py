@@ -27,7 +27,8 @@ def count_before(events, history, column=None):
     """For each event: how many earlier logins in `history` have the same person (and the same value in `column`)."""
     same = ["user"] if column is None else ["user", column]
     past = history[["time", *same]].sort_values("time", kind="stable")
-    past["count"] = past.groupby(same).cumcount() + 1  # this was the person's 1st, 2nd, 3rd ... login of this kind
+    # this was the person's 1st, 2nd, 3rd ... login of this kind
+    past["count"] = past.groupby(same).cumcount() + 1
     asked = events[["time", *same]].assign(row=np.arange(len(events))).sort_values("time", kind="stable")
     # merge_asof finds the last matching login before each event. Two logins at the same moment do not count each other
     found = pd.merge_asof(asked, past, on="time", by=same, allow_exact_matches=False)
@@ -38,7 +39,9 @@ def share_of_others(events, everyone, column):
     """P: the share of other people's logins with this value. The person's own logins are taken out first."""
     with_value = events[column].map(everyone[column].value_counts()).fillna(0).to_numpy()
     own = everyone.groupby(["user", column]).size().rename("own").reset_index()
-    own_with_value = events[["user", column]].merge(own, how="left", on=["user", column])["own"].fillna(0).to_numpy()
+    own_with_value = events[["user", column]].merge(
+        own, how="left", on=["user", column]
+    )["own"].fillna(0).to_numpy()
     own_total = events["user"].map(everyone["user"].value_counts()).fillna(0).to_numpy()
     # One pretend login with the value and one without it, so that the share is never exactly 0 or 1
     return (with_value - own_with_value + 1) / (len(everyone) - own_total + 2)
@@ -138,7 +141,8 @@ for index, login in logins[logins["period"] != "exam"].sample(200, random_state=
         assert np.isclose(value, clues_of_logins.loc[index, clue]), (index, clue)
 assert np.isfinite(clues_of_logins).all(axis=None)
 assert training_logins.groupby("user").size().max() <= PER_PERSON and training_logins["honest"].all()
-assert (logins.loc[training_logins.index, "earlier_logins"] >= HISTORY).all() and set(training_logins["user"]) <= set(training_people)
+assert (training_logins["earlier_logins"] >= HISTORY).all()
+assert set(training_logins["user"]) <= set(training_people)
 print("the clues of 200 random logins match a slow recount")
 
 # %% [markdown]
@@ -148,14 +152,27 @@ print("the clues of 200 random logins match a slow recount")
 # %%
 known = (logins["period"] == "learn") & (logins["earlier_logins"] >= HISTORY)
 flags = [f"new_{column}" for column in [*VALUES, "ip"]]
-groups = {"honest logins of main people": known & logins["honest"] & (logins["group"] == "main"), "marked thefts": known & logins["theft"]}
-save(pd.DataFrame({f"{name} ({rows.sum():,})": clues_of_logins.loc[rows, flags].mean() for name, rows in groups.items()}).round(3), "02_new_values")
+groups = {
+    "honest logins of main people": known & logins["honest"] & (logins["group"] == "main"),
+    "marked thefts": known & logins["theft"],
+}
+save(
+    pd.DataFrame(
+        {f"{name} ({rows.sum():,})": clues_of_logins.loc[rows, flags].mean() for name, rows in groups.items()}
+    ).round(3),
+    "02_new_values",
+)
 
 # %% [markdown]
 # *For honest people almost nothing is new, apart from the IP address. That one changes often, so on its own it is a weak sign.*
 
 # %%
-save(clues_of_logins.loc[training_logins.index, [*CLUES, "new_ip"]].describe().T[["min", "50%", "mean", "max"]].round(2), "02_clue_ranges")
+save(
+    clues_of_logins.loc[
+        training_logins.index, [*CLUES, "new_ip"]
+    ].describe().T[["min", "50%", "mean", "max"]].round(2),
+    "02_clue_ranges",
+)
 
 # %% [markdown]
 # *The range of each clue in the training logins. There are no empty or infinite values.*

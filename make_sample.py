@@ -34,7 +34,11 @@ def read(path, columns):
 
 
 def period_of(time):
-    return np.select([time < LEARN_END, time < PRACTICE_START, time < EXAM_START], ["learn", "gap", "practice"], default="exam")
+    return np.select(
+        [time < LEARN_END, time < PRACTICE_START, time < EXAM_START],
+        ["learn", "gap", "practice"],
+        default="exam",
+    )
 
 
 def choose_people(path):
@@ -83,7 +87,8 @@ def collect(path, group_of):
     logins = pd.concat(logins)
     logins["group"] = logins["user"].map(group_of)
     logins["user"] = logins["user"].rank(method="dense").astype(int)  # short numbers keep the file small
-    attacks = pd.concat([rows.assign(group=name, user=-1) for name, rows in attacks.items()])  # whose account it was is not needed
+    # whose account it was is not needed
+    attacks = pd.concat([rows.assign(group=name, user=-1) for name, rows in attacks.items()])
     return pd.concat([logins, attacks])[[*COLUMNS.values(), "group"]]
 
 
@@ -94,7 +99,8 @@ def main():
     sample["ip"] = pd.factorize(sample["ip"])[0]  # a number instead of the address: only "same or not" matters
     sample[FLAGS] = sample[FLAGS].astype(int)
     out = OUT / "sample.csv.gz"
-    sample.to_csv(out, index=False, compression={"method": "gzip", "mtime": 0})  # no date inside: same input, same file
+    # no date inside: same input, same file
+    sample.to_csv(out, index=False, compression={"method": "gzip", "mtime": 0})
     table.rename_axis("group").to_csv(OUT / "whole_file_counts.csv")
     print("\n", table.T.to_string())
     print(pd.crosstab(sample["group"], period_of(sample["time"])).to_string())

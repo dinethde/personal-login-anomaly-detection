@@ -1,0 +1,13 @@
+,before,after
+time,2020-02-27 08:34:23.180000,2020-02-27 08:34:23.180000
+user,1,1
+ip,7952,7952
+country,NO,NO
+network,29695,29695
+browser,Opera Mobile 52.1.2254,Opera Mobile
+system,Android 13.0,Android
+device,mobile,mobile
+successful,1,True
+attack_ip,0,False
+theft,0,False
+group,main,main

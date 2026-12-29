@@ -1,0 +1,5 @@
+caught at 1% false alarms,easy (simulated),same country (simulated),copycat (simulated),home-network copycat (simulated)
+checklist,0.974,0.395,0.0,0.0
+"network score, new",0.949,0.502,0.491,0.284
+logistic regression,0.973,0.625,0.536,0.499
+decision tree,0.933,0.657,0.575,0.362
