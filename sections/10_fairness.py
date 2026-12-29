@@ -202,7 +202,7 @@ for fair_axis, fair_grouping in zip(fair_axes.flat, ["earlier logins", "kind of 
 for fair_axis in fair_axes[:, 0]:
     fair_axis.set_ylabel("normal logins raising a false alarm")
 for fair_axis in fair_axes.flat:
-    fair_axis.yaxis.set_major_formatter(lambda value, _: f"{value:.0%}")
+    fair_axis.yaxis.set_major_formatter(lambda value, _: f"{value * 100:g}%")
 fair_figure.suptitle(f"False alarms by group, two alarm lines ({WHERE}). Under each group: logins in the sample")
 fair_figure.legend(*fair_axes[0, 0].get_legend_handles_labels(), ncols=3, loc="upper center", bbox_to_anchor=(0.5, 0))
 fair_figure.tight_layout()
