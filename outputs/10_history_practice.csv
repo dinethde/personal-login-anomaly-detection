@@ -1,0 +1,18 @@
+earlier logins,newer people,logins,"network score, new",logistic regression,decision tree
+0,honest: false alarms,763,0.084,0.119,0.326
+0,easy (simulated): caught,763,0.852,0.685,0.892
+1 to 4,honest: false alarms,1566,0.031,0.046,0.029
+1 to 4,easy (simulated): caught,1566,0.884,0.714,0.908
+1 to 4,same country (simulated): caught,1157,0.333,0.515,0.52
+1 to 4,copycat (simulated): caught,1157,0.335,0.304,0.535
+1 to 4,home-network copycat (simulated): caught,1157,0.076,0.035,0.133
+5 to 9,honest: false alarms,940,0.017,0.021,0.015
+5 to 9,easy (simulated): caught,940,0.905,0.881,0.941
+5 to 9,same country (simulated): caught,841,0.36,0.511,0.56
+5 to 9,copycat (simulated): caught,841,0.354,0.326,0.526
+5 to 9,home-network copycat (simulated): caught,841,0.161,0.114,0.157
+10 or more,honest: false alarms,370,0.016,0.014,0.009
+10 or more,easy (simulated): caught,370,0.922,0.948,0.937
+10 or more,same country (simulated): caught,311,0.469,0.534,0.521
+10 or more,copycat (simulated): caught,311,0.498,0.426,0.538
+10 or more,home-network copycat (simulated): caught,311,0.322,0.284,0.194

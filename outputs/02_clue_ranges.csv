@@ -1,0 +1,17 @@
+,min,50%,mean,max
+new_country,0.0,0.0,0.0,1.0
+surprise_country,0.0,0.03,0.1,14.21
+rare_country,0.22,0.22,1.08,11.91
+new_network,0.0,0.0,0.03,1.0
+surprise_network,0.0,0.17,0.65,15.62
+rare_network,0.64,0.64,2.82,11.91
+new_browser,0.0,0.0,0.05,1.0
+surprise_browser,0.0,0.31,0.76,13.41
+rare_browser,0.76,1.57,1.59,11.22
+new_system,0.0,0.0,0.04,1.0
+surprise_system,0.0,0.28,0.67,11.63
+rare_system,0.97,1.22,1.41,10.52
+new_device,0.0,0.0,0.02,1.0
+surprise_device,0.0,0.17,0.45,8.86
+rare_device,0.74,0.75,0.87,6.95
+new_ip,0.0,0.0,0.31,1.0

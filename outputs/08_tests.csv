@@ -1,0 +1,27 @@
+,part,what is tested,expected,actual,result
+0,cleaning,a version number is dropped,Opera Mobile,Opera Mobile,pass
+1,cleaning,odd versions are dropped,"['VLC', 'Android', 'Tablet Android Browser']","['VLC', 'Android', 'Tablet Android Browser']",pass
+2,cleaning,a digit in the name itself stays,1Password,1Password,pass
+3,cleaning,an empty device becomes unknown,unknown,unknown,pass
+4,cleaning,"a repeated attack row goes, a repeated login stays","['main', 'main', 'attack_learn_any']","['main', 'main', 'attack_learn_any']",pass
+5,cleaning,Namibia (NA) is not read as missing,"['NA', 'NO']","['NA', 'NO']",pass
+6,cleaning,cleaning twice changes nothing,True,True,pass
+7,split,logins on the borders,"['learn', 'gap', 'practice', 'practice', 'exam']","['learn', 'gap', 'practice', 'practice', 'exam']",pass
+8,split,exam logins while the exam is closed,refused,refused,pass
+9,history,earlier logins; the same moment does not count,"[0, 1, 2, 2, 0]","[0, 1, 2, 2, 0]",pass
+10,history,earlier logins with the same country,"[0, 1, 0, 0, 0]","[0, 1, 0, 0, 0]",pass
+11,history,a later login changes nothing before it,"[0.0, 1.0, 0.0, 0.0, 0.0]","[0.0, 1.0, 0.0, 0.0, 0.0]",pass
+12,clues,"share among others: own logins out, unknown country","[0.5, 0.6666666666666666, 0.16666666666666666]","[0.5, 0.6666666666666666, 0.16666666666666666]",pass
+13,clues,"surprise: new value, usual value, first login ever","[4.605170185988091, 0.06187540371808741, 1.3862943611198906]","[4.605170185988091, 0.06187540371808741, 1.3862943611198906]",pass
+14,clues,a new rare network is stranger than a new common one,True,True,pass
+15,thieves,"most used so far: ties, and bad logins left out","['none', 'NO', 'NO', 'NO', 'none']","['none', 'NO', 'NO', 'NO', 'none']",pass
+16,thieves,home-network copycats on a network the victim knows,0,0,pass
+17,thieves,every thief takes the place of a real login,True,True,pass
+18,thieves,the held-back thief is not used for training,False,False,pass
+19,scoring,"scores 1 to 100, 5% allowed: line at 95",95,95,pass
+20,scoring,2 of 4 thieves above the line,0.5,0.5,pass
+21,scoring,"10 logins tie, 5 fit: half of the tied thief",0.25,0.25,pass
+22,scoring,all scores the same: no better than guessing,0.01,0.01,pass
+23,methods,"checklist: nothing new, and new country and network","[0.0, 5.0]","[0.0, 5.0]",pass
+24,methods,both models find an obvious thief,"[1.0, 1.0]","[1.0, 1.0]",pass
+25,methods,tree score = share of thieves in the leaf,True,True,pass
