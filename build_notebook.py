@@ -93,7 +93,8 @@ def build():
         *report_cells("part-d"),
         *report_cells("part-e"),
         *report_cells("references"),
-        new_markdown_cell(f"# Appendix: how the sample was cut (shown, not run)\n\n```python\n{script}\n```"),
+        *report_cells("extra-look"),
+        new_markdown_cell(f"# Appendix 2: how the sample was cut (shown, not run)\n\n```python\n{script}\n```"),
     ]
     for number, cell in enumerate(cells):
         cell["id"] = f"cell-{number:03d}"  # the same file every time
