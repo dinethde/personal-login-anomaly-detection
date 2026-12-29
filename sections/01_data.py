@@ -10,8 +10,13 @@
 # %%
 import builtins
 import json
+import os
 import re
 from pathlib import Path
+
+# One core for all the maths, set before the maths libraries are loaded. Otherwise idle helper threads slow the training down.
+for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+    os.environ[name] = "1"
 
 import matplotlib.pyplot as plt
 import numpy as np
