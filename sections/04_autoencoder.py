@@ -26,7 +26,7 @@
 import torch
 from torch import nn
 
-torch.set_num_threads(4)
+torch.set_num_threads(1)  # more threads gain little here, and their number can change the last digits
 
 VERSIONS = {"A": SHARED_CLUES, "B": SHARED_CLUES + PERSONAL_CLUES, "C": SHARED_CLUES + PERSONAL_CLUES + GROUP_CLUES}
 
