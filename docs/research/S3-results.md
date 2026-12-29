@@ -179,8 +179,18 @@ no method for it, so this one is new.
 - Settings were tuned on the training months. With the first seed, version C was still training when it reached the 120-round
   limit, so it may not have been finished. I did not save the round counts of the other seeds.
 - Run times come from one virtual machine, and k-means does a different job from the other two, so compare them with care.
-- The "why" of these results is not shown by any table here. A guess, not tested: the autoencoder learns to copy personal clues
-  such as a "new" flag well enough that a changed value adds little to the average mistake.
+- The "why" was looked into only after the results were known: see the next section.
+
+## Why (looked at after the results, section 11 of the code)
+No setting was changed. Five seeds, regular users, simulated targeted attacks. Files: `11_new_network_copied_test.csv`,
+`11_score_by_kind_test.csv` and the chart `11_score_by_kind_test.png`.
+
+- For attacks from a network the victim never used (330 to 349 for each seed), the "new network" flag goes in as 3.56 and comes
+  out as 3.24 to 3.83 in all ten trainings of B and C. The network copies the warning sign.
+- Average score of a targeted attack, as a share of the alarm point: A 1.05, B 0.40, C 0.72.
+- In B, browser, system and device clues make up 1.15 of the 1.70 of an average false alarm, but only 0.04 of a targeted attack,
+  which copies the victim's own.
+- This describes the finished models. It does not show that another design would do better.
 
 ## Checked again from a fresh copy
 The same day I ran everything again from a fresh copy of the code. Every catch rate, verdict, what-if check and fairness share

@@ -102,7 +102,18 @@ A share of logins is not a share of people. With seed 1, B asked for more proof 
 
 It did help against simulated naive attackers, who know only the password. C caught 0.904 against A's 0.473. For a login service, that is the case where a stolen password list is tried from elsewhere. On targeted attacks, where the thief also copies the country and device, B and C were clearly worse than A. On VPN attacks B was worse and C about the same. Weighed to all users, B and C averaged more than A on VPN (0.458 and 0.457 against 0.397), but still less on targeted.
 
-**Personal knowledge is still useful.** The network ratio asks only how unusual this network is for this user. With no model, on average it beat all three autoencoders on every simulated type. So the information was there, and my autoencoder did not use it well. My guess, not tested, is that the network learns to copy clues such as a "new browser" flag, so a changed value adds little to the score. Autoencoders can copy anomalies well (Bouman and Heskes, 2025, p. 1), but I have not shown that this happened here.
+**Personal knowledge is still useful.** The network ratio asks only how unusual this network is for this user. With no model, on average it beat all three autoencoders on every simulated type. So the information was there, and my autoencoder did not use it well.
+
+**Why?** After seeing the results, I looked inside the finished models (no setting was changed). I found two reasons. The first holds in every seed, and the second is an average over the five.
+
+- **The warning sign is copied.** Take the simulated targeted attacks from a network the victim never used. On the scale the network sees, the "new network" flag goes in as 3.56 and comes out between 3.24 and 3.83 in all ten trainings of B and C. A clue that is copied this well adds little to the score. Autoencoders are known to rebuild some anomalies well (Bouman and Heskes, 2025, p. 1).
+- **Honest changes set the alarm point.** In B, the browser, system and device clues make up about two thirds of the score of a false alarm (1.15 of 1.70 in Figure 3). A targeted attacker copies the victim's browser and device, so these clues add almost nothing (0.04).
+
+![What the score is made of](../outputs/11_score_by_kind_test.png)
+
+*Figure 3. The average score by kind of clue, five seeds. 1 is the alarm point.*
+
+A targeted attack therefore reaches on average 0.40 of the alarm point in B, 0.72 in C and 1.05 in A. This explains my models. It does not prove that another design would do better.
 
 **The rivals need care.** Logistic regression learned from simulated attacks built like the test ones, so its lead is flattering. My Freeman score is only part of the published one (Freeman et al., 2016, pp. 3-4) and caught no marked takeovers. Beating it says little about a full commercial system. On marked takeovers, C averaged 0.576 and logistic regression caught 0.559, but 34 cases are too few to separate them.
 
@@ -132,7 +143,7 @@ After opening the test months, I found that my one-processor-core setting did no
 
 These would need new test data, because I have now seen these test months.
 
-- **Targeted attacks fell from 0.412 to 0.069 with B.** I would compare the mistake on each clue for attacks and normal logins, to test my copying guess.
+- **Targeted attacks fell from 0.412 to 0.069 with B.** The network copies the warning sign, so I would try a score that also looks at the clue values themselves, not only at the copying mistake.
 - **One network clue beat the autoencoders.** I would try a score that adds it to the autoencoder's score.
 - **C stopped at the round limit.** I would raise the limit and save the number of rounds for every seed.
 - **34 marked takeovers could not separate the best models.** I would look for data with more confirmed takeovers, from real accounts.
