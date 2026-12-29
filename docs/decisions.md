@@ -105,6 +105,10 @@ rows from the test months. One attack of each type for every 100 normal logins o
 
 I also say whether it beats the Freeman score by the same test, and what C adds to B. If the answer is no, the report says no.
 
+**Added on 29 Dec, after the first results on the training months:** a fifth rival that is no model at all, the network ratio alone.
+On those months this one clue caught more simulated attacks than the autoencoder, so leaving it out would hide something. The two
+rules above did not change.
+
 ## Interface between the sections
 Sections run in order in one shared namespace, as cells of one notebook. A section may use names from earlier sections only.
 Files use `# %%` for a code cell and `# %% [markdown]` for a text cell. Each section starts with a text cell that says what it does
