@@ -34,16 +34,17 @@ VERSIONS = {"A": SHARED_CLUES, "B": SHARED_CLUES + PERSONAL_CLUES, "C": SHARED_C
 
 # %% [markdown]
 # ## The network
-# Clues go in, shrink to 16 numbers, then to 8, grow to 16 again and come out as the same number of clues. Each step is a
+# Clues go in, become 16 numbers, then only a few, then 16 again, and come out as the same number of clues. Each step is a
 # weighted sum followed by ReLU, which turns negative results into 0. Without such a bend the whole network could only draw
 # straight lines. The last step has no ReLU, because a scaled clue can be negative.
 #
 # * **Narrow middle.** A network with too much room can copy anything and learns nothing useful (Goodfellow et al., p. 501).
-#   Version A has only 9 clues, so for A the middle layer of 8 squeezes very little.
+#   Version A has only 9 clues, so a middle layer of 8 would squeeze very little.
 # * **Scaling.** Clues have very different sizes. Each one has its average taken away and is divided by its spread, so that no
 #   clue counts for more only because its numbers are bigger. Both come from the "fit" logins only.
 #
-# The layer sizes and the learning rate are my starting values from `settings.json`, not results.
+# The size of the middle layer (A 2, B 8, C 4) and the learning rate were chosen by trying 12 settings for each version on the
+# training months. Every try is in `tuning.csv`.
 
 
 # %%

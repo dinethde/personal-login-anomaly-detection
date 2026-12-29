@@ -60,9 +60,9 @@ The user starts from "everyone" and moves towards their own habits as N grows.
 ## Models
 | Model | Learns from | Settings |
 |---|---|---|
-| Autoencoder A, B, C | Normal training logins | inputs, 16, 8, 16, inputs (tuned); learning rate 0.001 (tuned); batch 256; stops when the kept-aside error no longer falls |
+| Autoencoder A, B, C | Normal training logins | inputs, 16, middle, 16, inputs. Tuned: middle A 2, B 8, C 4; learning rate A and C 0.001, B 0.003; batch 256; stops when the kept-aside error no longer falls |
 | Freeman score | Counts only | ln(P / s) summed over the five values, with the smoothing of Freeman et al. (2016): (c / N) x (1 - M / (N + M)) if seen, 1 / (N + M) if not, M = 2. The attack terms are treated as equal for every login, because I have no attack history or reputation data to fill them. The term for how often a user logs in is left out too: on the training months the score caught fewer simulated attacks with it (29 Dec) |
-| Logistic regression | Normal training logins, and simulated attacks from the training months | All clues of version C; both classes weigh the same; strength C = 1 (tuned) |
+| Logistic regression | Normal training logins, and simulated attacks from the training months | All clues of version C; both classes weigh the same; strength C = 0.01 (tuned) |
 
 **Score of the autoencoder:** the average squared mistake over the scaled inputs. High means surprising.
 
