@@ -148,8 +148,8 @@ print("the same seed gives the same scores")
 # Fuentes et al. (2025, p. 9) set theirs in a similar way.
 #
 # There are **two lines**, one for users with fewer than 8 earlier logins and one for 8 or more. With little history the personal
-# clues can say little, so the two kinds of login score differently. With one shared line, one kind would get more than its
-# share of false alarms. No test login is used here.
+# clues can say little, so the two kinds of login may score differently. With one shared line, one kind could then get more than
+# its share of false alarms. No test login is used here.
 
 
 # %%
