@@ -2,15 +2,17 @@
 
 My question is this. Does a model that knows the **user** catch more account takeovers than a model that only knows **everyone**, when both raise the same number of false alarms? Does knowing **similar users** help further?
 
+[Student to confirm: this domain and these techniques differ from those of my final year project.]
+
 ## (a) System diagram
 
-Figure 1 shows how the parts work together. It has two paths: learning from the training months, and judging one login in the test months.
+Figure 1 shows how the parts work together. It has two paths: learning from the training months, and judging one login in the test months. The numbers of the boxes are not those of the steps in Table 2.
 
 ![Figure 1. How the parts work together](diagram.png)
 
 *Figure 1. From the raw logins to an alarm, a reason and the results.*
 
-The top row prepares the data. The blue row learns: it makes clues, groups similar users, trains the autoencoder and sets the alarm lines. The orange row judges a login with what was learnt, plus that user's earlier logins. The simpler rivals judge the same logins, so that the comparison is like for like.
+The top row prepares the data and builds the simulated attacks. The blue row learns: it makes clues, groups similar users, trains the models and sets the alarm lines. Only logistic regression, a rival, learns from attacks. The orange row judges a login with what was learnt, plus that user's earlier logins. The simpler rivals judge the same logins, so that the comparison is like for like.
 
 ## (b) Input data and preprocessing
 
@@ -18,13 +20,13 @@ The top row prepares the data. The blue row learns: it makes clues, groups simil
 
 The input is a log of events: one row for each login attempt, with a time and a user. Read in time order, it gives each user a history. It is the public RBA dataset (das-group, 2022). RBA means risk-based authentication: asking for more proof only when a login looks risky. It is shared under the CC BY 4.0 licence, and Wiefling et al. (2022) must be cited.
 
-The data comes from a single sign-on service in Norway, where one account opens several services (Wiefling et al., 2022, pp. 6-7). The released values are artificial, but they follow the patterns of the real logins (das-group, 2022). So nothing here proves what would happen to real accounts.
+The data comes from a single sign-on service in Norway, where one account opens several services (Wiefling et al., 2022, pp. 6-7). The released values are artificial, but the probabilities of the categorical values match the original logins (das-group, 2022). So nothing here proves what would happen to real accounts.
 
 I counted the file myself, and it differs from its descriptions in two places. It holds 31,269,264 rows, although its repository says more than 33 million. It marks 141 account takeovers, while the paper reports 87 in the original data (Wiefling et al., 2022, p. 7). I use what the file holds.
 
 ### The format
 
-The raw data is one CSV file of about 9 GB. Times are text, such as `2020-02-03 12:43:30.772`. My sample keeps the columns in Table 1 and is saved as a compressed CSV of about 3.5 MB, which travels with the notebook.
+The raw data is one CSV file of about 9 GB. Times are text, such as `2020-02-03 12:43:30.772`. My sample keeps the columns in Table 1 and is saved as a compressed CSV of about 3.5 MB, which is stored inside the notebook.
 
 *Table 1. The columns of the sample.*
 
@@ -47,6 +49,8 @@ The sample has 290,105 rows, well above the 1,000 data points required. Of these
 - 5,000 random **short** users, with fewer, or who first appear later;
 - all 138 users with a marked takeover.
 
+A **short user** has fewer than five normal training logins. This is not the same as a **short past**, which means fewer than 8 logins before the one being judged.
+
 Keeping only some users, but all their successful logins, matters: a random sample of rows would break the histories. Only the training months decide who is regular. My first version also counted later logins, which would have favoured steady, predictable users. Regular users are over-represented on purpose, so a result for all users is weighed back to the sizes in the full file.
 
 ### Preprocessing
@@ -65,7 +69,7 @@ Keeping only some users, but all their successful logins, matters: a random samp
 | 8. Make clues | 22 numbers for each login (Table 3) | A network needs numbers |
 | 9. Scale | Takes away the average and divides by the spread, using only the logins the model learns from | Large numbers must not count for more |
 
-I stop at 30 November because the file marks no takeover after 23 November. The empty week keeps near-identical logins from falling on both sides of the cut, since the published times contain some randomness (das-group, 2022). Carcillo et al. (2021, manuscript pp. 9, 11) also split card data by time with a one-week gap.
+I stop at 30 November because the file marks no takeover after 23 November. The empty week keeps near-identical logins from falling on both sides of the cut, since the published times contain some randomness (das-group, 2022). Carcillo et al. (2021, p. 11) also split card data by time with a one-week gap.
 
 ### From a login to clues
 
@@ -83,7 +87,7 @@ A country or browser is not a number. I replace each value by how unusual it is,
 
 For a made-up example, take a user with 18 logins, all on Firefox. If 40% of everyone uses Chrome, a first Chrome login gets ln 10, about 2.3. Any value the user has never had gets the same ratio, however rare it is. This avoids a fault of the Freeman-style ratio, where a new value that is rare for everyone can look safe. The rarity is then carried by the shared clue. With no past, every personal clue is zero, which means "cannot tell" rather than "everything is new".
 
-**Similar users.** K-means groups users by five numbers: the share of logins on a mobile, the counts of different countries, networks and systems, and logins per week. I fixed the Calinski-Harabasz score as the rule for the number of groups, as Schubert (2023, pp. 5-6) lists it among better choices than the elbow. It picked seven, but the neighbouring values score almost the same, and a second measure, the silhouette, prefers two. So I treat the groups as a rough summary, not as real types of person. For the group clue, the user's own logins are taken out of the group's counts. Otherwise a login would be compared with a table that already held it.
+**Similar users.** K-means groups users by five numbers: the share of logins on a mobile, the counts of different countries, networks and systems, and logins per week. I fixed the Calinski-Harabasz score (how far apart the groups are, compared with how spread out each one is) as the rule for the number of groups, as Schubert (2023, pp. 5-6) lists it among better choices than the elbow. It picked seven, but the neighbouring values score almost the same, and a second measure, the silhouette (whether a user is nearer to its own group than to the next one), prefers two. So I treat the groups as a rough summary, not as real types of person. For the group clue, the user's own logins are taken out of the group's counts. Otherwise a login would be compared with a table that already held it.
 
 **No looking ahead.** A user's past, and their group, come only from successful logins strictly before the one being judged. The shares, groups and scaling come from training-month logins only. The past uses no takeover labels, as a real service would not have them in time. The cost is that a successful takeover becomes part of the history.
 
@@ -105,7 +109,7 @@ I train three versions, to see what each kind of knowledge adds. A has the share
 | B | 21 | 8 | 0.003 |
 | C | 22 | 4 | 0.001 |
 
-A network with too much room can copy without learning anything useful (Goodfellow et al., 2016, p. 501). I therefore tuned the middle size, the learning rate and the patience: 12 combinations for each version, three seeds each, on the training months only. Training uses batches of 256 and stops when the error on kept-aside users has not improved for five rounds, or after 120 rounds.
+A network with too much room can copy without learning anything useful (Goodfellow et al., 2016, p. 501). I therefore tuned the middle size, the learning rate (how big each correction is) and the patience (how many rounds to wait without improvement): 12 combinations for each version. Each was tried with three seeds, the starting numbers for the random choices, on the training months only. Training uses batches of 256 and stops when the error on kept-aside users has not improved for five rounds, or after 120 rounds.
 
 The tuning was judged with **simulated attacks** on kept-aside training logins. So the network never learns from an attack, but attacks did help to choose its size. The settings were then locked before the test months were scored.
 
@@ -115,7 +119,7 @@ A score needs a line. Each line is the score that 5% of kept-aside normal logins
 
 ### Attackers and rivals
 
-The marked takeovers are too few to compare models alone, so I add **simulated attacks**, following the attacker types of Wiefling et al. (2022, p. 9). Each starts from a real failed login from an attack address and gets a victim and a later time.
+The marked takeovers are too few to compare models alone, so I add **simulated attacks**, following the attacker types of Wiefling et al. (2022, p. 9). Each starts from a failed login in the file, from an attack address, and gets a victim and a later time.
 
 *Table 5. The four attacker types.*
 
@@ -134,11 +138,11 @@ The rivals are the Freeman score, logistic regression and one clue on its own, t
 
 For each login the system gives a score, a yes or no from the alarm line, and the clue copied worst. In the notebook these become tables and charts: the choice of groups, training curves, the causes of alarms, attacks caught and precision-recall curves.
 
-The main number is the share of attacks caught when 5% of normal logins raise an alarm. I fixed the test for success before training any model. On both VPN and targeted attacks, the worst of five seeds of B (then C) must beat the best of five of A. On naive attacks it must not fall below A by more than A's own spread. If it fails, the answer is no.
+The main number is the share of attacks caught when 5% of normal logins raise an alarm. I fixed the test for success before training any model. On both VPN and targeted attacks, the worst of five seeds of version B (then C) must beat the best of five of version A. On naive attacks its average must not fall below A's by more than A's own spread. If it fails, the answer is no.
 
 ## References (Part C)
 
-Page numbers for Schubert refer to the arXiv version, and for Carcillo to the authors' manuscript.
+Page numbers in the citations refer to the PDF copies read, which are sometimes preprints, so they may differ from the published page numbers.
 
 - Bouman, R. and Heskes, T. (2025) 'Autoencoders for Anomaly Detection are Unreliable', *arXiv*, 2501.13864. Available at: https://arxiv.org/abs/2501.13864 (Accessed: 28 December 2026).
 - Carcillo, F., Le Borgne, Y.-A., Caelen, O., Kessaci, Y., Oblé, F. and Bontempi, G. (2021) 'Combining unsupervised and supervised learning in credit card fraud detection', *Information Sciences*, 557, pp. 317-331. doi: 10.1016/j.ins.2019.05.042.

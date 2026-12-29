@@ -2,7 +2,7 @@
 # # 5. Simulated attackers
 #
 # The data marks very few takeovers, too few to compare models on. So I build **simulated** attacks. Each one starts from a
-# real failed login from a known attack address, and is given a victim and a moment. The three types differ in what the
+# failed login in the file, from a known attack address, and is given a victim and a moment. The three types differ in what the
 # attacker knows (the idea of Wiefling et al., 2022).
 #
 # | Simulated attacker | Knows | How the login is built |

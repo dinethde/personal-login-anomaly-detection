@@ -35,44 +35,48 @@ def arrow(start, end, text="", dashed=False, at=None):
 
 
 # 1 and 2: the same for every login
-box(0.4, 8.5, "1. Data", "Sample of the public login file\n(Wiefling et al., 2022): time, user,\ncountry, network, browser,\nsystem, device", GREY, 3.5)
-box(4.7, 8.5, "2. Clean, and fix the split dates", "Names without versions, empty device = unknown\nTrain: 3 Feb to 31 Aug 2020   |   week left out\nTest: from 8 Sep to 30 Nov 2020", GREY, 4.7)
-box(10.2, 8.5, "Past of each user (steps 3, 4, 8)", "All successful logins, in time order.\nOnly logins before the judged one\nare ever counted", GREY, 4.4)
-arrow((3.9, 9.2), (4.7, 9.2))
-arrow((9.4, 9.2), (10.2, 9.2))
+box(0.4, 8.5, "1. Data", "Sample of the public login file\n(Wiefling et al., 2022): successful\nlogins, and failed logins from\naddresses marked as attackers", GREY, 3.5)
+box(4.4, 8.5, "2. Clean, and split by date", "Names without versions, empty device = unknown\nTrain: 3 Feb to 31 Aug 2020   |   week left out\nTest: 8 Sep to 30 Nov 2020", GREY, 4.5)
+box(9.35, 8.5, "Simulated attacks", "Built from the failed logins:\nnaive, VPN and targeted.\nSeparate ones for training\nand for testing (box 7)", GREY, 2.7)
+box(12.35, 8.5, "Past of each user", "Successful logins in time\norder. Only logins before\nthe judged one count\n(boxes 3, 4 and 8)", GREY, 2.25)
+arrow((3.9, 9.2), (4.4, 9.2))
+arrow((8.9, 9.2), (9.35, 9.2))
 
 # Learning
-lane(5.35, 8.0, "LEARNING: normal logins of the training months only", BLUE, 4.6)
+lane(5.35, 8.0, "LEARNING: training months", BLUE, 4.6)
 learn = [("3. Make clues", "Rare for everyone?  (9 clues)\nRare for this user?  (12 clues)\nCounts are blended with the\nshares for everyone"),
          ("4. Similar users", "K-means on how users behave,\n7 groups.  Rare for the other\nusers of the group?  (1 clue)"),
-         ("5. Train the autoencoder", "Learns to copy normal clues.\nA: everyone   B: + this user\nC: + similar users"),
+         ("5. Scale and train", "Autoencoder copies normal clues.\nA: everyone   B: + this user\nC: + similar users.   Rival: logistic\nregression, normal or attack?"),
          ("6. Set two alarm lines", "On normal logins of users kept\naside: 5% are above the line.\nOne line for a short past (< 8),\none for a long past")]
 xs = [0.4, 4.08, 7.76, 11.45]
 for x, (title, text) in zip(xs, learn):
     box(x, 5.75, title, text, BLUE)
 for left, right in zip(xs[:-1], xs[1:]):
     arrow((left + WIDTH, 6.46), (right, 6.46))
-arrow((4.95, 8.5), (3.1, 7.17))
+arrow((4.95, 8.5), (3.1, 7.17), "normal logins", at=(2.35, 7.72))
+arrow((10.4, 8.5), (9.9, 7.17), "simulated training\nattacks, for logistic\nregression only", at=(10.35, 7.65))
 
 # Judging
 lane(1.85, 4.45, "JUDGING ONE LOGIN: test months", AMBER)
 judge = [("7. A login arrives", "Normal login, simulated attack\n(naive, VPN, targeted) or\nmarked takeover"),
-         ("8. The same clues", "Shares and groups come from\nlearning, habits from this user's\nearlier logins"),
+         ("8. The same clues, scaled", "Shares and groups come from\nlearning, habits from this user's\nearlier logins"),
          ("9. Score", "How badly does the network\ncopy the clues?\nBig mistake = surprising"),
          ("10. Decide", "Above the line: ask for more\nproof, and name the clue that\nwas copied worst.\nBelow: let the user in")]
 for x, (title, text) in zip(xs, judge):
     box(x, 2.2, title, text, AMBER)
 for left, right in zip(xs[:-1], xs[1:]):
     arrow((left + WIDTH, 2.91), (right, 2.91))
-arrow((5.64, 5.75), (5.64, 3.62), "shares and\ngroups", True, (5.76, 4.9))
-arrow((9.32, 5.75), (9.32, 3.62), "trained\nnetwork", True, (9.44, 4.9))
+arrow((5.64, 5.75), (5.64, 3.62), "shares, groups\nand scaling", True, (5.76, 4.9))
+arrow((9.32, 5.75), (9.32, 3.62), "trained\nmodels", True, (9.44, 4.9))
 arrow((13.01, 5.75), (13.01, 3.62), "two lines", True, (13.13, 4.9))
 
 # Judging the system
-box(0.4, 0.15, "Rivals, on the same logins", "Logistic regression (learns from simulated training attacks),\nFreeman score, and one clue alone (network ratio)", GREY, 6.8, 1.2)
-box(7.76, 0.15, "11. Results", "Share of attacks caught when 5% of normal logins raise an\nalarm, five seeds, PR-AUC, false alarms by group of users", GREY, 6.81, 1.2)
-arrow((7.2, 0.75), (7.76, 0.75))
-arrow((13.01, 2.2), (13.01, 1.35))
-arrow((1.96, 2.2), (1.96, 1.35))
+box(0.4, 0.15, "Rivals, on the same logins", "Logistic regression and one clue alone (network ratio) use the\nclues of box 8. The Freeman score uses the raw values.", GREY, 6.8, 1.2)
+box(7.76, 0.15, "11. Results", "Share of attacks caught at one line per model that 5% of normal\nlogins go above; five seeds; false alarms by group (two lines)", GREY, 6.81, 1.2)
+arrow((7.2, 0.75), (7.76, 0.75), "", False)
+arrow((5.64, 2.2), (5.64, 1.35), "clues", at=(5.76, 1.62))
+arrow((1.96, 2.2), (1.96, 1.35), "raw values", at=(2.08, 1.62))
+arrow((9.32, 2.2), (9.32, 1.35), "scores", at=(9.44, 1.62))
+arrow((13.01, 2.2), (13.01, 1.35), "alarms", at=(13.13, 1.62))
 
 figure.savefig(Path(__file__).with_name("diagram.png"), dpi=130, bbox_inches="tight", facecolor="white")
