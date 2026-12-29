@@ -37,3 +37,4 @@ Raw material for the LLM-use statement in Part A (brief p.2). The student must e
 | 29 Dec 2026 | Claude Code, writing agent (Claude Sonnet) | Rewrote Part B from the final results | Figures compared with the results files by the main session; full fact check in S4.7 |
 | 29 Dec 2026 | Claude Code (main session) | Reran everything from a fresh copy and compared every table; found and fixed the one-core setting | All test-month results came out the same; only run times changed |
 | 29 Dec 2026 | Claude Code, writing agent (Claude Sonnet) | Wrote Part D from the saved results | Read by the main session, unfamiliar figures traced to their files; full fact check in S4.7 |
+| 29 Dec 2026 | Claude Code, writing agent (Claude Sonnet) | Wrote Part E from the saved results | Read by the main session, unfamiliar figures traced to their files; full fact check in S4.7 |
