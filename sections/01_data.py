@@ -5,7 +5,7 @@
 # system and device. The data is by Wiefling et al. (2022), shared under CC BY 4.0. The authors made it artificial, but it
 # follows the patterns of the real logins.
 #
-# The full file has 31 million rows. This notebook carries a sample of 245,555 rows. No normal login was made up by me.
+# The full file has 31 million rows. This notebook carries a sample of 290,105 rows. No normal login was made up by me.
 
 # %%
 import json
@@ -55,10 +55,18 @@ print(f"{len(raw):,} rows, {raw['time'].min():%d %b %Y} to {raw['time'].max():%d
 show(raw.groupby("group").agg(rows=("time", "size"), attack_ip=("attack_ip", "sum"), takeovers=("takeover", "sum")))
 
 # %% [markdown]
-# **What the groups are.** `regular`: 20,000 random users with five or more normal logins. `short`: 2,000 random users with one to
-# four. `takeover`: every other user whose account was taken over. The `pool` rows are real failed logins from known attack
-# addresses. The simulated attackers are built from them later.
+# **What the groups are.** `regular`: 20,000 random users with five or more normal logins in the training months. `short`: 5,000
+# random users with fewer, or who first appear later. `takeover`: every user whose account was taken over. The `pool` rows are
+# real failed logins from known attack addresses. The simulated attackers are built from them later.
 #
+# The sample holds far more regular users than their fair share, because personal clues need a past. The next table keeps the true
+# sizes, so that results for *all* users can be weighed correctly.
+
+# %%
+POPULATION = pd.read_csv("population.csv", index_col="group")
+show(POPULATION.assign(share_of_test_logins=(POPULATION["normal_test"] / POPULATION["normal_test"].sum()).round(2)))
+
+# %% [markdown]
 # ## Cleaning
 # Three things are cleaned. A browser or system keeps only its name, so that an update does not look like a new browser. An empty
 # device becomes "unknown". One takeover row was not a successful login, so it is removed: nobody got in.
