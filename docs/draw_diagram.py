@@ -50,18 +50,18 @@ row(8.1, GREY, [
 lane(4.95, "LEARN: February to August 2020", BLUE)
 row(5.1, BLUE, [
     ("5. Simulated thieves", "Failed attack rows in the place\nof real logins, with the same\nclues as honest ones"),
-    ("6. Train", "Logistic regression and one\ndecision tree, on honest logins\nof 6,714 people, and thieves"),
+    ("6. Train", "Logistic regression and one\ndecision tree, on honest logins\nof 6,714 people and box 5"),
     ("7. Choose", "Settings and the rival, on\n2,000 people kept aside"),
     ("Locked", "Settings, code and exam rules\nare saved, after a trial on the\npractice months"),
 ])
 lane(1.95, "JUDGE: December 2020 to February 2021", ORANGE)
 row(2.1, ORANGE, [
-    ("8. A login arrives", "An honest login, or a\nsimulated thief (now also the\nhome-network copycat)"),
+    ("8. A login arrives", "From step 3, exam months:\nan honest login, or a simulated\nthief (all four kinds)"),
     ("9. Clues and score", "The same clues, then logistic\nregression. Beside it: network\nscore, checklist, tree"),
     ("10. Alarm line", "1% of the honest logins\nmay raise an alarm\n(5% as a second view)"),
     ("11. Decide", "Above the line: ask for\nmore proof.\nBelow: let the person in"),
 ])
-box(4.15, 0.55, "12. Results", "Share of thieves caught in five repeats,\nfalse alarms by group, running cost", GREY, 6.9, 1.1)
+box(4.15, 0.55, "12. Results", "Share of simulated thieves caught in five repeats,\nfalse alarms by group, running cost", GREY, 6.9, 1.1)
 
 axis.plot([2.05, 13.15, 13.15], [7.62, 7.62, 8.1], color=INK, linewidth=1.7)
 axis.text(7.6, 7.75, "clues of logins from the learning months", fontsize=10.5, style="italic", ha="center", va="center")
