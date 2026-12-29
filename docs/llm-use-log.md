@@ -31,3 +31,4 @@ Raw material for the LLM-use statement in Part A (brief p.2). The student must e
 | 29 Dec 2026 | Claude Code (Claude Opus 5.6) | Wrote and ran the tuning, and locked the settings by a rule written beforehand | All 112 tries saved, also the bad ones. No test month was used |
 | 29 Dec 2026 | Claude Code (Claude Opus 5.6) | Drew the system diagram for Part C with a Python script, from the finished code | Compared step by step with the sections; viewed as a picture |
 | 29 Dec 2026 | Claude Code, writing agent (Claude Sonnet 5.6) | Rewrote Part A to match the prototype | Word count and citations checked by script; read by the main session; facts to be checked again in S4.7 |
+| 29 Dec 2026 | Claude Code, writing agent (Claude Sonnet 5.6) | Rewrote the text of Part C to describe what was built | Read against the code by the main session; facts to be checked again in S4.7 |
