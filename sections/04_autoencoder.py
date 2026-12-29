@@ -23,10 +23,12 @@
 # | C | B and the group ratio | everyone, this user and similar users |
 
 # %%
+import time
+
 import torch
 from torch import nn
 
-torch.set_num_threads(4)
+torch.set_num_threads(1)  # more threads gain little here, and their number can change the last digits
 
 VERSIONS = {"A": SHARED_CLUES, "B": SHARED_CLUES + PERSONAL_CLUES, "C": SHARED_CLUES + PERSONAL_CLUES + GROUP_CLUES}
 
@@ -174,27 +176,23 @@ assert toy_alarms[:100].sum() == 5 and toy_alarms[100:].sum() == 5  # each kind 
 
 # %% [markdown]
 # ## One training of each version
-# The clues are worked out once and then split by the part each user belongs to. Below is one seed; the results section repeats
-# the training with all five.
+# The clues of section 3 are split by the part each user belongs to. Below is one seed; section 9 repeats the
+# training with all five.
 
 # %%
-import time
-
 shown_seed = SETTINGS["seeds"][0]
-kept = logins[logins["part"] != ""]
-kept_clues = all_clues(kept)
-clues_fit, clues_tune, clues_alarm = (kept_clues[kept["part"] == part] for part in ("fit", "tune", "alarm"))
+clues_fit, clues_tune, clues_alarm = (clues_training[training["part"] == part] for part in ("fit", "tune", "alarm"))
 
-autoencoders, summary = {}, []
+autoencoders, training_summary = {}, []
 for version in VERSIONS:
     started = time.perf_counter()
     model = train_version(version, clues_fit, clues_tune, shown_seed)
     seconds = time.perf_counter() - started
     autoencoders[version] = model
     best = model.history["tune"].idxmin()
-    summary.append({"version": version, "clues": len(model.columns), "rounds": len(model.history), "best_round": best,
+    training_summary.append({"version": version, "clues": len(model.columns), "rounds": len(model.history), "best_round": best,
                     "tune_mistake": round(model.history.loc[best, "tune"], 4), "seconds": round(seconds, 1)})
-save_table(pd.DataFrame(summary).set_index("version"), "04_training")
+save_table(pd.DataFrame(training_summary).set_index("version"), "04_training")
 
 # %% [markdown]
 # **Training curves.** Both lines should fall and then level off. The dotted line marks the round that was kept. The mistakes of

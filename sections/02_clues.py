@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 2. Turning a login into clues
 #
-# A model needs numbers. "Norway" is not a number, but "83% of logins come from Norway" is. This section turns every login into
+# A model needs numbers. "Norway" is not a number, but "80% of logins come from Norway" is. This section turns every login into
 # clues of two kinds.
 #
 # * **Shared clues** ask: how rare is this for *everyone*?
@@ -144,10 +144,10 @@ assert np.isclose(blend_ratio(0.4, 0, 0, 2), 0)  # no past: can't tell
 assert blend_ratio(0.4, 17, 18, 2) < 0  # the usual value
 
 training = logins[logins["part"] != ""]
-clues_training = build_clues(training)
-assert np.isfinite(clues_training.to_numpy()).all()
-no_past = clues_training["past_logins"] == 0
-assert (clues_training.loc[no_past, PERSONAL_CLUES] == 0).all(axis=None)
+clues_so_far = build_clues(training)
+assert np.isfinite(clues_so_far.to_numpy()).all()
+no_past = clues_so_far["past_logins"] == 0
+assert (clues_so_far.loc[no_past, PERSONAL_CLUES] == 0).all(axis=None)
 
 
 def slow_recount(login, m):
@@ -164,18 +164,18 @@ def slow_recount(login, m):
 
 for index, login in training.sample(200, random_state=SETTINGS["seed"]).iterrows():
     for name, value in slow_recount(login, SETTINGS["m"]).items():
-        assert np.isclose(value, clues_training.loc[index, name]), (index, name)
+        assert np.isclose(value, clues_so_far.loc[index, name]), (index, name)
 print("the clues of 200 random logins match a slow recount")
 
 # %% [markdown]
 # **Do the personal clues say anything?** The table shows how often each value is new for the user, for normal training logins and
-# for the real takeovers of the training months. Both rows leave out logins without a past, where nothing can be new.
+# for the marked takeovers of the training months. Both rows leave out logins without a past, where nothing can be new.
 
 # %%
 takeovers_training = logins[logins["takeover"] & (logins["period"] == "train")]
 clues_takeovers = build_clues(takeovers_training)
 flags = [f"new_{c}" for c in VALUES]
-with_past = {"normal logins": clues_training[~no_past], "real takeovers": clues_takeovers[clues_takeovers["past_logins"] > 0]}
+with_past = {"normal logins": clues_so_far[~no_past], "marked takeovers": clues_takeovers[clues_takeovers["past_logins"] > 0]}
 new_values = pd.DataFrame({name: table[flags].mean() for name, table in with_past.items()}).T.round(3)
 new_values.insert(0, "logins", [len(table) for table in with_past.values()])
 save_table(new_values, "02_new_values")

@@ -8,6 +8,7 @@
 # The full file has 31 million rows. This notebook carries a sample of 290,105 rows. No normal login was made up by me.
 
 # %%
+import builtins
 import json
 import re
 from pathlib import Path
@@ -17,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 QUICK = globals().get("QUICK", False)  # True: few users, for a fast check
-OPEN_TEST = globals().get("OPEN_TEST", True)  # False: the test months stay closed while the model is being built
+OPEN_TEST = globals().get("OPEN_TEST", False)  # False: the test months stay closed while the model is being built
 
 SETTINGS = json.loads(Path("settings.json").read_text(encoding="utf-8"))
 VALUES = ["country", "network", "browser", "system", "device"]
@@ -25,11 +26,14 @@ OUTPUTS = Path("outputs")
 OUTPUTS.mkdir(exist_ok=True)
 
 
+IN_NOTEBOOK = hasattr(builtins, "display")  # Jupyter adds it
+
+
 def show(thing):
-    """Shows a table in the notebook, or prints it when run as a script."""
-    if "display" in globals():
+    """Shows a table or chart in the notebook. As a script it prints tables only."""
+    if IN_NOTEBOOK:
         display(thing)  # noqa: F821 - Jupyter provides it
-    else:
+    elif not isinstance(thing, plt.Figure):
         print(thing.to_string() if hasattr(thing, "to_string") else thing)
 
 
@@ -40,8 +44,7 @@ def save_table(table, name):
 
 def save_chart(figure, name):
     figure.savefig(OUTPUTS / f"{name}.png", dpi=150, bbox_inches="tight")
-    if "display" in globals():
-        show(figure)
+    show(figure)
     plt.close(figure)
 
 
@@ -119,9 +122,11 @@ def part_of(users):
 
 
 from_pool = cleaned["group"].str.startswith("pool")
-attack_pool = cleaned[from_pool].drop_duplicates(["time", *VALUES]).reset_index(drop=True)
+attack_pool = cleaned[from_pool].sort_values("group", kind="stable")  # "any" comes before "home"
+attack_pool = attack_pool.drop_duplicates(["time", *VALUES]).reset_index(drop=True)
+attack_pool["any_country"] = attack_pool["group"].str.endswith("_any")  # the others were picked from the main country only
 attack_pool["period"] = period_of(attack_pool["time"])
-attack_pool = attack_pool[["time", *VALUES, "period"]]
+attack_pool = attack_pool[["time", *VALUES, "period", "any_country"]]
 
 logins = cleaned[~from_pool & cleaned["successful"]].sort_values(["user", "time"], kind="stable").reset_index(drop=True)
 if QUICK:
