@@ -77,7 +77,8 @@ save(figure, "05_weights")
 save(weights.sort_values(key=abs, ascending=False).round(2).to_frame("weight"), "05_weights")
 
 # %% [markdown]
-# *The same weights as numbers. A weight near 0 means that the clue adds nothing beyond the others.*
+# *The same weights as numbers. A weight near 0 means that the clue adds little beyond the others. The new address has the largest weight, but it
+# adds little at the 1% line, because about a quarter of honest logins also have a new one.*
 
 # %%
 assert not set(training_logins["user"]) & set(aside_people)

@@ -24,7 +24,7 @@ Models that join many trees did better. On real game-account thefts, a random fo
 
 An **autoencoder** is a neural network that learns to rebuild its input. Trained mainly on normal records, it treats a badly rebuilt record as odd. It needs no labelled thefts.
 
-Cain et al. (2024, p. 14) trained one autoencoder for each of 18 Adobe staff. For 13 of them, F1, which combines precision (the share of alarms that are right) and recall (the share of attacks caught), was 0.97 or more. But the odd logins were planted, and only odd locations showed clearly (p. 10). Fuentes et al. (2025, pp. 10-11) used real staff logs. Their models flagged about 5% of records, as planned, which does not show thefts caught. An autoencoder can also rebuild odd records perfectly (Bouman and Heskes, 2025, p. 1).
+Cain et al. (2024, p. 14) trained one autoencoder for each of 18 Adobe staff. For 13 of them, F1, which combines precision (the share of alarms that are right) and recall (the share of attacks caught), was 0.97 or more. But the odd logins were planted, and only odd locations showed clearly (p. 10). Fuentes et al. (2025, pp. 10-11) used real staff logs. Their models flagged about 5% of records, as planned, and caught nearly all of a few real attacks, too few to tell much. An autoencoder can also rebuild odd records perfectly (Bouman and Heskes, 2025, p. 1).
 
 ## How fair the tests are
 
@@ -56,7 +56,7 @@ These results cannot be ranked: the data, attacks and false-alarm rates differ.
 
 I take three techniques into Part B: **logistic regression**, a **decision tree** and an **autoencoder**. My main choice is logistic regression, for its evidence on real stolen logins and its readable weights. Two simple rivals test whether learning is worth it: a points checklist and a network score (how surprising the network is for that person). The autoencoder is discussed, not built.
 
-I use the public version of the data of Wiefling et al. (2022). Its values were artificially rebuilt from real logins (das-group, 2022). Most of its attack examples cannot be used as thefts. I counted 3,096,977 rows from known attack addresses, but about 74% are failed logins, so nobody got in. Only 141 rows are marked as takeovers, and 54 of those hit people with no earlier successful login. The paper reports 87 (p. 7); I found no explanation. I therefore simulate thieves.
+I use the public version of the data of Wiefling et al. (2022). Its values were artificially rebuilt from real logins (das-group, 2022). Most of its attack examples cannot be used as thefts. I counted 3,096,977 rows from known attack addresses, but about 74% are failed logins, so nobody got in. Only 141 rows are marked as takeovers (140 successful), and 54 of those hit people with no earlier successful login. The paper reports 87 (p. 7); I found no explanation. I therefore simulate thieves.
 
 Evidence against my choice:
 
@@ -77,4 +77,4 @@ I used Claude Code, an AI assistant made by Anthropic that runs Claude models, f
 | Report (30 December) | Wrote the first draft of Parts A to E, drew the diagram, and compared numbers and sources with the saved results and the papers | [STUDENT TO CONFIRM: what I changed and checked myself] |
 | Marking (30 December) | Separate Claude agents scored the draft against the marking scheme, and faults in the text were corrected | Agreed to text corrections in advance |
 
-An earlier version of this project (29 December) was written with the same help. Its log and code are kept in the project's repository. An LLM can be wrong, so Claude Code also tested the code and counted main results a second way (Part D).
+An earlier version of this project (29 December) was written with the same help. Its log and code are kept in the project's repository. An LLM can be wrong, so Claude Code also tested the code and counted some results a second way (Part D).

@@ -43,15 +43,15 @@ I compare the three techniques named in Part A: logistic regression, a decision 
 
 **How it works.** An autoencoder is a neural network trained to copy its input to its output (Goodfellow et al., 2016, p. 499). A narrow middle layer forces it to keep only the most important features (p. 500). If it learns mainly from normal records, it should copy odd ones badly. The size of the copying mistake is the score.
 
-**Used elsewhere.** Fuentes et al. (2025, pp. 7-8, 11) used autoencoders on staff activity logs from a financial institution. They caught "close to 100%" of the real attacks, but the authors say that there were too few for this to tell much. On public card data, Nguyen and An (2026, p. 10) report that one caught 0.76 of the frauds when 1% of transactions could be checked, but only 0.074 of the flagged transactions were fraud. Their test had just 22 frauds (p. 9).
+**Used elsewhere.** Fuentes et al. (2025, pp. 7-8, 11) used autoencoders on staff activity logs from a financial institution. They caught "close to 100%" of the real attacks, but these were too few to tell much, the authors say. On public card data, Nguyen and An (2026, p. 10) report that one caught 0.76 of the frauds when 1% of transactions could be checked, but only 0.074 of the flagged transactions were fraud. Their test had just 22 frauds (p. 9).
 
 **Input and output.** The input would be the clues of one honest login, without a label. The output is a rebuilt copy of those clues. The average mistake gives one score for the login, and the mistake on each clue shows which one looked odd.
 
-**Strengths and advantages.** Training needs no theft examples. This is its main advantage here, because real marked thefts are so few. It can also learn how clues normally go together. The mistake on each clue helps to explain an alarm, although this may not be enough in harder cases (Fuentes et al., 2025, p. 14).
+**Strengths and advantages.** Training needs no theft examples. This is its main advantage here, because real marked thefts are so few. The mistake on each clue helps to explain an alarm, although this may not be enough in harder cases (Fuentes et al., 2025, p. 14).
 
-**Weaknesses and disadvantages.** It can copy odd records very well too, so a small mistake does not prove that a login is safe (Bouman and Heskes, 2025, p. 1). Their tests used made-up data and digit images, not logins. Honest but rare behaviour can cause false alarms (Le Borgne et al., 2022, 'Autoencoders'). It has more to set up, such as the number and size of its layers, and some thefts are still needed to test it.
+**Weaknesses and disadvantages.** It can copy odd records very well too, so a small mistake does not prove that a login is safe (Bouman and Heskes, 2025, p. 1). Their tests used made-up data and digit images, not logins. Honest but rare behaviour can cause false alarms (Le Borgne et al., 2022, 'Autoencoders'). It has more to set up, and some thefts are still needed to test it.
 
-**How it did here.** I did not build it in this version. I left it out to keep time for testing the other two. Version 1 of this project did build one, tested on September to November at 5% false alarms. Its best form caught 41% of version 1's copycats (simulated), against 68% for a one-line network score. Another form caught more of the 34 marked thefts: 16 to 25, against 8.
+**How it did here.** I did not build it in this version. It was left out to keep time for the other two. Version 1 of this project did build one, tested on September to November at 5% false alarms. Its best form caught 41% of version 1's copycats (simulated), against 68% for that version's network score. Another form caught more of the 34 marked thefts: 16 to 25, against 8 for the network score. That score was an older form (surprise minus rare). The new form in this version catches 30 of the 34 at 5%.
 
 ## Comparison
 
@@ -79,13 +79,13 @@ The times of the first two are the middle of three runs without a graphics card.
 2. **Explanation.** Every clue adds or removes a visible number of points, also when several clues are a little odd.
 3. **A smooth score.** An alarm line at 1% can be set without many ties.
 
-The autoencoder's advantage, learning without thefts, is real. But its evidence on logins is weaker, and I needed simulated thieves for the test in any case.
+The autoencoder's advantage, learning without thefts, is real. But its evidence on logins is weaker, although one form did well on the marked thefts in version 1. And I needed simulated thieves for the test in any case.
 
 **Was it the right choice?** The evidence is mixed:
 
 - **Against it: ordinary copycats.** The tree caught 57.4% of simulated copycats in the exam, and logistic regression 54.7%. This was not a surprise. The tree was already ahead on the people kept aside, but I kept my choice for the reasons above.
 - **For it: a thief it had not seen.** On the simulated home-network copycat, which was held back from training, logistic regression caught 68.5% and the tree 43.7%. The 68.5% cannot be set beside the 54.7% above, because this thief always uses a network that is new for the victim (Part D). My reading is that the tree partly learned which networks my simulated thieves use. A real thief need not use those.
-- **Against it: marked thefts.** Of the 34 marked thefts in the practice months, logistic regression caught 20 and the tree 26 to 28. These are few, and version 1 had already seen these months, but they are the only thefts here that I did not simulate.
+- **Against it: marked thefts.** Of the 34 marked thefts in the practice months, logistic regression caught 20 and the tree 26 to 28. These are few, and version 1 had already seen these months, but they are the only thefts I tested that I did not simulate.
 
 All these figures use the line that gives 1% false alarms for the main people. The tree's lead on ordinary copycats exists only near that line: at 5%, logistic regression caught 72.3% and the tree 65.2%. So I do not claim that logistic regression is the best detector of the three. I chose it because it is easy to explain and held up better against a new kind of simulated thief. A service with many real theft examples should test both again.
 

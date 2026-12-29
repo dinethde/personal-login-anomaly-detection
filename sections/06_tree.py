@@ -56,7 +56,7 @@ save(figure, "06_tree")
 # %% [markdown]
 # *"samples" is the share of training logins that get there, and "value" is the share of honest logins and of simulated thieves among
 # them. The whole tree as text. "class: True" means mostly simulated thieves. Two leaves can have the same class but different shares, and
-# the share is the score:*
+# the share is the score. The shares are not printed here. Section 7 follows one login to its share:*
 
 # %%
 print(export_text(tree, feature_names=MODEL_CLUES, decimals=2))
@@ -105,5 +105,6 @@ save(
 
 # %% [markdown]
 # *Learning months, people kept aside. The tree catches the most ordinary copycats, but it falls the most when the copycat hides behind a home
-# network: a warning that part of what it learned is "which networks our simulated thieves use". Logistic regression
+# network: perhaps because part of what it learned is "which networks our simulated thieves use". This table alone does not prove it: the network
+# score, which learns nothing, falls almost as much. The exam gives better evidence (section 9). Logistic regression
 # falls much less.*

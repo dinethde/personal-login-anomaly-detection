@@ -2,7 +2,7 @@
 # # 7. Following one login from start to end
 # Here is one honest login, and one simulated copycat who takes its place: the same person at the same moment. Both are followed from
 # the raw row to the decision. The person was kept aside, so neither model has seen them. I show the first pair where the thief is caught and the honest
-# login passes. Nearly half of the simulated copycats are not caught.
+# login passes, and where the person already knew the honest login's network. Nearly half of the simulated copycats are not caught.
 
 # %%
 regression_score = METHODS["logistic regression"]
@@ -65,7 +65,8 @@ axis.set(xlabel="points towards 'thief'", ylabel="", title="Why one login passes
 save(figure, "07_points")
 
 # %% [markdown]
-# *The bars show which clues make the difference between the honest login (blue) and the simulated copycat (red).*
+# *The bars show which clues make the difference between the honest login (blue) and the simulated copycat (red). "rare country" pushes both
+# towards "thief", although Norway is common, because that weight is negative. Read it together with "surprise country", which pushes both back.*
 #
 # **The same simulated copycat, down the decision tree in words:**
 

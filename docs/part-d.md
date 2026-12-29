@@ -21,7 +21,7 @@ Section 8 runs 26 correctness tests, most of them on tiny made-up examples and a
 | Scoring | 10 logins tie, 5 fit: half of the tied thief counts | 0.25 | 0.25 | pass |
 | Methods | Checklist: nothing new; new country and network | 0, 5 | 0, 5 | pass |
 
-A test that can never fail proves nothing. So the code was also broken on purpose in six places: cleaning, history, taking out a person's own logins, ties, thieves and dates. Each time a test failed or the notebook stopped. Section 2 also recounts every clue of 200 random logins from before the exam months, with a slow, separate method. All of them matched.
+A test that can never fail proves nothing. So the code was also broken on purpose in six places: cleaning, history, taking out a person's own logins, ties, thieves and dates. Each time a test failed or the notebook stopped. This was done outside the notebook, so its output is not shown. Section 2 also recounts every clue of 200 random logins from before the exam months, with a slow, separate method. All of them matched. After the exam, the five copycat rates of logistic regression and its false alarm rate for Norway were counted again with separate code. They were the same.
 
 ### Does the idea work?
 
@@ -30,7 +30,7 @@ A test that can never fail proves nothing. So the code was also broken on purpos
 - **Five repeats.** Each has new training logins and new simulated thieves.
 - **A win rule fixed before the exam.** Logistic regression wins only if it catches more simulated copycats than the network score in all five repeats. The network score is one clue alone: how surprising is this network for this person?
 
-**What I had already seen.** Version 1 of this project had used September to November, so those are only practice months. On 30 December I also ran an early trial, too soon, and deleted it. It used only the learning months. The exam rules were written before it ran. No method was scored on December to February before the exam was opened, once.
+**What I had already seen.** Version 1 of this project had used September to November, so those are only practice months. On 30 December there was also an early trial, too soon, which was deleted, so its output is not shown. It used only the learning months. The exam rules were written before it ran. No method was scored on December to February before the exam was opened, once.
 
 ## What I expected and what happened
 
@@ -65,7 +65,7 @@ I had no forecast for the marked thefts. That result is the biggest disappointme
 
 The win is clear but small. The five repeats share the same honest logins, so I also redrew the people of the first repeat 500 times. The middle 95% of the results put logistic regression 2.0 to 4.6 points above the network score, and 1.2 to 4.7 points below the tree. In the practice months its lead over the network score was at most 1.1 points, and the same kind of range included zero. So the size of the lead changes with the months.
 
-At a 10% allowance, logistic regression caught about 82%. Freeman et al. (2016, p. 11) report 89% at 10%, but with real thefts on other data, so this only shows that the size is not strange.
+At a 10% allowance, logistic regression caught about 82% (average of five repeats; the chart in section 9 shows the first). Freeman et al. (2016, p. 11) report 89% at 10%, but with real thefts on other data, so this only shows that the size is not strange.
 
 ### All four simulated thieves
 
@@ -84,7 +84,7 @@ At a 10% allowance, logistic regression caught about 82%. Freeman et al. (2016, 
 
 The home-network copycat was never used for training. Here the order turns round: at 1%, logistic regression caught 68.5% of these simulated thieves and the tree 43.7%. At 5%, logistic regression was the best or level with the best on every simulated thief, ordinary copycats included. In the first repeat, the tree led on copycats only up to an allowance of about 1.6%.
 
-**Is the better hidden thief easier to catch?** No. 68.5% and 54.7% cannot be compared directly. A home-network copycat always has a network that is new for the victim, but an ordinary one often does not. On new networks only, logistic regression caught 87.1% of ordinary copycats (first repeat). So hiding on a home network does help the thief.
+**Is the better hidden thief easier to catch?** No. 68.5% and 54.7% cannot be compared directly. A home-network copycat always has a network that is new for the victim, but an ordinary one often does not. On new networks only, logistic regression caught 87.1% of ordinary copycats (first repeat; the 68.5% is the average of five). So hiding on a home network does help the thief.
 
 ### Newer people
 
@@ -120,6 +120,8 @@ These come from the practice months, already seen in version 1, so this is not a
 
 **The line is not 1% for these victims.** 29 of the 34 had fewer than 10 earlier logins. At the same line, first logins in the practice months gave false alarms on 8.4% (network score), 11.9% (logistic regression) and 32.6% (tree). So the tree's "8 of 8" is bought with many honest first logins.
 
+A theft counts here only if it is above the line. Ties are not shared out, unlike in the other tables, so the tree and the checklist may be counted a little low.
+
 My main method is the worst here. Most of the gap comes from people with 1 to 9 earlier logins, whom it was never trained on. At 5% it caught 27, still the fewest.
 
 ## What the results mean
@@ -134,7 +136,7 @@ After the exam I took an extra look at the first repeat. It changed no setting. 
 
 The scores fit this. Logistic regression missed nine thefts that the network score caught. All nine people had three earlier logins or fewer. Seven thefts came from a new country and scored 2.27 to 2.76, just under the alarm line of 2.81. In the other two, the person had already used the rare country.
 
-**So is logistic regression the best method?** It won the test I set, and it did best on the simulated thief that no method had trained on. But at 1% false alarms the tree is better on ordinary simulated copycats, and the network score is better for newer people and on the marked thefts. I cannot call one method best for everyone.
+**So is logistic regression the best method?** It won the test I set, and it did best on the simulated thief that no method had trained on. But at 1% false alarms the tree is better on ordinary simulated copycats, and the network score beat logistic regression on copycats of people with 1 to 9 earlier logins and on the marked thefts. I cannot call one method best for everyone.
 
 ## Insights for login security
 
@@ -159,6 +161,11 @@ These are my own recommendations, drawn from the results above.
 
 - **Artificial data.** The logins are "plausible, but still totally artificial" (das-group, 2022). They copy one Norwegian service, so other services may differ.
 - **A narrow group of people.** The main result is about people with 10 or more logins in the learning months, about 4% of the people with an honest login in the full file. The copycats also mostly target people who log in from Norway.
+- **Known flaw.** I found the problem with rare new countries only after the exam. The model still has it, because a repair would need new test months.
+- **No test of each clue.** Only the IP clue was left out as a test, so I cannot say which other clues give the gain over the network score.
+- **More clues, not only learning.** Logistic regression sees 16 clues and the network score one. I did not test an unlearned sum of the same clues, so I cannot say how much of the lead comes from learning.
+- **The same people.** Most people in the exam also gave training logins from earlier months. I did not report the people kept aside separately.
+- **Marked thefts left out.** The learning months hold 102 more, and the unused week 4. I did not score them. The learning months are those the methods learned from, so they would not be a later test.
 - **My own simulated thieves.** I designed them, and the two models also trained on three of the four kinds. This probably flatters both models against the network score, which does not train.
 - **No marked thefts in the exam months.** The exam says nothing direct about them. The 34 from the practice months are few, already seen, and point against my main method.
 - **The alarm line used the exam's own honest logins.** This makes the comparison equal. A live service must set its line in advance, so its false alarms would not be exactly 1%.

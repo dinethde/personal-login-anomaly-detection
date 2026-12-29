@@ -8,7 +8,7 @@ This topic and technique differ from those of my final year project.
 
 ![Figure 1. How the parts work together](diagram.png)
 
-*Figure 1. How the parts work together: prepare the data, learn from February to August 2020, then judge logins from December 2020 to February 2021. The box numbers are steps, not the notebook sections of Table C4.*
+*Figure 1. How the parts work together: prepare the data, learn from February to August 2020, then judge logins from December 2020 to February 2021. In the exam, the line in box 10 is set on the exam's own honest logins; a live service would set it beforehand. The box numbers are steps, not the notebook sections of Table C4.*
 
 **Prepare and learn.** The sample is unpacked (1), cleaned (2) and split by date (3). Each login is then turned into clues (4), which compare it with the person's earlier logins and with everyone else's logins. In the learning months, I put simulated thieves in the place of real logins (5). Logistic regression and a decision tree learn to tell the two apart, using logins of 6,714 of the 8,000 training people (6). The others have no login left after their first 10, which only serve as history. Another 2,000 people are kept aside. They never train a model, so I use them to choose the settings and the rival to beat (7). The same steps first ran on the practice months. Then the settings, code and rules are locked. In the exam, each of five repeats trains new models with those settings.
 
@@ -44,7 +44,7 @@ The full file has 31 million rows, too many for a notebook. My sample has **330,
 
 I sampled people, not single rows, because a history with holes would make normal logins look new. For each person I kept all successful logins:
 
-- **Main people:** 10,000 random people with 10 or more honest logins in the learning months. The exam is about them.
+- **Main people:** 10,000 random people with 10 or more honest logins in the learning months. The exam is about them. In the full file they are 106,812 of 3,010,604 people, about 4%.
 - **Newer people:** 5,000 random people with fewer, or who first appear later. They are shown separately.
 - **Marked thefts:** the other people with an account marked as stolen in the data.
 
@@ -164,8 +164,8 @@ All settings were chosen on the 2,000 people kept aside, in the learning months,
 | Setting | Tried | Chosen | Comment |
 |---|---|---|---|
 | Strength $C$ (a small $C$ keeps weights small) | 0.001, 0.01, 0.1, 1, 10 | 10 | From 0.1 upwards the results are within 0.2 points, so the exact value hardly matters |
-| Clues | 15, or 15 and "new IP address" | with the IP clue | 53.6% against 53.5%, a tiny gain |
-| Tree depth | 2, 3, 4, 5 | 5 | I stopped at 5 so that a person can still read the tree |
+| Clues | 15, or 15 and "new IP address" | with the IP clue | 53.6% against 53.5%, a tiny gain, although it gets the largest weight. A large weight does not mean a large gain |
+| Tree depth | 2, 3, 4, 5 | 5 | The rate jumps from 50.2% to 57.5% at the last depth, so a deeper tree might do better. I stopped at 5 so that a person can still read the tree |
 | Network score | version 1's form, or "surprise" | "surprise" | 49.1% against 40.7% |
 
 ### The rivals
