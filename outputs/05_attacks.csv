@@ -1,0 +1,4 @@
+"simulated attacker, training months",attacks,victims,countries,networks,largest network share,nothing new,nothing new share
+naive (simulated),2011,1920,57,218,0.009,7,0.003
+VPN (simulated),2011,1885,1,14,0.321,196,0.097
+targeted (simulated),2011,1882,1,14,0.327,566,0.281
