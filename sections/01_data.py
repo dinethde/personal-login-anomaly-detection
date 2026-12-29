@@ -125,7 +125,7 @@ attack_pool = attack_pool[["time", *VALUES, "period"]]
 
 logins = cleaned[~from_pool & cleaned["successful"]].sort_values(["user", "time"], kind="stable").reset_index(drop=True)
 if QUICK:
-    logins = logins[(logins["user"] % 10 == 0) | logins["takeover"]].reset_index(drop=True)
+    logins = logins[(logins["user"] % 10 == 0) | (logins["group"] == "takeover")].reset_index(drop=True)
 logins["normal"] = ~logins["attack_ip"] & ~logins["takeover"]
 logins["period"] = period_of(logins["time"])
 random_user = logins["group"] != "takeover"
