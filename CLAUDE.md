@@ -51,6 +51,7 @@ Lazy means the least code that is still right. It never means skipping a check, 
 # Git workflow
 - Version 3 lives on **`dev-v3`**, which starts from `main`. All work goes into it through a pull request from a working branch. Never commit on it directly.
 - `dev` (version 1) and `dev-v2` (version 2) are finished backups. Read them with `git show dev-v2:<file>`. `main` changes only when the owner says so.
+- You may open and merge pull requests yourself, but only into the version the work belongs to: version 3 into `dev-v3`, version 2 into `dev-v2`. Never mix them.
 - One branch and one pull request per outcome, one commit per logical change.
 - Before starting work, making a branch, opening a pull request or merging, use the `opening-a-pull-request` skill.
 - Before every commit, use the `writing-commits` skill. No tool attribution in commits or pull requests.

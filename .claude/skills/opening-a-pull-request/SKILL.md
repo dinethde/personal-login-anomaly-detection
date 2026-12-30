@@ -74,7 +74,8 @@ git switch dev-v3 && git merge --no-ff feat/peer-groups -F <file>
 
 ## 4 · Merge
 
-The owner merges, or says that you may. The checks must pass first. Use a merge commit (`gh pr merge --merge --delete-branch`), never a squash: squashing throws the atomic
+You may open and merge pull requests yourself (the owner said so on 30 December 2026), but only into the version you are working on:
+version 3 work into `dev-v3`, version 2 work into `dev-v2`, never anywhere else. Read the whole diff first, and the checks must pass. Use a merge commit (`gh pr merge --merge --delete-branch`), never a squash: squashing throws the atomic
 commits away. Then `git switch dev-v3 && git pull --ff-only`.
 
 To undo a pull request: `git revert -m 1 <merge commit>` on a `revert/…` branch, with its own pull request into `dev-v3`.
