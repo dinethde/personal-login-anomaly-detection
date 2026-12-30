@@ -7,9 +7,18 @@ disable-model-invocation: true
 # Run the plan
 
 ## Start
-1. Read `CLAUDE.md`, `.claude/PLAN.md`, `.claude/RUBRIC.md`, the rules and the two git skills.
-2. Turn the run on: `mkdir -p .claude/state && echo on > .claude/state/run`. Then `keep_going.py` stops the session from ending too early.
-3. Find the first card that is not finished. The cards are the memory, not the chat.
+1. Work inside this repo: `cd` into it. Check that `dev-v3` is clean and up to date. If a working branch is open from an earlier run, finish that first.
+2. Read `CLAUDE.md`, `.claude/PLAN.md`, the rules `only-this-repo`, `accuracy`, `jobs` and `agents`, and the two git skills. Read other rules and `RUBRIC.md` when a card needs them.
+3. **Which hooks are on?** They load only when Claude was started inside this repo.
+   - Started here: `mkdir -p .claude/state && echo on > .claude/state/run`. Then `keep_going.py` stops the session from ending too early.
+   - Started in a parent folder: skip that, and keep going on your own. Do not use the `/run-plan` command there: it may start version 2.
+4. Find the first card that is not finished. The cards are the memory, not the chat.
+
+## Automatic run
+When the owner asks for it, their message approves the cards and the answers under "The automatic run" in the plan. That covers the packages, the agents, opening the final test and February, and merging into `dev-v3`.
+- Do not end the turn between cards. End it only to wait for a background job, or for a stop that the plan lists.
+- If only the owner can do something, finish everything else first, then give them the list.
+- Talk to the owner in short, simple English. They are a beginner.
 
 ## For each card, in order
 1. Set its status to 🔄. Do only what the card says.
