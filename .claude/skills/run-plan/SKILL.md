@@ -23,7 +23,7 @@ Four agents side by side, then a review, as in section 1 of the plan and `.claud
 
 ## Stops
 - **After R8:** give the owner a one-page summary and a suggestion for each decision. Do not start card 4.1 before every "Your choice" in the plan is filled in by them.
-- **Before 5.2, the final test:** it is opened once, and only when the owner says so. No rule or setting of that model changes after it. The improved model of card 7.2 gets its own test, beside the first.
+- **Before 5.2, the final test:** it is opened once, and only when the owner says so. No rule or setting of that model changes after it. February stays closed until card 7.2, which also needs their yes.
 - **Where a card says "Stop":** show the owner what it asks for and wait.
 - **Also stop for:** an install, a large download, a change to a decision, a check you cannot fix, or the owner's own details.
 

@@ -69,7 +69,7 @@ Each card has one question. No building and no training. Everything useful is st
 | 6 | How are the scores joined? | "Alarm if any specialist is very sure", with the 1% divided among them, compared with a sum of the high scores and a small logistic regression. The best single specialist is always shown | **"Alarm if any is very sure", sharing the 1%** (30 Dec) |
 | 7 | How are new users scored? | Rely on what is normal for everyone, and more on the person with each login. The third specialist is silent at a first login. The 1% counts all honest logins, with a ceiling for new people | **As suggested. New people are also in the training data. The ceiling is chosen later, on numbers from earlier months** (30 Dec) |
 | 8 | Which simulated thieves? | Far-away, same country, copycat. Hidden from all training: home network, and slow and patient. "Same device" is dropped: in our data it equals the copycat | **As suggested, whatever is best: train on three kinds, keep two hidden** (30 Dec) |
-| 9 | What is the final test? | Two tests with two names. "Real thefts": month by month. "Simulated thieves": December to February, opened once | **Test on both: real thefts and simulated thieves. The real thefts are not labelled "seen"** (30 Dec) |
+| 9 | What is the final test? | Two tests with two names. "Real thefts": month by month. "Simulated thieves": December to February, opened once | **Test on both: real thefts and simulated thieves. The real thefts are not labelled "seen". February stays closed for the improved model** (30 Dec) |
 | 10 | What counts as success? | At a true 1% of all honest logins: at least as many real thefts as version 2's best at the same limit, and clearly more of the new simulated thieves. No "proven better" on real thefts | **Agreed** (30 Dec) |
 
 ## 3. Plan the build
@@ -105,6 +105,16 @@ Each job is a competition. The winner is chosen on earlier months only.
 - **Balance:** victims with 0, 1 to 9 and 10 or more earlier logins are all in the training. Honest logins are weighted, so that they do not drown out the thieves.
 - Version 2 already scored a home-network thief. Only slow and patient is new.
 
+### Which months test which model
+
+| Months | Used for |
+|---|---|
+| December and January | Final test of the first model, simulated thieves (card 5.2) |
+| February | Opened once, for the first and the improved model together, simulated thieves (card 7.2) |
+| Marked thefts, month by month | Both models. There are none from December on, so February cannot show more real thefts |
+
+Version 2 already used December to February. Part D says so.
+
 ### Rules that do not change
 - **A clue uses only what was known before that login.** A theft counts for its network only after it could have been confirmed.
 - **Marks are never a clue** for the first and third specialist.
@@ -138,7 +148,7 @@ Each job is a competition. The winner is chosen on earlier months only.
 | Task | What it gives | Rubric |
 |---|---|---|
 | [5.1](tasks/5.1.md) | The practice test, against version 2 | P1, P2 |
-| [5.2](tasks/5.2.md) | The final test, opened **once**, and your choice of version | P2, E1, E2 |
+| [5.2](tasks/5.2.md) | The final test on December and January, opened **once**, and your choice of version | P2, E1, E2 |
 
 ## 6. Write
 
@@ -152,5 +162,5 @@ Each job is a competition. The winner is chosen on earlier months only.
 | Task | What it gives |
 |---|---|
 | [7.1](tasks/7.1.md) | Our own marks, a review of the model with ideas to improve it, and the faults fixed |
-| [7.2](tasks/7.2.md) | The improved model, tested beside the first one |
+| [7.2](tasks/7.2.md) | The improved model, tested beside the first one on February |
 | [7.3](tasks/7.3.md) | The demo, and the file handed in by **you** |
