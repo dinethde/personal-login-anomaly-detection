@@ -227,3 +227,6 @@ __marimo__/
 
 # Tables cut from the 9 GB file: large, and made again by the code
 data/
+
+# Logs and state of running jobs
+.claude/state/
