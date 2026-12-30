@@ -56,8 +56,6 @@ practice = {"marked thefts": clues_of_logins[is_theft & in_practice]} | practice
 # in the practice months. Otherwise the simpler one is kept.
 
 # %%
-import warnings
-
 from sklearn.cluster import KMeans
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler

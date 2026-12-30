@@ -1,0 +1,496 @@
+start,seed,method,kind,with an alarm,logins
+2020-09-01,1,only careful,copycat (simulated),580,3000
+2020-09-01,1,only careful,far-away (simulated),2195,3000
+2020-09-01,1,only careful,honest,244,28005
+2020-09-01,1,only careful,marked thefts,9,16
+2020-09-01,1,only careful,same country (simulated),714,3000
+2020-09-01,1,only far-away,copycat (simulated),0,3000
+2020-09-01,1,only far-away,far-away (simulated),731,3000
+2020-09-01,1,only far-away,honest,227,28005
+2020-09-01,1,only far-away,marked thefts,10,16
+2020-09-01,1,only far-away,same country (simulated),0,3000
+2020-09-01,1,only risky network,copycat (simulated),737,3000
+2020-09-01,1,only risky network,far-away (simulated),203,3000
+2020-09-01,1,only risky network,honest,266,28005
+2020-09-01,1,only risky network,marked thefts,16,16
+2020-09-01,1,only risky network,same country (simulated),698,3000
+2020-09-01,1,v2 checklist,copycat (simulated),0,3000
+2020-09-01,1,v2 checklist,far-away (simulated),0,3000
+2020-09-01,1,v2 checklist,honest,0,28005
+2020-09-01,1,v2 checklist,marked thefts,0,16
+2020-09-01,1,v2 checklist,same country (simulated),0,3000
+2020-09-01,1,v2 network score,copycat (simulated),67,3000
+2020-09-01,1,v2 network score,far-away (simulated),1806,3000
+2020-09-01,1,v2 network score,honest,273,28005
+2020-09-01,1,v2 network score,marked thefts,12,16
+2020-09-01,1,v2 network score,same country (simulated),82,3000
+2020-09-01,1,v2 regression,copycat (simulated),56,3000
+2020-09-01,1,v2 regression,far-away (simulated),1553,3000
+2020-09-01,1,v2 regression,honest,242,28005
+2020-09-01,1,v2 regression,marked thefts,7,16
+2020-09-01,1,v2 regression,same country (simulated),527,3000
+2020-09-01,1,v2 tree,copycat (simulated),0,3000
+2020-09-01,1,v2 tree,far-away (simulated),0,3000
+2020-09-01,1,v2 tree,honest,0,28005
+2020-09-01,1,v2 tree,marked thefts,0,16
+2020-09-01,1,v2 tree,same country (simulated),0,3000
+2020-09-01,1,version 3,copycat (simulated),858,3000
+2020-09-01,1,version 3,far-away (simulated),1893,3000
+2020-09-01,1,version 3,honest,231,28005
+2020-09-01,1,version 3,marked thefts,16,16
+2020-09-01,1,version 3,same country (simulated),895,3000
+2020-09-01,1,without careful,copycat (simulated),737,3000
+2020-09-01,1,without careful,far-away (simulated),406,3000
+2020-09-01,1,without careful,honest,201,28005
+2020-09-01,1,without careful,marked thefts,16,16
+2020-09-01,1,without careful,same country (simulated),698,3000
+2020-09-01,1,without far-away,copycat (simulated),913,3000
+2020-09-01,1,without far-away,far-away (simulated),1969,3000
+2020-09-01,1,without far-away,honest,225,28005
+2020-09-01,1,without far-away,marked thefts,16,16
+2020-09-01,1,without far-away,same country (simulated),964,3000
+2020-09-01,1,without risky network,copycat (simulated),335,3000
+2020-09-01,1,without risky network,far-away (simulated),2064,3000
+2020-09-01,1,without risky network,honest,235,28005
+2020-09-01,1,without risky network,marked thefts,9,16
+2020-09-01,1,without risky network,same country (simulated),437,3000
+2020-09-01,2,only careful,copycat (simulated),627,3000
+2020-09-01,2,only careful,far-away (simulated),2171,3000
+2020-09-01,2,only careful,honest,246,28005
+2020-09-01,2,only careful,marked thefts,9,16
+2020-09-01,2,only careful,same country (simulated),712,3000
+2020-09-01,2,only far-away,copycat (simulated),0,3000
+2020-09-01,2,only far-away,far-away (simulated),773,3000
+2020-09-01,2,only far-away,honest,227,28005
+2020-09-01,2,only far-away,marked thefts,10,16
+2020-09-01,2,only far-away,same country (simulated),0,3000
+2020-09-01,2,only risky network,copycat (simulated),729,3000
+2020-09-01,2,only risky network,far-away (simulated),240,3000
+2020-09-01,2,only risky network,honest,266,28005
+2020-09-01,2,only risky network,marked thefts,16,16
+2020-09-01,2,only risky network,same country (simulated),743,3000
+2020-09-01,2,v2 checklist,copycat (simulated),0,3000
+2020-09-01,2,v2 checklist,far-away (simulated),0,3000
+2020-09-01,2,v2 checklist,honest,0,28005
+2020-09-01,2,v2 checklist,marked thefts,0,16
+2020-09-01,2,v2 checklist,same country (simulated),0,3000
+2020-09-01,2,v2 network score,copycat (simulated),50,3000
+2020-09-01,2,v2 network score,far-away (simulated),1772,3000
+2020-09-01,2,v2 network score,honest,273,28005
+2020-09-01,2,v2 network score,marked thefts,12,16
+2020-09-01,2,v2 network score,same country (simulated),58,3000
+2020-09-01,2,v2 regression,copycat (simulated),45,3000
+2020-09-01,2,v2 regression,far-away (simulated),1430,3000
+2020-09-01,2,v2 regression,honest,245,28005
+2020-09-01,2,v2 regression,marked thefts,5,16
+2020-09-01,2,v2 regression,same country (simulated),480,3000
+2020-09-01,2,v2 tree,copycat (simulated),1,3000
+2020-09-01,2,v2 tree,far-away (simulated),62,3000
+2020-09-01,2,v2 tree,honest,1,28005
+2020-09-01,2,v2 tree,marked thefts,0,16
+2020-09-01,2,v2 tree,same country (simulated),0,3000
+2020-09-01,2,version 3,copycat (simulated),856,3000
+2020-09-01,2,version 3,far-away (simulated),1897,3000
+2020-09-01,2,version 3,honest,232,28005
+2020-09-01,2,version 3,marked thefts,16,16
+2020-09-01,2,version 3,same country (simulated),909,3000
+2020-09-01,2,without careful,copycat (simulated),729,3000
+2020-09-01,2,without careful,far-away (simulated),450,3000
+2020-09-01,2,without careful,honest,201,28005
+2020-09-01,2,without careful,marked thefts,16,16
+2020-09-01,2,without careful,same country (simulated),743,3000
+2020-09-01,2,without far-away,copycat (simulated),933,3000
+2020-09-01,2,without far-away,far-away (simulated),2001,3000
+2020-09-01,2,without far-away,honest,229,28005
+2020-09-01,2,without far-away,marked thefts,16,16
+2020-09-01,2,without far-away,same country (simulated),1000,3000
+2020-09-01,2,without risky network,copycat (simulated),369,3000
+2020-09-01,2,without risky network,far-away (simulated),2098,3000
+2020-09-01,2,without risky network,honest,238,28005
+2020-09-01,2,without risky network,marked thefts,9,16
+2020-09-01,2,without risky network,same country (simulated),433,3000
+2020-09-01,3,only careful,copycat (simulated),634,3000
+2020-09-01,3,only careful,far-away (simulated),2192,3000
+2020-09-01,3,only careful,honest,241,28005
+2020-09-01,3,only careful,marked thefts,9,16
+2020-09-01,3,only careful,same country (simulated),709,3000
+2020-09-01,3,only far-away,copycat (simulated),0,3000
+2020-09-01,3,only far-away,far-away (simulated),712,3000
+2020-09-01,3,only far-away,honest,227,28005
+2020-09-01,3,only far-away,marked thefts,10,16
+2020-09-01,3,only far-away,same country (simulated),0,3000
+2020-09-01,3,only risky network,copycat (simulated),723,3000
+2020-09-01,3,only risky network,far-away (simulated),208,3000
+2020-09-01,3,only risky network,honest,266,28005
+2020-09-01,3,only risky network,marked thefts,16,16
+2020-09-01,3,only risky network,same country (simulated),735,3000
+2020-09-01,3,v2 checklist,copycat (simulated),0,3000
+2020-09-01,3,v2 checklist,far-away (simulated),0,3000
+2020-09-01,3,v2 checklist,honest,0,28005
+2020-09-01,3,v2 checklist,marked thefts,0,16
+2020-09-01,3,v2 checklist,same country (simulated),0,3000
+2020-09-01,3,v2 network score,copycat (simulated),61,3000
+2020-09-01,3,v2 network score,far-away (simulated),1768,3000
+2020-09-01,3,v2 network score,honest,273,28005
+2020-09-01,3,v2 network score,marked thefts,12,16
+2020-09-01,3,v2 network score,same country (simulated),56,3000
+2020-09-01,3,v2 regression,copycat (simulated),20,3000
+2020-09-01,3,v2 regression,far-away (simulated),1459,3000
+2020-09-01,3,v2 regression,honest,247,28005
+2020-09-01,3,v2 regression,marked thefts,5,16
+2020-09-01,3,v2 regression,same country (simulated),395,3000
+2020-09-01,3,v2 tree,copycat (simulated),0,3000
+2020-09-01,3,v2 tree,far-away (simulated),0,3000
+2020-09-01,3,v2 tree,honest,0,28005
+2020-09-01,3,v2 tree,marked thefts,0,16
+2020-09-01,3,v2 tree,same country (simulated),0,3000
+2020-09-01,3,version 3,copycat (simulated),874,3000
+2020-09-01,3,version 3,far-away (simulated),1877,3000
+2020-09-01,3,version 3,honest,230,28005
+2020-09-01,3,version 3,marked thefts,16,16
+2020-09-01,3,version 3,same country (simulated),899,3000
+2020-09-01,3,without careful,copycat (simulated),723,3000
+2020-09-01,3,without careful,far-away (simulated),414,3000
+2020-09-01,3,without careful,honest,201,28005
+2020-09-01,3,without careful,marked thefts,16,16
+2020-09-01,3,without careful,same country (simulated),735,3000
+2020-09-01,3,without far-away,copycat (simulated),944,3000
+2020-09-01,3,without far-away,far-away (simulated),2009,3000
+2020-09-01,3,without far-away,honest,225,28005
+2020-09-01,3,without far-away,marked thefts,16,16
+2020-09-01,3,without far-away,same country (simulated),981,3000
+2020-09-01,3,without risky network,copycat (simulated),366,3000
+2020-09-01,3,without risky network,far-away (simulated),2104,3000
+2020-09-01,3,without risky network,honest,238,28005
+2020-09-01,3,without risky network,marked thefts,9,16
+2020-09-01,3,without risky network,same country (simulated),425,3000
+2020-10-01,1,only careful,copycat (simulated),868,3000
+2020-10-01,1,only careful,far-away (simulated),2404,3000
+2020-10-01,1,only careful,honest,330,29140
+2020-10-01,1,only careful,marked thefts,10,14
+2020-10-01,1,only careful,same country (simulated),914,3000
+2020-10-01,1,only far-away,copycat (simulated),0,3000
+2020-10-01,1,only far-away,far-away (simulated),976,3000
+2020-10-01,1,only far-away,honest,314,29140
+2020-10-01,1,only far-away,marked thefts,10,14
+2020-10-01,1,only far-away,same country (simulated),0,3000
+2020-10-01,1,only risky network,copycat (simulated),893,3000
+2020-10-01,1,only risky network,far-away (simulated),310,3000
+2020-10-01,1,only risky network,honest,310,29140
+2020-10-01,1,only risky network,marked thefts,12,14
+2020-10-01,1,only risky network,same country (simulated),860,3000
+2020-10-01,1,v2 checklist,copycat (simulated),0,3000
+2020-10-01,1,v2 checklist,far-away (simulated),0,3000
+2020-10-01,1,v2 checklist,honest,0,29140
+2020-10-01,1,v2 checklist,marked thefts,0,14
+2020-10-01,1,v2 checklist,same country (simulated),0,3000
+2020-10-01,1,v2 network score,copycat (simulated),105,3000
+2020-10-01,1,v2 network score,far-away (simulated),2058,3000
+2020-10-01,1,v2 network score,honest,294,29140
+2020-10-01,1,v2 network score,marked thefts,11,14
+2020-10-01,1,v2 network score,same country (simulated),82,3000
+2020-10-01,1,v2 regression,copycat (simulated),29,3000
+2020-10-01,1,v2 regression,far-away (simulated),1586,3000
+2020-10-01,1,v2 regression,honest,296,29140
+2020-10-01,1,v2 regression,marked thefts,6,14
+2020-10-01,1,v2 regression,same country (simulated),390,3000
+2020-10-01,1,v2 tree,copycat (simulated),0,3000
+2020-10-01,1,v2 tree,far-away (simulated),0,3000
+2020-10-01,1,v2 tree,honest,0,29140
+2020-10-01,1,v2 tree,marked thefts,0,14
+2020-10-01,1,v2 tree,same country (simulated),0,3000
+2020-10-01,1,version 3,copycat (simulated),642,3000
+2020-10-01,1,version 3,far-away (simulated),2295,3000
+2020-10-01,1,version 3,honest,266,29140
+2020-10-01,1,version 3,marked thefts,14,14
+2020-10-01,1,version 3,same country (simulated),672,3000
+2020-10-01,1,without careful,copycat (simulated),893,3000
+2020-10-01,1,without careful,far-away (simulated),720,3000
+2020-10-01,1,without careful,honest,256,29140
+2020-10-01,1,without careful,marked thefts,14,14
+2020-10-01,1,without careful,same country (simulated),860,3000
+2020-10-01,1,without far-away,copycat (simulated),1131,3000
+2020-10-01,1,without far-away,far-away (simulated),2318,3000
+2020-10-01,1,without far-away,honest,298,29140
+2020-10-01,1,without far-away,marked thefts,14,14
+2020-10-01,1,without far-away,same country (simulated),1167,3000
+2020-10-01,1,without risky network,copycat (simulated),527,3000
+2020-10-01,1,without risky network,far-away (simulated),2411,3000
+2020-10-01,1,without risky network,honest,317,29140
+2020-10-01,1,without risky network,marked thefts,12,14
+2020-10-01,1,without risky network,same country (simulated),587,3000
+2020-10-01,2,only careful,copycat (simulated),915,3000
+2020-10-01,2,only careful,far-away (simulated),2419,3000
+2020-10-01,2,only careful,honest,332,29140
+2020-10-01,2,only careful,marked thefts,10,14
+2020-10-01,2,only careful,same country (simulated),958,3000
+2020-10-01,2,only far-away,copycat (simulated),0,3000
+2020-10-01,2,only far-away,far-away (simulated),1010,3000
+2020-10-01,2,only far-away,honest,314,29140
+2020-10-01,2,only far-away,marked thefts,10,14
+2020-10-01,2,only far-away,same country (simulated),0,3000
+2020-10-01,2,only risky network,copycat (simulated),902,3000
+2020-10-01,2,only risky network,far-away (simulated),333,3000
+2020-10-01,2,only risky network,honest,310,29140
+2020-10-01,2,only risky network,marked thefts,12,14
+2020-10-01,2,only risky network,same country (simulated),829,3000
+2020-10-01,2,v2 checklist,copycat (simulated),0,3000
+2020-10-01,2,v2 checklist,far-away (simulated),0,3000
+2020-10-01,2,v2 checklist,honest,0,29140
+2020-10-01,2,v2 checklist,marked thefts,0,14
+2020-10-01,2,v2 checklist,same country (simulated),0,3000
+2020-10-01,2,v2 network score,copycat (simulated),97,3000
+2020-10-01,2,v2 network score,far-away (simulated),2051,3000
+2020-10-01,2,v2 network score,honest,294,29140
+2020-10-01,2,v2 network score,marked thefts,11,14
+2020-10-01,2,v2 network score,same country (simulated),92,3000
+2020-10-01,2,v2 regression,copycat (simulated),69,3000
+2020-10-01,2,v2 regression,far-away (simulated),1712,3000
+2020-10-01,2,v2 regression,honest,279,29140
+2020-10-01,2,v2 regression,marked thefts,6,14
+2020-10-01,2,v2 regression,same country (simulated),533,3000
+2020-10-01,2,v2 tree,copycat (simulated),0,3000
+2020-10-01,2,v2 tree,far-away (simulated),0,3000
+2020-10-01,2,v2 tree,honest,0,29140
+2020-10-01,2,v2 tree,marked thefts,0,14
+2020-10-01,2,v2 tree,same country (simulated),0,3000
+2020-10-01,2,version 3,copycat (simulated),625,3000
+2020-10-01,2,version 3,far-away (simulated),2314,3000
+2020-10-01,2,version 3,honest,263,29140
+2020-10-01,2,version 3,marked thefts,14,14
+2020-10-01,2,version 3,same country (simulated),633,3000
+2020-10-01,2,without careful,copycat (simulated),902,3000
+2020-10-01,2,without careful,far-away (simulated),740,3000
+2020-10-01,2,without careful,honest,256,29140
+2020-10-01,2,without careful,marked thefts,14,14
+2020-10-01,2,without careful,same country (simulated),829,3000
+2020-10-01,2,without far-away,copycat (simulated),1148,3000
+2020-10-01,2,without far-away,far-away (simulated),2327,3000
+2020-10-01,2,without far-away,honest,294,29140
+2020-10-01,2,without far-away,marked thefts,14,14
+2020-10-01,2,without far-away,same country (simulated),1161,3000
+2020-10-01,2,without risky network,copycat (simulated),526,3000
+2020-10-01,2,without risky network,far-away (simulated),2432,3000
+2020-10-01,2,without risky network,honest,317,29140
+2020-10-01,2,without risky network,marked thefts,12,14
+2020-10-01,2,without risky network,same country (simulated),618,3000
+2020-10-01,3,only careful,copycat (simulated),849,3000
+2020-10-01,3,only careful,far-away (simulated),2362,3000
+2020-10-01,3,only careful,honest,326,29140
+2020-10-01,3,only careful,marked thefts,10,14
+2020-10-01,3,only careful,same country (simulated),914,3000
+2020-10-01,3,only far-away,copycat (simulated),0,3000
+2020-10-01,3,only far-away,far-away (simulated),989,3000
+2020-10-01,3,only far-away,honest,314,29140
+2020-10-01,3,only far-away,marked thefts,10,14
+2020-10-01,3,only far-away,same country (simulated),0,3000
+2020-10-01,3,only risky network,copycat (simulated),834,3000
+2020-10-01,3,only risky network,far-away (simulated),342,3000
+2020-10-01,3,only risky network,honest,310,29140
+2020-10-01,3,only risky network,marked thefts,12,14
+2020-10-01,3,only risky network,same country (simulated),837,3000
+2020-10-01,3,v2 checklist,copycat (simulated),0,3000
+2020-10-01,3,v2 checklist,far-away (simulated),0,3000
+2020-10-01,3,v2 checklist,honest,0,29140
+2020-10-01,3,v2 checklist,marked thefts,0,14
+2020-10-01,3,v2 checklist,same country (simulated),0,3000
+2020-10-01,3,v2 network score,copycat (simulated),106,3000
+2020-10-01,3,v2 network score,far-away (simulated),1999,3000
+2020-10-01,3,v2 network score,honest,294,29140
+2020-10-01,3,v2 network score,marked thefts,11,14
+2020-10-01,3,v2 network score,same country (simulated),81,3000
+2020-10-01,3,v2 regression,copycat (simulated),85,3000
+2020-10-01,3,v2 regression,far-away (simulated),1573,3000
+2020-10-01,3,v2 regression,honest,283,29140
+2020-10-01,3,v2 regression,marked thefts,6,14
+2020-10-01,3,v2 regression,same country (simulated),524,3000
+2020-10-01,3,v2 tree,copycat (simulated),0,3000
+2020-10-01,3,v2 tree,far-away (simulated),0,3000
+2020-10-01,3,v2 tree,honest,0,29140
+2020-10-01,3,v2 tree,marked thefts,0,14
+2020-10-01,3,v2 tree,same country (simulated),0,3000
+2020-10-01,3,version 3,copycat (simulated),616,3000
+2020-10-01,3,version 3,far-away (simulated),2239,3000
+2020-10-01,3,version 3,honest,262,29140
+2020-10-01,3,version 3,marked thefts,14,14
+2020-10-01,3,version 3,same country (simulated),658,3000
+2020-10-01,3,without careful,copycat (simulated),834,3000
+2020-10-01,3,without careful,far-away (simulated),731,3000
+2020-10-01,3,without careful,honest,256,29140
+2020-10-01,3,without careful,marked thefts,14,14
+2020-10-01,3,without careful,same country (simulated),837,3000
+2020-10-01,3,without far-away,copycat (simulated),1113,3000
+2020-10-01,3,without far-away,far-away (simulated),2278,3000
+2020-10-01,3,without far-away,honest,285,29140
+2020-10-01,3,without far-away,marked thefts,14,14
+2020-10-01,3,without far-away,same country (simulated),1150,3000
+2020-10-01,3,without risky network,copycat (simulated),530,3000
+2020-10-01,3,without risky network,far-away (simulated),2374,3000
+2020-10-01,3,without risky network,honest,311,29140
+2020-10-01,3,without risky network,marked thefts,12,14
+2020-10-01,3,without risky network,same country (simulated),595,3000
+2020-11-01,1,only careful,copycat (simulated),814,3000
+2020-11-01,1,only careful,far-away (simulated),2364,3000
+2020-11-01,1,only careful,honest,249,27853
+2020-11-01,1,only careful,marked thefts,4,8
+2020-11-01,1,only careful,same country (simulated),899,3000
+2020-11-01,1,only far-away,copycat (simulated),0,3000
+2020-11-01,1,only far-away,far-away (simulated),1030,3000
+2020-11-01,1,only far-away,honest,235,27853
+2020-11-01,1,only far-away,marked thefts,7,8
+2020-11-01,1,only far-away,same country (simulated),0,3000
+2020-11-01,1,only risky network,copycat (simulated),757,3000
+2020-11-01,1,only risky network,far-away (simulated),177,3000
+2020-11-01,1,only risky network,honest,286,27853
+2020-11-01,1,only risky network,marked thefts,6,8
+2020-11-01,1,only risky network,same country (simulated),765,3000
+2020-11-01,1,v2 checklist,copycat (simulated),0,3000
+2020-11-01,1,v2 checklist,far-away (simulated),0,3000
+2020-11-01,1,v2 checklist,honest,0,27853
+2020-11-01,1,v2 checklist,marked thefts,0,8
+2020-11-01,1,v2 checklist,same country (simulated),0,3000
+2020-11-01,1,v2 network score,copycat (simulated),135,3000
+2020-11-01,1,v2 network score,far-away (simulated),2131,3000
+2020-11-01,1,v2 network score,honest,280,27853
+2020-11-01,1,v2 network score,marked thefts,8,8
+2020-11-01,1,v2 network score,same country (simulated),114,3000
+2020-11-01,1,v2 regression,copycat (simulated),95,3000
+2020-11-01,1,v2 regression,far-away (simulated),1746,3000
+2020-11-01,1,v2 regression,honest,284,27853
+2020-11-01,1,v2 regression,marked thefts,1,8
+2020-11-01,1,v2 regression,same country (simulated),451,3000
+2020-11-01,1,v2 tree,copycat (simulated),0,3000
+2020-11-01,1,v2 tree,far-away (simulated),0,3000
+2020-11-01,1,v2 tree,honest,0,27853
+2020-11-01,1,v2 tree,marked thefts,0,8
+2020-11-01,1,v2 tree,same country (simulated),0,3000
+2020-11-01,1,version 3,copycat (simulated),581,3000
+2020-11-01,1,version 3,far-away (simulated),2255,3000
+2020-11-01,1,version 3,honest,213,27853
+2020-11-01,1,version 3,marked thefts,7,8
+2020-11-01,1,version 3,same country (simulated),597,3000
+2020-11-01,1,without careful,copycat (simulated),757,3000
+2020-11-01,1,without careful,far-away (simulated),888,3000
+2020-11-01,1,without careful,honest,237,27853
+2020-11-01,1,without careful,marked thefts,7,8
+2020-11-01,1,without careful,same country (simulated),765,3000
+2020-11-01,1,without far-away,copycat (simulated),1013,3000
+2020-11-01,1,without far-away,far-away (simulated),2243,3000
+2020-11-01,1,without far-away,honest,226,27853
+2020-11-01,1,without far-away,marked thefts,6,8
+2020-11-01,1,without far-away,same country (simulated),1061,3000
+2020-11-01,1,without risky network,copycat (simulated),479,3000
+2020-11-01,1,without risky network,far-away (simulated),2389,3000
+2020-11-01,1,without risky network,honest,262,27853
+2020-11-01,1,without risky network,marked thefts,7,8
+2020-11-01,1,without risky network,same country (simulated),553,3000
+2020-11-01,2,only careful,copycat (simulated),834,3000
+2020-11-01,2,only careful,far-away (simulated),2333,3000
+2020-11-01,2,only careful,honest,251,27853
+2020-11-01,2,only careful,marked thefts,4,8
+2020-11-01,2,only careful,same country (simulated),933,3000
+2020-11-01,2,only far-away,copycat (simulated),0,3000
+2020-11-01,2,only far-away,far-away (simulated),1041,3000
+2020-11-01,2,only far-away,honest,235,27853
+2020-11-01,2,only far-away,marked thefts,7,8
+2020-11-01,2,only far-away,same country (simulated),0,3000
+2020-11-01,2,only risky network,copycat (simulated),773,3000
+2020-11-01,2,only risky network,far-away (simulated),179,3000
+2020-11-01,2,only risky network,honest,286,27853
+2020-11-01,2,only risky network,marked thefts,6,8
+2020-11-01,2,only risky network,same country (simulated),768,3000
+2020-11-01,2,v2 checklist,copycat (simulated),0,3000
+2020-11-01,2,v2 checklist,far-away (simulated),0,3000
+2020-11-01,2,v2 checklist,honest,0,27853
+2020-11-01,2,v2 checklist,marked thefts,0,8
+2020-11-01,2,v2 checklist,same country (simulated),0,3000
+2020-11-01,2,v2 network score,copycat (simulated),145,3000
+2020-11-01,2,v2 network score,far-away (simulated),2077,3000
+2020-11-01,2,v2 network score,honest,280,27853
+2020-11-01,2,v2 network score,marked thefts,8,8
+2020-11-01,2,v2 network score,same country (simulated),117,3000
+2020-11-01,2,v2 regression,copycat (simulated),125,3000
+2020-11-01,2,v2 regression,far-away (simulated),1759,3000
+2020-11-01,2,v2 regression,honest,273,27853
+2020-11-01,2,v2 regression,marked thefts,1,8
+2020-11-01,2,v2 regression,same country (simulated),562,3000
+2020-11-01,2,v2 tree,copycat (simulated),0,3000
+2020-11-01,2,v2 tree,far-away (simulated),0,3000
+2020-11-01,2,v2 tree,honest,0,27853
+2020-11-01,2,v2 tree,marked thefts,0,8
+2020-11-01,2,v2 tree,same country (simulated),0,3000
+2020-11-01,2,version 3,copycat (simulated),579,3000
+2020-11-01,2,version 3,far-away (simulated),2181,3000
+2020-11-01,2,version 3,honest,209,27853
+2020-11-01,2,version 3,marked thefts,7,8
+2020-11-01,2,version 3,same country (simulated),619,3000
+2020-11-01,2,without careful,copycat (simulated),773,3000
+2020-11-01,2,without careful,far-away (simulated),858,3000
+2020-11-01,2,without careful,honest,237,27853
+2020-11-01,2,without careful,marked thefts,7,8
+2020-11-01,2,without careful,same country (simulated),768,3000
+2020-11-01,2,without far-away,copycat (simulated),1033,3000
+2020-11-01,2,without far-away,far-away (simulated),2207,3000
+2020-11-01,2,without far-away,honest,225,27853
+2020-11-01,2,without far-away,marked thefts,6,8
+2020-11-01,2,without far-away,same country (simulated),1094,3000
+2020-11-01,2,without risky network,copycat (simulated),504,3000
+2020-11-01,2,without risky network,far-away (simulated),2348,3000
+2020-11-01,2,without risky network,honest,267,27853
+2020-11-01,2,without risky network,marked thefts,7,8
+2020-11-01,2,without risky network,same country (simulated),567,3000
+2020-11-01,3,only careful,copycat (simulated),821,3000
+2020-11-01,3,only careful,far-away (simulated),2344,3000
+2020-11-01,3,only careful,honest,253,27853
+2020-11-01,3,only careful,marked thefts,4,8
+2020-11-01,3,only careful,same country (simulated),902,3000
+2020-11-01,3,only far-away,copycat (simulated),0,3000
+2020-11-01,3,only far-away,far-away (simulated),1045,3000
+2020-11-01,3,only far-away,honest,235,27853
+2020-11-01,3,only far-away,marked thefts,7,8
+2020-11-01,3,only far-away,same country (simulated),0,3000
+2020-11-01,3,only risky network,copycat (simulated),764,3000
+2020-11-01,3,only risky network,far-away (simulated),179,3000
+2020-11-01,3,only risky network,honest,286,27853
+2020-11-01,3,only risky network,marked thefts,6,8
+2020-11-01,3,only risky network,same country (simulated),772,3000
+2020-11-01,3,v2 checklist,copycat (simulated),0,3000
+2020-11-01,3,v2 checklist,far-away (simulated),0,3000
+2020-11-01,3,v2 checklist,honest,0,27853
+2020-11-01,3,v2 checklist,marked thefts,0,8
+2020-11-01,3,v2 checklist,same country (simulated),0,3000
+2020-11-01,3,v2 network score,copycat (simulated),137,3000
+2020-11-01,3,v2 network score,far-away (simulated),2087,3000
+2020-11-01,3,v2 network score,honest,280,27853
+2020-11-01,3,v2 network score,marked thefts,8,8
+2020-11-01,3,v2 network score,same country (simulated),112,3000
+2020-11-01,3,v2 regression,copycat (simulated),95,3000
+2020-11-01,3,v2 regression,far-away (simulated),1689,3000
+2020-11-01,3,v2 regression,honest,276,27853
+2020-11-01,3,v2 regression,marked thefts,2,8
+2020-11-01,3,v2 regression,same country (simulated),410,3000
+2020-11-01,3,v2 tree,copycat (simulated),0,3000
+2020-11-01,3,v2 tree,far-away (simulated),0,3000
+2020-11-01,3,v2 tree,honest,0,27853
+2020-11-01,3,v2 tree,marked thefts,0,8
+2020-11-01,3,v2 tree,same country (simulated),0,3000
+2020-11-01,3,version 3,copycat (simulated),597,3000
+2020-11-01,3,version 3,far-away (simulated),2228,3000
+2020-11-01,3,version 3,honest,209,27853
+2020-11-01,3,version 3,marked thefts,7,8
+2020-11-01,3,version 3,same country (simulated),597,3000
+2020-11-01,3,without careful,copycat (simulated),764,3000
+2020-11-01,3,without careful,far-away (simulated),916,3000
+2020-11-01,3,without careful,honest,237,27853
+2020-11-01,3,without careful,marked thefts,7,8
+2020-11-01,3,without careful,same country (simulated),772,3000
+2020-11-01,3,without far-away,copycat (simulated),1026,3000
+2020-11-01,3,without far-away,far-away (simulated),2254,3000
+2020-11-01,3,without far-away,honest,226,27853
+2020-11-01,3,without far-away,marked thefts,6,8
+2020-11-01,3,without far-away,same country (simulated),1078,3000
+2020-11-01,3,without risky network,copycat (simulated),503,3000
+2020-11-01,3,without risky network,far-away (simulated),2364,3000
+2020-11-01,3,without risky network,honest,262,27853
+2020-11-01,3,without risky network,marked thefts,7,8
+2020-11-01,3,without risky network,same country (simulated),516,3000
