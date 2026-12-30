@@ -1,0 +1,85 @@
+seed,method,kind,with an alarm,logins
+1,first version,copycat (simulated),566,3000
+1,first version,far-away (simulated),2562,3000
+1,first version,home network (simulated),642,3000
+1,first version,honest,161,22420
+1,first version,same country (simulated),678,3000
+1,first version,"slow and patient (simulated), any login",358,3000
+1,first version,"slow and patient (simulated), first login",358,3000
+1,idea 1: far-away only at first login,copycat (simulated),985,3000
+1,idea 1: far-away only at first login,far-away (simulated),2492,3000
+1,idea 1: far-away only at first login,home network (simulated),791,3000
+1,idea 1: far-away only at first login,honest,241,22420
+1,idea 1: far-away only at first login,same country (simulated),1072,3000
+1,idea 1: far-away only at first login,"slow and patient (simulated), any login",428,3000
+1,idea 1: far-away only at first login,"slow and patient (simulated), first login",428,3000
+1,idea 2: warnings added up,copycat (simulated),816,3000
+1,idea 2: warnings added up,far-away (simulated),2541,3000
+1,idea 2: warnings added up,home network (simulated),373,3000
+1,idea 2: warnings added up,honest,184,22420
+1,idea 2: warnings added up,same country (simulated),813,3000
+1,idea 2: warnings added up,"slow and patient (simulated), any login",246,3000
+1,idea 2: warnings added up,"slow and patient (simulated), first login",246,3000
+1,v2 network score,copycat (simulated),157,3000
+1,v2 network score,far-away (simulated),2502,3000
+1,v2 network score,home network (simulated),322,3000
+1,v2 network score,honest,264,22420
+1,v2 network score,same country (simulated),186,3000
+1,v2 network score,"slow and patient (simulated), any login",116,3000
+1,v2 network score,"slow and patient (simulated), first login",116,3000
+2,first version,copycat (simulated),561,3000
+2,first version,far-away (simulated),2576,3000
+2,first version,home network (simulated),646,3000
+2,first version,honest,160,22420
+2,first version,same country (simulated),699,3000
+2,first version,"slow and patient (simulated), any login",338,3000
+2,first version,"slow and patient (simulated), first login",338,3000
+2,idea 1: far-away only at first login,copycat (simulated),973,3000
+2,idea 1: far-away only at first login,far-away (simulated),2530,3000
+2,idea 1: far-away only at first login,home network (simulated),755,3000
+2,idea 1: far-away only at first login,honest,243,22420
+2,idea 1: far-away only at first login,same country (simulated),1101,3000
+2,idea 1: far-away only at first login,"slow and patient (simulated), any login",416,3000
+2,idea 1: far-away only at first login,"slow and patient (simulated), first login",416,3000
+2,idea 2: warnings added up,copycat (simulated),820,3000
+2,idea 2: warnings added up,far-away (simulated),2562,3000
+2,idea 2: warnings added up,home network (simulated),349,3000
+2,idea 2: warnings added up,honest,186,22420
+2,idea 2: warnings added up,same country (simulated),867,3000
+2,idea 2: warnings added up,"slow and patient (simulated), any login",275,3000
+2,idea 2: warnings added up,"slow and patient (simulated), first login",275,3000
+2,v2 network score,copycat (simulated),162,3000
+2,v2 network score,far-away (simulated),2500,3000
+2,v2 network score,home network (simulated),284,3000
+2,v2 network score,honest,264,22420
+2,v2 network score,same country (simulated),189,3000
+2,v2 network score,"slow and patient (simulated), any login",132,3000
+2,v2 network score,"slow and patient (simulated), first login",132,3000
+3,first version,copycat (simulated),623,3000
+3,first version,far-away (simulated),2520,3000
+3,first version,home network (simulated),647,3000
+3,first version,honest,162,22420
+3,first version,same country (simulated),651,3000
+3,first version,"slow and patient (simulated), any login",371,3000
+3,first version,"slow and patient (simulated), first login",371,3000
+3,idea 1: far-away only at first login,copycat (simulated),1036,3000
+3,idea 1: far-away only at first login,far-away (simulated),2490,3000
+3,idea 1: far-away only at first login,home network (simulated),777,3000
+3,idea 1: far-away only at first login,honest,237,22420
+3,idea 1: far-away only at first login,same country (simulated),1047,3000
+3,idea 1: far-away only at first login,"slow and patient (simulated), any login",435,3000
+3,idea 1: far-away only at first login,"slow and patient (simulated), first login",435,3000
+3,idea 2: warnings added up,copycat (simulated),845,3000
+3,idea 2: warnings added up,far-away (simulated),2512,3000
+3,idea 2: warnings added up,home network (simulated),345,3000
+3,idea 2: warnings added up,honest,184,22420
+3,idea 2: warnings added up,same country (simulated),801,3000
+3,idea 2: warnings added up,"slow and patient (simulated), any login",265,3000
+3,idea 2: warnings added up,"slow and patient (simulated), first login",265,3000
+3,v2 network score,copycat (simulated),186,3000
+3,v2 network score,far-away (simulated),2464,3000
+3,v2 network score,home network (simulated),306,3000
+3,v2 network score,honest,264,22420
+3,v2 network score,same country (simulated),157,3000
+3,v2 network score,"slow and patient (simulated), any login",161,3000
+3,v2 network score,"slow and patient (simulated), first login",161,3000

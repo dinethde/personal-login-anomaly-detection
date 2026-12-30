@@ -1,0 +1,12 @@
+,a copycat (simulated)
+"score, far-away",0.7956
+"score, risky network",0.9959
+"score, careful",0.9868
+"line, first version",0.9965
+"warning, far-away",1.59
+"warning, risky network",5.49
+"warning, careful",4.32
+warnings added up,11.4
+"line, idea 2",8.27
+decision,ask for a second proof
+reason,earlier thefts on this network
