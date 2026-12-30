@@ -1,0 +1,232 @@
+seed,method,kind,with an alarm,logins
+1,only careful,copycat (simulated),937,3000
+1,only careful,far-away (simulated),2344,3000
+1,only careful,home network (simulated),1099,3000
+1,only careful,honest,628,53277
+1,only careful,same country (simulated),1090,3000
+1,only careful,"slow and patient (simulated), any login",561,3000
+1,only careful,"slow and patient (simulated), first login",559,3000
+1,only far-away,copycat (simulated),0,3000
+1,only far-away,far-away (simulated),1652,3000
+1,only far-away,home network (simulated),2,3000
+1,only far-away,honest,526,53277
+1,only far-away,same country (simulated),0,3000
+1,only far-away,"slow and patient (simulated), any login",0,3000
+1,only far-away,"slow and patient (simulated), first login",0,3000
+1,only risky network,copycat (simulated),678,3000
+1,only risky network,far-away (simulated),56,3000
+1,only risky network,home network (simulated),0,3000
+1,only risky network,honest,629,53277
+1,only risky network,same country (simulated),643,3000
+1,only risky network,"slow and patient (simulated), any login",14,3000
+1,only risky network,"slow and patient (simulated), first login",14,3000
+1,v2 checklist,copycat (simulated),0,3000
+1,v2 checklist,far-away (simulated),0,3000
+1,v2 checklist,home network (simulated),0,3000
+1,v2 checklist,honest,0,53277
+1,v2 checklist,same country (simulated),0,3000
+1,v2 checklist,"slow and patient (simulated), any login",0,3000
+1,v2 checklist,"slow and patient (simulated), first login",0,3000
+1,v2 network score,copycat (simulated),151,3000
+1,v2 network score,far-away (simulated),2421,3000
+1,v2 network score,home network (simulated),242,3000
+1,v2 network score,honest,565,53277
+1,v2 network score,same country (simulated),159,3000
+1,v2 network score,"slow and patient (simulated), any login",73,3000
+1,v2 network score,"slow and patient (simulated), first login",73,3000
+1,v2 regression,copycat (simulated),59,3000
+1,v2 regression,far-away (simulated),1385,3000
+1,v2 regression,home network (simulated),68,3000
+1,v2 regression,honest,437,53277
+1,v2 regression,same country (simulated),307,3000
+1,v2 regression,"slow and patient (simulated), any login",84,3000
+1,v2 regression,"slow and patient (simulated), first login",84,3000
+1,v2 tree,copycat (simulated),1093,3000
+1,v2 tree,far-away (simulated),764,3000
+1,v2 tree,home network (simulated),229,3000
+1,v2 tree,honest,444,53277
+1,v2 tree,same country (simulated),1237,3000
+1,v2 tree,"slow and patient (simulated), any login",223,3000
+1,v2 tree,"slow and patient (simulated), first login",223,3000
+1,version 3,copycat (simulated),919,3000
+1,version 3,far-away (simulated),2415,3000
+1,version 3,home network (simulated),515,3000
+1,version 3,honest,570,53277
+1,version 3,same country (simulated),956,3000
+1,version 3,"slow and patient (simulated), any login",259,3000
+1,version 3,"slow and patient (simulated), first login",259,3000
+1,without careful,copycat (simulated),678,3000
+1,without careful,far-away (simulated),1399,3000
+1,without careful,home network (simulated),0,3000
+1,without careful,honest,491,53277
+1,without careful,same country (simulated),643,3000
+1,without careful,"slow and patient (simulated), any login",14,3000
+1,without careful,"slow and patient (simulated), first login",14,3000
+1,without far-away,copycat (simulated),999,3000
+1,without far-away,far-away (simulated),2199,3000
+1,without far-away,home network (simulated),664,3000
+1,without far-away,honest,521,53277
+1,without far-away,same country (simulated),1050,3000
+1,without far-away,"slow and patient (simulated), any login",346,3000
+1,without far-away,"slow and patient (simulated), first login",346,3000
+1,without risky network,copycat (simulated),530,3000
+1,without risky network,far-away (simulated),2516,3000
+1,without risky network,home network (simulated),676,3000
+1,without risky network,honest,526,53277
+1,without risky network,same country (simulated),671,3000
+1,without risky network,"slow and patient (simulated), any login",344,3000
+1,without risky network,"slow and patient (simulated), first login",344,3000
+2,only careful,copycat (simulated),995,3000
+2,only careful,far-away (simulated),2353,3000
+2,only careful,home network (simulated),1143,3000
+2,only careful,honest,634,53277
+2,only careful,same country (simulated),1091,3000
+2,only careful,"slow and patient (simulated), any login",608,3000
+2,only careful,"slow and patient (simulated), first login",608,3000
+2,only far-away,copycat (simulated),0,3000
+2,only far-away,far-away (simulated),1650,3000
+2,only far-away,home network (simulated),3,3000
+2,only far-away,honest,526,53277
+2,only far-away,same country (simulated),0,3000
+2,only far-away,"slow and patient (simulated), any login",1,3000
+2,only far-away,"slow and patient (simulated), first login",1,3000
+2,only risky network,copycat (simulated),677,3000
+2,only risky network,far-away (simulated),41,3000
+2,only risky network,home network (simulated),0,3000
+2,only risky network,honest,629,53277
+2,only risky network,same country (simulated),662,3000
+2,only risky network,"slow and patient (simulated), any login",16,3000
+2,only risky network,"slow and patient (simulated), first login",16,3000
+2,v2 checklist,copycat (simulated),0,3000
+2,v2 checklist,far-away (simulated),0,3000
+2,v2 checklist,home network (simulated),0,3000
+2,v2 checklist,honest,0,53277
+2,v2 checklist,same country (simulated),0,3000
+2,v2 checklist,"slow and patient (simulated), any login",0,3000
+2,v2 checklist,"slow and patient (simulated), first login",0,3000
+2,v2 network score,copycat (simulated),167,3000
+2,v2 network score,far-away (simulated),2394,3000
+2,v2 network score,home network (simulated),240,3000
+2,v2 network score,honest,565,53277
+2,v2 network score,same country (simulated),141,3000
+2,v2 network score,"slow and patient (simulated), any login",98,3000
+2,v2 network score,"slow and patient (simulated), first login",98,3000
+2,v2 regression,copycat (simulated),36,3000
+2,v2 regression,far-away (simulated),1360,3000
+2,v2 regression,home network (simulated),37,3000
+2,v2 regression,honest,418,53277
+2,v2 regression,same country (simulated),199,3000
+2,v2 regression,"slow and patient (simulated), any login",69,3000
+2,v2 regression,"slow and patient (simulated), first login",69,3000
+2,v2 tree,copycat (simulated),0,3000
+2,v2 tree,far-away (simulated),0,3000
+2,v2 tree,home network (simulated),0,3000
+2,v2 tree,honest,0,53277
+2,v2 tree,same country (simulated),0,3000
+2,v2 tree,"slow and patient (simulated), any login",0,3000
+2,v2 tree,"slow and patient (simulated), first login",0,3000
+2,version 3,copycat (simulated),921,3000
+2,version 3,far-away (simulated),2439,3000
+2,version 3,home network (simulated),484,3000
+2,version 3,honest,567,53277
+2,version 3,same country (simulated),964,3000
+2,version 3,"slow and patient (simulated), any login",278,3000
+2,version 3,"slow and patient (simulated), first login",278,3000
+2,without careful,copycat (simulated),677,3000
+2,without careful,far-away (simulated),1408,3000
+2,without careful,home network (simulated),0,3000
+2,without careful,honest,491,53277
+2,without careful,same country (simulated),662,3000
+2,without careful,"slow and patient (simulated), any login",16,3000
+2,without careful,"slow and patient (simulated), first login",16,3000
+2,without far-away,copycat (simulated),1012,3000
+2,without far-away,far-away (simulated),2208,3000
+2,without far-away,home network (simulated),653,3000
+2,without far-away,honest,524,53277
+2,without far-away,same country (simulated),1068,3000
+2,without far-away,"slow and patient (simulated), any login",374,3000
+2,without far-away,"slow and patient (simulated), first login",374,3000
+2,without risky network,copycat (simulated),585,3000
+2,without risky network,far-away (simulated),2550,3000
+2,without risky network,home network (simulated),670,3000
+2,without risky network,honest,536,53277
+2,without risky network,same country (simulated),668,3000
+2,without risky network,"slow and patient (simulated), any login",367,3000
+2,without risky network,"slow and patient (simulated), first login",367,3000
+3,only careful,copycat (simulated),905,3000
+3,only careful,far-away (simulated),2340,3000
+3,only careful,home network (simulated),1138,3000
+3,only careful,honest,636,53277
+3,only careful,same country (simulated),1024,3000
+3,only careful,"slow and patient (simulated), any login",585,3000
+3,only careful,"slow and patient (simulated), first login",585,3000
+3,only far-away,copycat (simulated),0,3000
+3,only far-away,far-away (simulated),1653,3000
+3,only far-away,home network (simulated),3,3000
+3,only far-away,honest,526,53277
+3,only far-away,same country (simulated),0,3000
+3,only far-away,"slow and patient (simulated), any login",5,3000
+3,only far-away,"slow and patient (simulated), first login",5,3000
+3,only risky network,copycat (simulated),629,3000
+3,only risky network,far-away (simulated),58,3000
+3,only risky network,home network (simulated),0,3000
+3,only risky network,honest,629,53277
+3,only risky network,same country (simulated),657,3000
+3,only risky network,"slow and patient (simulated), any login",14,3000
+3,only risky network,"slow and patient (simulated), first login",14,3000
+3,v2 checklist,copycat (simulated),0,3000
+3,v2 checklist,far-away (simulated),0,3000
+3,v2 checklist,home network (simulated),0,3000
+3,v2 checklist,honest,0,53277
+3,v2 checklist,same country (simulated),0,3000
+3,v2 checklist,"slow and patient (simulated), any login",0,3000
+3,v2 checklist,"slow and patient (simulated), first login",0,3000
+3,v2 network score,copycat (simulated),157,3000
+3,v2 network score,far-away (simulated),2391,3000
+3,v2 network score,home network (simulated),262,3000
+3,v2 network score,honest,565,53277
+3,v2 network score,same country (simulated),144,3000
+3,v2 network score,"slow and patient (simulated), any login",90,3000
+3,v2 network score,"slow and patient (simulated), first login",90,3000
+3,v2 regression,copycat (simulated),66,3000
+3,v2 regression,far-away (simulated),1463,3000
+3,v2 regression,home network (simulated),85,3000
+3,v2 regression,honest,455,53277
+3,v2 regression,same country (simulated),348,3000
+3,v2 regression,"slow and patient (simulated), any login",117,3000
+3,v2 regression,"slow and patient (simulated), first login",117,3000
+3,v2 tree,copycat (simulated),0,3000
+3,v2 tree,far-away (simulated),0,3000
+3,v2 tree,home network (simulated),0,3000
+3,v2 tree,honest,0,53277
+3,v2 tree,same country (simulated),0,3000
+3,v2 tree,"slow and patient (simulated), any login",0,3000
+3,v2 tree,"slow and patient (simulated), first login",0,3000
+3,version 3,copycat (simulated),853,3000
+3,version 3,far-away (simulated),2439,3000
+3,version 3,home network (simulated),488,3000
+3,version 3,honest,575,53277
+3,version 3,same country (simulated),947,3000
+3,version 3,"slow and patient (simulated), any login",271,3000
+3,version 3,"slow and patient (simulated), first login",271,3000
+3,without careful,copycat (simulated),629,3000
+3,without careful,far-away (simulated),1400,3000
+3,without careful,home network (simulated),0,3000
+3,without careful,honest,491,53277
+3,without careful,same country (simulated),657,3000
+3,without careful,"slow and patient (simulated), any login",14,3000
+3,without careful,"slow and patient (simulated), first login",14,3000
+3,without far-away,copycat (simulated),944,3000
+3,without far-away,far-away (simulated),2203,3000
+3,without far-away,home network (simulated),658,3000
+3,without far-away,honest,525,53277
+3,without far-away,same country (simulated),1041,3000
+3,without far-away,"slow and patient (simulated), any login",352,3000
+3,without far-away,"slow and patient (simulated), first login",352,3000
+3,without risky network,copycat (simulated),515,3000
+3,without risky network,far-away (simulated),2516,3000
+3,without risky network,home network (simulated),673,3000
+3,without risky network,honest,529,53277
+3,without risky network,same country (simulated),636,3000
+3,without risky network,"slow and patient (simulated), any login",347,3000
+3,without risky network,"slow and patient (simulated), first login",347,3000
