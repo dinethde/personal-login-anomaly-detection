@@ -38,3 +38,16 @@ If one of them fails, the owner decides what is handed in.
 The first run of the final test stopped with an error before it showed or saved any result: December and January hold no marked theft, and the code could not score an empty table. The repair skips an empty table (two lines in `sections/08_practice.py`). No setting and no rule changed. The rehearsal was then repeated on a month with its thefts taken out.
 
 A second run stopped as well, again before any result was shown or saved. The clues of the slow thief had a fault: his own earlier logins were taken out of everybody's daily counts, although they were never in them. Now they are not taken out, a small example checks it, and the code stops if a clue is not a number. The practice results stayed the same, because they hold no slow thieves. The rehearsal then ran on September, October and November with all three seeds, without looking at the hidden thieves. No setting and no rule changed.
+
+# Improving the model (card 7.2)
+
+## The rule for choosing an idea, written before building
+Two ideas are rivals. **Idea 1:** the far-away specialist judges only first logins, compared with other first logins. **Idea 2:** add up the three warnings instead of taking the highest. The model reviewer had already tried both on the practice months, so their rough numbers are known (`docs/model-review.md`).
+
+Both are tested beside the first version on September to November, month by month, three seeds, limit 1%, with the three training kinds of simulated thieves only. An idea is kept only if all four hold:
+1. At most 1.05% of honest logins stopped, with every seed.
+2. No fewer marked thefts than the first version.
+3. More simulated thieves on average over the three kinds, with every seed.
+4. Fewer honest logins stopped in small countries (each under 1% of the honest logins of the learning months).
+
+If both pass, the one with fewer false alarms in small countries is kept. If none passes, the first version stays. The table also shows the result without network 207674, but this does not decide.
