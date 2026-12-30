@@ -10,7 +10,7 @@ One login → clues → three specialists → final model → one risk score →
 
 | Step | Finished when | Status |
 |---|---|---|
-| 1. Research | All eight cards pass their check | ⬜ Waiting for your "start" |
+| 1. Research | All eight cards pass their check | 🔄 Started 30 December |
 | 2. Lock decisions | You have filled in every "Your choice" | ⬜ |
 | 3. Plan the build | The rules in section 3 are final and you approve the cards | ⬜ |
 | 4. Clean and build | The notebook runs from top to bottom | ⬜ |
@@ -22,7 +22,7 @@ Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs
 The status of each task is at the top of its card. What we already know is in `research/starting-point.md`.
 
 ## 1. Research
-Each card has one question. No building and no training. Everything useful is stored in the repo, **in depth**, so that nobody has to open a source twice:
+Each card has one question. No building and no training. Four agents work side by side, two cards each, and then check each other's cards (`rules/agents.md`). Everything useful is stored in the repo, **in depth**, so that nobody has to open a source twice:
 
 | What | Where |
 |---|---|
