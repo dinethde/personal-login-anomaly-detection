@@ -52,6 +52,18 @@ def save(result, name):
         plt.show()
 
 
+tests = []  # every small example worked out by hand, shown together in section 8
+
+
+def check(part, what, expected, actual):
+    """Compares an answer worked out by hand with the answer of the code."""
+    same = np.allclose(expected, actual) if isinstance(expected, (float, list)) else expected == actual
+    tests.append({"part": part, "what is tested": what, "expected": expected,
+                  "actual": np.asarray(actual).round(4).tolist() if isinstance(expected, (float, list)) else actual,
+                  "result": "pass" if same else "FAIL"})
+    print("pass" if same else "FAIL", "-", what)
+
+
 def read(kind, period):
     """Reads one file of the sample. A period that is still closed gives an error."""
     if period not in OPENED:
@@ -105,7 +117,11 @@ def clean_daily(rows):
     return rows.groupby(["column", "value", "day"], as_index=False)["logins"].sum()
 
 
+check("cleaning", "a version number is dropped", "Opera Mobile", name_only("Opera Mobile 52.1.2254"))
+check("cleaning", "a digit in the name itself stays", "1Password", name_only("1Password"))
+check("cleaning", "an empty name becomes unknown", "unknown", name_only(""))
 cleaned = clean_logins(raw)
+check("cleaning", "Namibia (NA) is not read as missing", True, "NA" in set(cleaned["country"]))
 daily = clean_daily(read("daily", "until_november"))
 print(f"{len(raw):,} rows before cleaning, {len(cleaned):,} after")
 example = raw.index[raw["browser"].str.startswith("Opera Mobile") & (raw["group"] == "drawn")][0]
