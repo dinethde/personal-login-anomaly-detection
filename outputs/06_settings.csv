@@ -1,0 +1,9 @@
+method,setting,honest stopped,far-away (simulated),same country (simulated),copycat (simulated),average
+logistic regression,1000,0.01,0.677,0.218,0.191,0.362
+logistic regression,100,0.01,0.683,0.229,0.234,0.382
+logistic regression,10,0.01,0.681,0.22,0.237,0.379
+logistic regression,1,0.01,0.681,0.218,0.235,0.378
+gradient boosting,"(8, 50)",0.0099,0.683,0.399,0.512,0.531
+gradient boosting,"(8, 200)",0.01,0.699,0.454,0.566,0.573
+gradient boosting,"(31, 50)",0.01,0.695,0.418,0.538,0.55
+gradient boosting,"(31, 200)",0.01,0.696,0.46,0.571,0.576
