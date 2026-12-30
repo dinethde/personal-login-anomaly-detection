@@ -13,7 +13,6 @@
 # habits yet, so first logins are not in the training.
 
 # %%
-from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
 THIEVES_PER_KIND = 8_000

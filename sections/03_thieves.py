@@ -129,7 +129,7 @@ def make_slow_thieves(honest_logins, history, count, rng):
     return pd.concat(thieves, ignore_index=True)
 
 
-def thief_clues(thieves, data):
+def thief_clues(thieves, data, clues_for=clues_for):
     """The clues of simulated thieves. If a slow thief was not stopped, his logins become part of the victim's history."""
     if "thief" not in thieves:
         return clues_for(thieves, data)
