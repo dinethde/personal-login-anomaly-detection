@@ -8,7 +8,7 @@
 ## In short
 The author puts simulated hijacks into real cloud storage logs and finds nearly all of them. The score is close to perfect.
 The same way of working on another, harder dataset drops to a weak score.
-He says himself that made-up hijacks can make a detector look better than it is.
+The author also says that made-up hijacks can make a detector look better than it is.
 
 ## What they did
 - **Data 1:** CLUE-LDS, real cloud activity. **Up to 30 simulated hijacks** in the busiest users, giving 23,094 windows of 50 events; 2,664 windows (11.5%) are marked hijacked (p.4, 5).
