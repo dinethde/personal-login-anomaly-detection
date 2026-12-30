@@ -133,8 +133,7 @@ cost = {
     "training, with simulated thieves and line (seconds)": middle_time(lambda: train_system(final_data, "2020-12-01", SEEDS[0])),
     "10,000 logins from row to decision (seconds)": middle_time(lambda: judge(final_system, clues_for(ten_thousand, final_data), final_data)),
     "regression model (kilobytes)": len(pickle.dumps(final_system["model"])) / 1e3,
-    "sample files, all periods (megabytes)": sum(path.stat().st_size for path in Path("sample").glob("*.gz")) / 1e6,
-    "the whole notebook up to here (seconds)": time.perf_counter() - started}
+    "sample files, all periods (megabytes)": sum(path.stat().st_size for path in Path("sample").glob("*.gz")) / 1e6}
 save(pd.Series(cost, name="measured").round(1).to_frame(), "09_cost")
 
 # %% [markdown]

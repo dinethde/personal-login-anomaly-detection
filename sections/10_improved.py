@@ -190,7 +190,7 @@ for name in ("first version", IMPROVED):
     print(f"{name}, honest logins stopped:", share_and_luck(IDEAS[name](last_system, last_clues, last_data) > line, last_honest["user"]))
 
 bars = last.loc[["first version", IMPROVED, RIVAL], FIVE_KINDS].groupby("method", sort=False).mean().T
-bars.loc["honest people in small\ncountries stopped"] = last_small.groupby("method").mean()[bars.columns]
+bars.loc["honest people\nin small countries\nstopped"] = last_small.groupby("method").mean()[bars.columns]
 figure, axis = plt.subplots(figsize=(11, 3.8))
 bars.rename(index=lambda kind: kind.replace(" (simulated)", "\n(simulated)").replace(", ", "\n")).plot.bar(ax=axis, rot=0, width=0.8)
 axis.set(ylabel="share", xlabel="", ylim=(0, 1), title="February 2021: simulated thieves caught, and the price for honest people in small countries")
@@ -199,3 +199,9 @@ save(figure, "10_february")
 
 # %% [markdown]
 # *Average of three seeds. For the five groups on the left high is good. For the last group low is good.*
+#
+# **The first version stays.** Adding up the warnings catches more simulated same-country thieves and copycats, but clearly fewer of the two hidden
+# kinds. It fails two of its five conditions. The first version meets all four conditions against version 2 this time.
+
+# %%
+print(f"the whole notebook took {time.perf_counter() - started:.0f} seconds")
