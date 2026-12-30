@@ -125,6 +125,28 @@ Version 2 already used December to February. Part D says so.
 - **Always shown apart:** each kind of thief; 0, 1 to 9 and 10 or more earlier logins; the main theft country and all others. Marked and simulated thieves are never added together.
 - **Few thefts:** write "x of y" beside every share.
 
+### The automatic run
+The owner starts it with their own message. That message approves the cards and the answers below, so the run does not stop for them.
+
+| Card | Question | Answer |
+|---|---|---|
+| 4.1 | Install packages? | Yes, only those in `requirements.txt`, in `.venv` inside this repo |
+| 4.1 | How much data in the notebook? | The largest sample that still runs well in one notebook. Write down the choices and why |
+| 4.7 | The ceiling for new people | At most 3% false alarms for people with 0 to 9 earlier logins. This number is our choice, not from a paper |
+| 5.1 | Drop a specialist? | Yes, if the practice months get no worse without it |
+| 5.2, 7.2 | Open the final test, and later February? | Yes, after every earlier check passed and the settings are committed |
+| 5.2, 7.2 | Which model is handed in? | The one that meets decision 10. If none does, ask the owner |
+| 6.1, 7.1, 7.2 | Agents? | One writer, two markers, one model reviewer, two new markers. Never more than four at a time |
+| 7.1 | Which ideas and faults? | The best two ideas with good evidence, and every clear text fault |
+
+**It still stops for:** a check that failed three times, a change to a decision, anything else to install or download, changes outside this repo, and a login page or CAPTCHA.
+**Only the owner can do:** put the report in their own words, answer the ten questions, give their name and number, and upload the file. Do every other card first, then list these.
+
+**Saving tokens, without skipping a check**
+- Read the card and the files it names, not the whole of `research/`.
+- Print counts and short tables. Long output goes into a file. Long jobs run through the watcher.
+- Do not read a file again that did not change. Do not repeat a finished card: the cards are the memory.
+
 ### Rules for every card
 - **One card, one goal, one result.** The files it makes are named at the top. Do only that card.
 - **Look up, never remember.** Numbers come from saved tables, facts from the files named under "Use". If the card does not say, stop and ask the owner.

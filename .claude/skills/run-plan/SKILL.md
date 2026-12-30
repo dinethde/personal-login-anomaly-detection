@@ -22,6 +22,7 @@ disable-model-invocation: true
 Four agents side by side, then a review, as in section 1 of the plan and `.claude/rules/agents.md`. Steps 1 to 3 above are done by the main session for each card, after its review.
 
 ## Stops
+**In an automatic run, "The automatic run" in the plan answers the stops below.** Stop only for what it lists.
 - **After R8:** give the owner a one-page summary and a suggestion for each decision. Do not start card 4.1 before every "Your choice" in the plan is filled in by them.
 - **Before 5.2, the final test:** it is opened once, and only when the owner says so. No rule or setting of that model changes after it. February stays closed until card 7.2, which also needs their yes.
 - **Where a card says "Stop":** show the owner what it asks for and wait.
