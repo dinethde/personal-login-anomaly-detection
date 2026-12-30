@@ -1,0 +1,24 @@
+,a marked theft,an honest login
+time,2020-10-18 10:46:46.674000,2020-09-06 09:24:21.027000
+country,RO,NO
+network,62350,29492
+browser,Chrome 79.0.3945.192.218,Android 2.3.3.2660
+system,Mac OS X 10.14.6,iOS 5.1.1
+device,desktop,mobile
+earlier logins,1,1
+rare_country,6.86,0.38
+rare_network,12.29,3.19
+surprise_country,7.96,0.11
+surprise_network,13.38,4.29
+surprise_browser_name,2.19,3.17
+surprise_system_name,2.43,0.25
+surprise_device,2.18,0.13
+new_address,1.0,1.0
+new_address_settled,0.69,0.69
+experience,0.69,0.69
+far-away,0.9949,0.5189
+risky network,1.0,0.9321
+careful,0.9959,0.9414
+final,1.0,0.9414
+decision,ask for a second proof,allow
+reason,earlier thefts on this network,nothing special
