@@ -1,0 +1,19 @@
+# Three specialists against stolen accounts
+
+**Spotting account takeover: the far-away thief, the risky network and the careful thief**
+
+6COSC020W Applied AI, Coursework 1 (2026/27)
+
+[TO FILL: student number and full name]
+
+This notebook holds the whole submission: the report (Parts A to E), the code and the data. It needs no other file and no internet. It runs from top to bottom in about [TO FILL: minutes] minutes. The packages are numpy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0 and matplotlib 3.11.2, on Python 3.14.
+
+| Part | What it holds |
+|---|---|
+| A | How AI is used against account theft and fraud, and how I used LLMs |
+| B | Three techniques compared, and my choice |
+| C | The system, the data and the code, in 9 sections |
+| D | Tests, results, and what they mean |
+| E | Fairness and sustainability |
+
+**The result in short.** Thieves differ, so three small specialists each look for one kind, and one alarm line keeps false alarms near 1% of honest logins. On two months opened only for the final test, the system caught more simulated thieves of every kind than the best method of my earlier version. In earlier months it caught 37 of 38 marked thefts, against 31. It narrowly **missed one of the four conditions I had fixed before the test**: it stopped 1.06% to 1.08% of honest logins, and at most 1.05% was allowed. It still misses most simulated thieves who copy the victim well.
