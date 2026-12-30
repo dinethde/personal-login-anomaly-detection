@@ -224,3 +224,6 @@ __marimo__/
 
 # One folder per working branch when several agents work at once
 .worktrees/
+
+# Tables cut from the 9 GB file: large, and made again by the code
+data/
