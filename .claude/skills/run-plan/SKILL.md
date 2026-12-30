@@ -1,6 +1,6 @@
 ---
 name: run-plan
-description: Works through the task cards of version 3 in order, R1 to R8 and then 4.1 to 7.8. Only the owner starts it.
+description: Works through the task cards of version 3 in order, R1 to R8 and then 4.1 to 7.2. Only the owner starts it.
 disable-model-invocation: true
 ---
 
@@ -23,7 +23,8 @@ Four agents side by side, then a review, as in section 1 of the plan and `.claud
 
 ## Stops
 - **After R8:** give the owner a one-page summary and a suggestion for each decision. Do not start card 4.1 before every "Your choice" in the plan is filled in by them.
-- **Before 5.6, the final test:** it is opened once, and only when the owner says so. No rule or setting changes after it.
+- **Before 5.2, the final test:** it is opened once, and only when the owner says so. No rule or setting changes after it.
+- **Where a card says "Stop":** show the owner what it asks for and wait.
 - **Also stop for:** an install, a large download, a change to a decision, a check you cannot fix, or the owner's own details.
 
 ## Waiting

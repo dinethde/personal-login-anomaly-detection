@@ -13,9 +13,9 @@ One login → clues → three specialists → the highest of their scores → al
 | 1. Research | All eight cards pass their check | ✅ 30 December 2026 |
 | 2. Lock decisions | You have filled in every "Your choice" | ✅ 30 December 2026 |
 | 3. Plan the build | The rules in section 3 are final and you approve the cards | ⏸ Waiting for you |
-| 4. Clean and build | The notebook runs from top to bottom | ⬜ |
+| 4. Clean and build | The seven parts run one after another | ⬜ |
 | 5. Test | The final test is opened once and the results are saved | ⬜ |
-| 6. Write | Parts A to E are in the notebook | ⬜ |
+| 6. Write | Parts A to E are in the notebook, and it runs from top to bottom | ⬜ |
 | 7. Score, fix and hand in | Scored on both rubrics, fixed and submitted | ⬜ |
 
 Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs fixing · 🚫 dropped · ⏸ waiting for you.
@@ -115,64 +115,41 @@ Each job is a competition. The winner is chosen on earlier months only.
 - **Always shown apart:** each kind of thief; 0, 1 to 9 and 10 or more earlier logins; the main theft country and all others. Marked and simulated thieves are never added together.
 - **Few thefts:** write "x of y" beside every share.
 
-### The order of building
-The owner wants everything built. Build this part first, so that something always works: k-means beside the simple rule, the share of earlier thefts, and logistic regression, joined by "any is very sure",
-tested against version 2 with one part removed at a time.
+### Rules for every card
+- **One card, one goal, one result.** The files it makes are named at the top. Do only that card.
+- **Look up, never remember.** Numbers come from saved tables, facts from the files named under "Use". If the card does not say, stop and ask the owner.
+- **Fixed seeds.** Settings are chosen on earlier months, from short lists written down first.
+- **Write the result of every check in the card,** with the date and the real output, also when it failed.
 
 ## 4. Clean and build
 
-| Task | What to do | Rubric |
+| Task | What it gives | Rubric |
 |---|---|---|
-| [4.1](tasks/4.1.md) | Set up Python and an empty notebook | N1 |
-| [4.2](tasks/4.2.md) | Choose the logins from the raw file | N2, C4 |
-| [4.3](tasks/4.3.md) | Clean them in code | N2, C3 |
-| [4.4](tasks/4.4.md) | Split by date and by person, and lock the final test | N2 |
-| [4.5](tasks/4.5.md) | Build the clues | N2 |
-| [4.6](tasks/4.6.md) | Build the simulated thieves | N4, F4 |
-| [4.7](tasks/4.7.md) | Specialist 1: the far-away thief | N4 |
-| [4.8](tasks/4.8.md) | Specialist 2: the risky network | N4 |
-| [4.9](tasks/4.9.md) | Specialist 3: the careful thief | N4 |
-| [4.10](tasks/4.10.md) | Join the three scores | N4 |
-| [4.11](tasks/4.11.md) | Version 2's methods, to compare with | N4 |
-| [4.12](tasks/4.12.md) | Follow one login, and add charts | N5 |
-| [4.13](tasks/4.13.md) | Tidy the code and join it into the notebook | N1, N3 |
+| [4.1](tasks/4.1.md) | The data: clean and split by date | N1, N2, C3, C4 |
+| [4.2](tasks/4.2.md) | The clues, from earlier logins only | N2 |
+| [4.3](tasks/4.3.md) | The simulated thieves | N4, F4 |
+| [4.4](tasks/4.4.md) | Specialist 1: the far-away thief | N4 |
+| [4.5](tasks/4.5.md) | Specialist 2: the risky network | N4 |
+| [4.6](tasks/4.6.md) | Specialist 3: the careful thief | N4 |
+| [4.7](tasks/4.7.md) | The three joined into one decision | N4, N5 |
 
 ## 5. Test
 
-| Task | What to do | Rubric |
+| Task | What it gives | Rubric |
 |---|---|---|
-| [5.1](tasks/5.1.md) | Test each part with answers worked out by hand | P1 |
-| [5.2](tasks/5.2.md) | Practise month by month: learn from the past, test on the next month | P1 |
-| [5.3](tasks/5.3.md) | Take one part away at a time | P2 |
-| [5.4](tasks/5.4.md) | Score the code and output on both rubrics | N1 to N5 |
-| [5.5](tasks/5.5.md) | Lock the code, settings and rules | P1 |
-| [5.6](tasks/5.6.md) | Open the final test **once** | P2 |
-| [5.7](tasks/5.7.md) | Break the results down by thief, history and country | P2, E1 |
-| [5.8](tasks/5.8.md) | Measure run time and file sizes | E2 |
-| [5.9](tasks/5.9.md) | You choose: version 3 or version 2 | |
+| [5.1](tasks/5.1.md) | The practice test, against version 2 | P1, P2 |
+| [5.2](tasks/5.2.md) | The final test, opened **once**, and your choice of version | P2, E1, E2 |
 
 ## 6. Write
-Short, plain English. Every number comes from the final run or from a source we opened. Rubric codes are in `RUBRIC.md`.
 
-| Task | What to write | Rubric |
+| Task | What it gives | Rubric |
 |---|---|---|
-| [6.1](tasks/6.1.md) | Part C: diagram, input, preprocessing, and text beside the code | C1 to C6 |
-| [6.2](tasks/6.2.md) | Part D: tests, results, strengths and limits | P1 to P4 |
-| [6.3](tasks/6.3.md) | Part A: how AI is used for login security and fraud | A1 to A7 |
-| [6.4](tasks/6.4.md) | Part B: three techniques compared | B1 to B8 |
-| [6.5](tasks/6.5.md) | Part E: fairness, access, ethics and computing cost | E1, E2 |
-| [6.6](tasks/6.6.md) | References and the LLM statement | A5, F5 |
-| [6.7](tasks/6.7.md) | One notebook with the data inside | N1 |
+| [6.1](tasks/6.1.md) | The report: Parts A to E, in short, plain English | A, B, C, D, E, F |
+| [6.2](tasks/6.2.md) | The notebook that runs from top to bottom | N1, N3, N5, W |
 
 ## 7. Score, fix and hand in
 
-| Task | What to do |
+| Task | What it gives |
 |---|---|
-| [7.1](tasks/7.1.md) | Rubric 1: two separate markers use the marks table |
-| [7.2](tasks/7.2.md) | Rubric 2: the same markers choose a grade band |
-| [7.3](tasks/7.3.md) | Check every number and citation |
-| [7.4](tasks/7.4.md) | Fix the text faults you agree to |
-| [7.5](tasks/7.5.md) | Score once more, with new markers |
-| [7.6](tasks/7.6.md) | Prepare the video and the demo |
-| [7.7](tasks/7.7.md) | Name the file and run it once more |
-| [7.8](tasks/7.8.md) | **You** hand it in |
+| [7.1](tasks/7.1.md) | Our own marks, and the faults fixed |
+| [7.2](tasks/7.2.md) | The demo, and the file handed in by **you** |
