@@ -33,3 +33,6 @@ If one of them fails, the owner decides what is handed in.
 - **All marked thefts** were known when version 3 was planned.
 - **December to February:** version 2 opened these months once, with other simulated thieves. For version 3 only rows were counted.
 - **A rehearsal** of section 9 ran on November to find mistakes in the code. The results for the hidden thieves were not looked at.
+
+## Locked a second time, on the same day
+The first run of the final test stopped with an error before it showed or saved any result: December and January hold no marked theft, and the code could not score an empty table. The repair skips an empty table (two lines in `sections/08_practice.py`). No setting and no rule changed. The rehearsal was then repeated on a month with its thefts taken out.
