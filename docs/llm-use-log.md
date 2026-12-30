@@ -1,0 +1,7 @@
+# LLM use log
+
+Versions 1 and 2 have their own logs on `dev` and `dev-v2`. This one covers version 3.
+
+| Date | Tool | What it was used for | Checked how |
+|---|---|---|---|
+| 30 Dec 2026 | Claude Code (Claude Opus 5.6) | Explained the techniques, set up `dev-v3` and drafted the plan and task cards. The owner chose the direction: several models, each for one kind of thief. No code was written | Hooks tried with right and wrong input; the numbers in `research/starting-point.md` compared with the saved tables |
