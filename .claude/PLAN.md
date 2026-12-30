@@ -41,6 +41,19 @@ Each card has one question. No building and no training. Everything useful is st
 | [R7](tasks/R7.md) | What can still be a fair final test? | 2 and 9 |
 | [R8](tasks/R8.md) | What can be reused from version 2 and the pattern search? | 1 |
 
+**How it runs, to be fast:** four agents at the same time, then a review. Nobody checks their own work.
+
+| Agent | 1. Researches and writes | 2. Then reviews |
+|---|---|---|
+| A | R1 and R5 | R2 and R3 |
+| B | R2 and R3 | R4 and R6 |
+| C | R4 and R6 | R7 and R8 |
+| D | R7 and R8 | R1 and R5 |
+
+1. **Research and write:** each agent reads its sources and writes the source files and notes right away.
+2. **Review:** when all four are finished, each opens the sources of another agent again, compares them with the text, corrects clear slips, and writes what it found in `research/checks/`.
+3. **Put together:** the main session settles what is left, fills in the source list and the cards, and writes `research/answers.md`. Then it stops for your decisions.
+
 **Finished when** every source has its own file, every card has its note, and `research/answers.md` gives you a suggestion for each decision.
 
 ## 2. Lock decisions

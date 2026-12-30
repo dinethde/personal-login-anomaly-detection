@@ -18,6 +18,9 @@ disable-model-invocation: true
 4. When all cards of a step are finished, update the table at the top of the plan.
 5. Tell the owner in one or two plain lines what is done and what they can look at.
 
+## Research, R1 to R8
+Four agents side by side, then a review, as in section 1 of the plan and `.claude/rules/agents.md`. Steps 1 to 3 above are done by the main session for each card, after its review.
+
 ## Stops
 - **After R8:** give the owner a one-page summary and a suggestion for each decision. Do not start card 4.1 before every "Your choice" in the plan is filled in by them.
 - **Before 5.6, the final test:** it is opened once, and only when the owner says so. No rule or setting changes after it.
