@@ -1,0 +1,12 @@
+method,honest,far-away (simulated),same country (simulated),copycat (simulated),home network (simulated),"slow and patient (simulated), first login","slow and patient (simulated), any login"
+version 3,1.06% to 1.08%,80.5% to 81.3%,31.6% to 32.1%,28.4% to 30.7%,16.1% to 17.2%,8.6% to 9.3%,8.6% to 9.3%
+without far-away,0.98% to 0.99%,73.3% to 73.6%,34.7% to 35.6%,31.5% to 33.7%,21.8% to 22.1%,11.5% to 12.5%,11.5% to 12.5%
+without risky network,0.99% to 1.01%,83.9% to 85.0%,21.2% to 22.4%,17.2% to 19.5%,22.3% to 22.5%,11.5% to 12.2%,11.5% to 12.2%
+without careful,0.92%,46.6% to 46.9%,21.4% to 22.1%,21.0% to 22.6%,0.0%,0.5%,0.5%
+only far-away,0.99%,55.0% to 55.1%,0.0%,0.0%,0.1%,0.0% to 0.2%,0.0% to 0.2%
+only risky network,1.18%,1.4% to 1.9%,21.4% to 22.1%,21.0% to 22.6%,0.0%,0.5%,0.5%
+only careful,1.18% to 1.19%,78.0% to 78.4%,34.1% to 36.4%,30.2% to 33.2%,36.6% to 38.1%,18.6% to 20.3%,18.7% to 20.3%
+v2 checklist,0.00%,0.0%,0.0%,0.0%,0.0%,0.0%,0.0%
+v2 network score,1.06%,79.7% to 80.7%,4.7% to 5.3%,5.0% to 5.6%,8.0% to 8.7%,2.4% to 3.3%,2.4% to 3.3%
+v2 regression,0.78% to 0.85%,45.3% to 48.8%,6.6% to 11.6%,1.2% to 2.2%,1.2% to 2.8%,2.3% to 3.9%,2.3% to 3.9%
+v2 tree,0.00% to 0.83%,0.0% to 25.5%,0.0% to 41.2%,0.0% to 36.4%,0.0% to 7.6%,0.0% to 7.4%,0.0% to 7.4%
