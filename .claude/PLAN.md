@@ -12,9 +12,9 @@ One login → clues → three specialists → the highest of their scores → al
 |---|---|---|
 | 1. Research | All eight cards pass their check | ✅ 30 December 2026 |
 | 2. Lock decisions | You have filled in every "Your choice" | ✅ 30 December 2026 |
-| 3. Plan the build | The rules in section 3 are final and you approve the cards | ⏸ Waiting for you |
-| 4. Clean and build | The seven parts run one after another | ⬜ |
-| 5. Test | The final test is opened once and the results are saved | ⬜ |
+| 3. Plan the build | The rules in section 3 are final and you approve the cards | ✅ 30 December 2026 |
+| 4. Clean and build | The seven parts run one after another | ✅ 30 December 2026 |
+| 5. Test | The final test is opened once and the results are saved | 🔄 |
 | 6. Write | Parts A to E are in the notebook, and it runs from top to bottom | ⬜ |
 | 7. Score, fix and hand in | Scored on both rubrics, fixed and submitted | ⬜ |
 
