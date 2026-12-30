@@ -55,7 +55,7 @@ The steps and the full check of each task are in its card.
 | 1 | Set up the branch, rules, package list and plan | Files are there, the git hooks work, `dev-v2` is unchanged | ✅ |
 | 2 | Answer section 2 | Every row has a choice | ✅ |
 | [R1](tasks/R1.md) | Research: grouping logins with k-means. Use `/ego-browser` | Every source opened, then compared again with the note | ✅ |
-| [R2](tasks/R2.md) | Research: signs of thief networks and tools. Use `/ego-browser` | Same as R1 | ⬜ |
+| [R2](tasks/R2.md) | Research: signs of thief networks and tools. Use `/ego-browser` | Same as R1 | ✅ |
 | [R3](tasks/R3.md) | Research: checking patterns fairly. Use `/ego-browser` | Same as R1 | ⬜ |
 | | **Stop:** show the owner what the research suggests. They decide if section 2 or 3 changes | Their answer is in the plan | ⏸ |
 | [3](tasks/3.md) | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
