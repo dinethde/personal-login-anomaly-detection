@@ -36,3 +36,5 @@ If one of them fails, the owner decides what is handed in.
 
 ## Locked a second time, on the same day
 The first run of the final test stopped with an error before it showed or saved any result: December and January hold no marked theft, and the code could not score an empty table. The repair skips an empty table (two lines in `sections/08_practice.py`). No setting and no rule changed. The rehearsal was then repeated on a month with its thefts taken out.
+
+A second run stopped as well, again before any result was shown or saved. The clues of the slow thief had a fault: his own earlier logins were taken out of everybody's daily counts, although they were never in them. Now they are not taken out, a small example checks it, and the code stops if a clue is not a number. The practice results stayed the same, because they hold no slow thieves. The rehearsal then ran on September, October and November with all three seeds, without looking at the hidden thieves. No setting and no rule changed.

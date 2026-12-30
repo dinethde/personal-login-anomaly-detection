@@ -135,9 +135,14 @@ def thief_clues(thieves, data, clues_for=clues_for):
         return clues_for(thieves, data)
     # Each slow thief gets a copy of his victim's history, so that two thieves never meet in one account
     copies = thieves[["user", "thief"]].drop_duplicates().merge(data["logins"][["user", "time", "ip", *VALUES]], on="user")
-    both = pd.concat([copies, thieves], ignore_index=True)
+    both = pd.concat([copies.assign(simulated=False), thieves.assign(simulated=True)], ignore_index=True)
     return clues_for(thieves.assign(user=thieves["thief"]), data | {"logins": both.assign(user=both["thief"])})
 
+
+with_thief = pd.concat([toy_history.assign(simulated=False), toy_events.iloc[[0]].assign(country="NO", simulated=True)])
+toy = build_clues(toy_events.iloc[[0]].assign(country="NO", time=pd.Timestamp("2020-03-03 09:00")), with_thief, toy_daily, m=2, usual_rate=0.2)
+check("thieves", "a thief's own earlier login counts as his past, but is not taken out of everybody's: 1 and 18/22", [1.0, 18 / 22],
+      [toy["earlier_logins"].iloc[0], np.exp(-toy["rare_country"].iloc[0])])
 
 # %% [markdown]
 # ## What do they look like?
@@ -159,6 +164,7 @@ for kind, thieves in (examples | hidden_examples).items():
     if "thief" in thieves:
         thieves = thieves.groupby("thief").head(1)
     clues = thief_clues(thieves, data)
+    assert np.isfinite(clues[CLUES]).all(axis=None)
     looks[f"{kind} (simulated)"] = {
         "thieves": len(thieves), **{f"victims with {name} earlier": int(n) for name, n in
                                     experience_group(clues["earlier_logins"]).value_counts().reindex(list(FEW_AND_MANY), fill_value=0).items()},

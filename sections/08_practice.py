@@ -75,6 +75,7 @@ def test_period(data, start, end, kinds, seeds):
             clues, old = [data[name].loc[events.index] if in_file else None for name in ("clues", "old_clues")]
             if not in_file:
                 clues, old = thief_clues(events, data, clues_for), thief_clues(events, data, old_clues_for)
+            assert np.isfinite(clues[CLUES]).all(axis=None) and np.isfinite(old).all(axis=None)
             groups = pd.DataFrame({"experience": experience_group(clues["earlier_logins"]).to_numpy(),
                                    "country": events["country"].to_numpy(), "device": events["device"].to_numpy(),
                                    "login": events.index if kind == "marked thefts" else -1})  # to compare two methods theft by theft

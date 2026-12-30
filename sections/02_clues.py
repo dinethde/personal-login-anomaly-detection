@@ -46,6 +46,8 @@ def share_of_others(events, history, daily, column):
     asked = today[["time", "value", "row"]].sort_values("time", kind="stable")
     found = pd.merge_asof(asked, counts[["time", "value", "so_far"]], on="time", by="value", allow_exact_matches=False)
     found = pd.merge_asof(found, all_values, on="time", allow_exact_matches=False).set_index("row").sort_index().fillna(0)
+    if "simulated" in history:  # logins of a simulated thief are not in the daily counts, so they cannot be taken out of them
+        history = history[~history["simulated"]]
     with_value = found["so_far"].to_numpy() - count_before(today, history, column)
     total = found["all_so_far"].to_numpy() - count_before(today, history)
     # One pretend login with the value and one without it, so that the share is never exactly 0 or 1
