@@ -1,7 +1,7 @@
 # Plan: find the patterns
 
 **Question:** which clues, together, separate thefts from honest logins?
-**Status:** set up and decided. Building starts only when the owner says "start".
+**Status:** set up and decided. The research starts when the owner says "start". Building starts after the research, with the owner's yes.
 
 Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs fixing · ⏸ waiting for the owner
 
@@ -11,6 +11,7 @@ Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs
 - **k-means** finds the groups. **Isolation Forest** is the second check, because rare thefts can hide inside a large group.
 - No autoencoder in this study.
 - The study has its own branch.
+- A short research step comes first. It uses the `/ego-browser` skill.
 
 ## 2. Decisions of the owner
 
@@ -53,6 +54,10 @@ The steps and the full check of each task are in its card.
 | --- | --- | --- | --- |
 | 1 | Set up the branch, rules, package list and plan | Files are there, the git hooks work, `dev-v2` is unchanged | ✅ |
 | 2 | Answer section 2 | Every row has a choice | ✅ |
+| [R1](tasks/R1.md) | Research: grouping logins with k-means. Use `/ego-browser` | Every source opened, then compared again with the note | ⬜ |
+| [R2](tasks/R2.md) | Research: signs of thief networks and tools. Use `/ego-browser` | Same as R1 | ⬜ |
+| [R3](tasks/R3.md) | Research: checking patterns fairly. Use `/ego-browser` | Same as R1 | ⬜ |
+| | **Stop:** show the owner what the research suggests. They decide if section 2 or 3 changes | Their answer is in the plan | ⏸ |
 | [3](tasks/3.md) | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
 | [4](tasks/4.md) | Build the clues from earlier logins only | Tiny examples with known answers; 200 logins counted again the slow way | ⬜ |
 | [5](tasks/5.md) | Group networks, then people, then logins | Same seed gives the same groups; other seeds give similar ones; the marks are not among the inputs | ⬜ |

@@ -20,8 +20,9 @@ If not, make it simpler, or explain it better.
 
 # How we work
 - **The owner decides.** Explain the choices in short, plain words, recommend one, and wait for the answer.
-- `.claude/PLAN.md` is the plan of this branch. Each task has a card in `.claude/tasks/`. **Nothing is built before the owner says "start".**
+- `.claude/PLAN.md` is the plan of this branch. Each task has a card in `.claude/tasks/`. **Nothing is built before the research (R1 to R3) is done and the owner says yes.**
 - A card becomes ✅ only after every step under "How to check" was done and its result, with the date, is written in the card.
+- Web research uses the `/ego-browser` skill, as in `.claude/rules/research.md`.
 - One agent does all the work. Ask before installing anything.
 - The raw file is `../archive/rba-dataset.csv` (9 GB, read only). This repo is public: no full dataset, papers or private details.
 - Add to `docs/llm-use-log.md` as you work.

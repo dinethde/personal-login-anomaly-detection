@@ -1,6 +1,6 @@
 ---
 name: run-plan
-description: Works through the task cards of the pattern search, 3 to 9, in order. Only the owner starts it.
+description: Works through the task cards of the pattern search in order, R1 to R3 and then 3 to 9. Only the owner starts it.
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,10 @@ disable-model-invocation: true
 2. Do every step under "How to check". Write what happened, with the date, in "Result of the check".
 3. All passed: set ✅ in both places and commit. If one failed: set ❌, fix the cause, and check again. After three failed tries, stop and tell the owner.
 4. Tell the owner in one or two plain lines what is done and what they can look at.
+
+## Research cards, R1 to R3
+Use the `/ego-browser` skill for every search, as in `.claude/rules/research.md`.
+After R3, stop: give the owner a short summary and the changes it suggests, and wait for their answer. Write it in the plan. Only then start card 3.
 
 ## Waiting
 For a running job or an answer: `echo wait > .claude/state/run`, then end the turn. It allows one stop.
