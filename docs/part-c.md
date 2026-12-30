@@ -42,10 +42,10 @@ The values are **artificial**. The authors rebuilt them from 31.3 million real l
 
 The full file has 31,269,264 rows. The notebook carries a sample as text inside its first code cell, so no download is needed. The months used for building and practice alone hold **362,530 rows, far more than the 1,000 data points required**. The sample has two tables:
 
-- **Logins.** All successful logins of 100,000 people, drawn at random with the same chance for everybody. I sampled people and not rows, because a history with holes would make normal logins look new. All other accounts marked as stolen were added, but only to count how many thefts are caught. Random failed logins from known attack addresses were added as raw material for simulated thieves.
+- **Logins.** All successful logins of 100,000 people, drawn at random with the same chance for everybody. 83,865 of them logged in before December, and the others came later. I sampled people and not rows, because a history with holes would make normal logins look new. All other accounts marked as stolen were added, but only to count how many thefts are caught. Random failed logins from known attack addresses were added as raw material for simulated thieves.
 - **Daily counts.** From the whole file: how many successful logins each country, network, browser, system and device had on each day. So "how rare is this?" is measured on everybody, not only on the sample.
 
-The whole file marks only **141 logins as thefts**. The paper counts 87 (p. 7), and I found no explanation for the difference.
+The whole file marks only **141 logins as thefts**. The paper counts 87 (p. 7), and I found no explanation for the difference. One of the 141 was a failed login, so 140 can be used.
 
 ### Preprocessing
 
@@ -156,7 +156,7 @@ Here $x$ is a clue on one scale, $w$ its weight, and $b$ a fixed number. Trainin
 
 ### Joining the three
 
-The three scores mean different things. So each is turned into one shared scale: which share of honest logins of the limit month had a lower score? Then the **highest** of the three counts, and one line lets at most 1% of all honest logins of that month above it. An average would let two specialists who see nothing cancel the one who does.
+The three scores mean different things. So each is turned into one shared scale: which share of honest logins of the limit month had a lower score? So 0.99 means: stranger than 99 of 100 honest logins. Then the **highest** of the three counts, and one line lets at most 1% of all honest logins of that month above it. An average would let two specialists who see nothing cancel the one who does.
 
 Output for each login: three scores, a decision, and a reason in words. Section 7 shows this for a marked theft (stopped, "earlier thefts on this network"), a simulated copycat that only regression stops ("an unusual network for this person, a new address") and an honest login (allowed).
 

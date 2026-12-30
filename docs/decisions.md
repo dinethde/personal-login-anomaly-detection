@@ -68,3 +68,8 @@ Idea 2 passes all four conditions on September to November. Idea 1 misses one ma
 **Handed in:** the model that meets the four conditions against version 2. If both do, the improved one if it is better by the five conditions, otherwise the first. If neither does, the owner decides.
 
 **What was already seen:** version 2 used February once, with other simulated thieves. For version 3 only rows were counted. The code was rehearsed on November; the results for the hidden thieves were not looked at.
+
+## Result of February, 30 December 2026
+Opened once, at 19:17 to 19:23, right after the commit with the rule. The first version meets all four conditions against version 2. The improved version misses condition 3 against version 2, and conditions 3 and 5 against the first version. So **the first version is handed in**, as the rule says. No setting changed afterwards. The tables are `outputs/10_february.csv` and `outputs/10_rule.csv`.
+
+Checks added after February, which change no choice: the contest of section 6 with two more seeds, and k-means on all ten clues.

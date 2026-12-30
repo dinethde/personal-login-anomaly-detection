@@ -27,7 +27,7 @@ Country names in this data are random labels. The rows show what happens to **sm
 
 **Small countries carry the burden.** One in five honest logins from the smallest countries is stopped, about 30 times the rate of Norway. They are 2.5% of the honest logins but, by my calculation, almost half of all false alarms. The reason is in the design. The far-away specialist asks "is this rare for everybody?" and never "is it normal for this person?". So somebody who always logs in from a small country looks far away every time.
 
-The two later ideas (Part D) lowered this. In February 2021 the final system stopped 11.39% to 11.54% of honest logins in small countries (here: each country with under 1% of all honest logins). The best idea for them still stopped 9.47%. So the problem is smaller there, but not solved.
+Counted in another way, with every country under 1% of the honest logins of the learning months as "small", the system stopped 16.61% to 16.67% of their honest logins in the final test, and 11.39% to 11.54% in February 2021. Without the far-away specialist it would have been 9.04% in the final test. The best of my two later ideas for these people (Part D) still stopped 9.47% in February. So the problem is not solved.
 
 **Protection is not equal either.** Four of the five simulated kinds only visit people who usually log in from Norway. So I cannot say how well people elsewhere are protected against them.
 
@@ -80,7 +80,7 @@ A person must be able to say "this was me". The reason in words helps: "an unusu
 |---|---|---|
 | Train the final system, with simulated thieves and line | about 4 s | about 40 J |
 | Judge 10,000 logins, from row to decision | about 1.1 s | about 11 J |
-| The whole notebook, one run | about 430 s | about 4,300 J |
+| The whole notebook, one run | about 450 s | about 4,500 J |
 
 I assumed 10 watts for one busy core, so only the rough size means anything. Times change a little with every run and more with another computer.
 
@@ -98,7 +98,7 @@ The raw file is about 9 GB. The sample for all periods is 9.4 MB, about 960 time
 
 **My suggestions:**
 
-- **Keep counts, not logins.** The clues need how often a person used each value, not each login. That saves storage and protects privacy.
+- **Keep counts, not logins.** The clues need how often a person used each value, not each login. That saves storage and protects privacy. Even the packed logins are small: 5.4 MB for ten months of about 84,000 people, so roughly 65 MB for a million people (my calculation).
 - **Delete old history.** This saves space, but the system needs some history, so the right length must be tested.
 - **Retrain only when needed,** for example when false alarms move away from 1%.
 - **Count the second proofs too.** At 1.07%, a million honest logins mean about 10,700 extra questions, each with a message and somebody's time.

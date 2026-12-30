@@ -6,7 +6,7 @@
 
 [TO FILL: student number and full name]
 
-This notebook holds the whole submission: the report (Parts A to E), the code and the data. It needs no other file and no internet. It runs from top to bottom in about eight minutes. The packages are numpy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0 and matplotlib 3.11.2, on Python 3.14.
+This notebook holds the whole submission: the report (Parts A to E), the code and the data. It runs without any other file and without internet. It runs from top to bottom in about eight minutes. The packages are numpy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0 and matplotlib 3.11.2, on Python 3.14.
 
 | Part | What it holds |
 |---|---|

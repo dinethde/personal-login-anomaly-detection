@@ -6,13 +6,13 @@ I tested two things: does the code do what I say, and does the idea work?
 
 ### Does the code do what I say?
 
-- **24 small examples with a known answer.** Most were worked out by hand from the rule. A few were counted a second time by other code, such as one regression score added up clue by clue. Section 8 lists them all, expected beside actual. All 24 pass. Table D1 shows eight.
+- **25 small examples with a known answer,** 24 in section 8 and one in section 10. Most were worked out by hand from the rule. A few were counted a second time by other code, such as one regression score added up clue by clue. All 25 pass. Table D1 shows eight.
 - **A slow recount.** The clues of 200 random logins were worked out again in the slowest, simplest way. All matched.
 - **No looking ahead.** All logins from June on were changed. No clue before June changed.
 - **Locked months.** The code refuses to read a file that is still closed.
 - **A second count of the raw file.** The numbers of logins and thefts per month were counted again with other code, outside the notebook. They were equal.
 
-*Table D1. Eight of the 24 tests.*
+*Table D1. Eight of the 25 tests.*
 
 | Part | What is tested | Expected | Actual | Result |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ The tests did not find everything. The final test stopped twice with an error be
 - **Two tests with two names.** *Practice months*, September to November 2020: 38 marked thefts and simulated thieves. *Final test*, December 2020 and January 2021: these hold no marked theft, so only honest logins and simulated thieves.
 - **Three repeats** (seeds), with new simulated thieves and newly trained models. A range such as "80.5% to 81.3%" covers the three.
 - **Rivals:** the four methods of my earlier version 2, on the same terms, and each specialist alone.
-- **A rule for winning, fixed before the final test.**
+- **A rule for winning, fixed before the final test.** It was saved in the project's public repository (`docs/decisions.md`, commit `f7357c9`, 30 December 2026), before the months were opened. Table D2 quotes it.
 
 **What I had already seen.** Results on the marked thefts were known from my earlier versions when I planned this one. The practice months also helped to choose the methods. So the marked thefts show how well the system fits known thefts, not how well it will do on new ones.
 
@@ -94,7 +94,8 @@ Version 2's network score is one clue alone: how surprising is this network for 
 - **It is not proven better.** Seven thefts were caught only by the new system and one only by version 2's network score. A fair coin gives a split at least that uneven in about 7% of cases, so luck cannot be ruled out.
 - **The thefts are not independent.** The 38 come from only 19 networks, and 22 of them from one country label.
 - **One specialist does most of the work.** The risky network alone catches 34. Thieves in this file come back to the same networks. We do not know how the company found its thefts. If it looked at networks too, this clue partly repeats its own search.
-- **Waiting costs catches.** I assume that a theft is confirmed after 7 days. At a 1% line, this specialist alone caught 35 of 38 in the contest of section 5. With 30 days it was 31.
+- **The waiting time is a guess.** I assume that a theft is confirmed after 7 days. At a 1% line, this specialist alone caught 35 of 38 in the contest of section 5, and 31 with 30 days. But from March to August, at 0.3%, 30 days did better: 58 against 52 of 80. So the effect is mixed.
+- **Its knowledge was old in the last tests.** No theft is marked after November, so it learned nothing new for December to February.
 
 ### New and known people
 
@@ -141,17 +142,19 @@ Then the settings and a new rule were locked, and **February 2021** was opened, 
 
 **The improvement did not hold.** Idea 2 failed two of its five conditions. On average over the five kinds it was not better with every seed (0.3 points worse with the weakest), and it caught 9.6 points fewer home-network thieves. My reading: a careful thief worries only one specialist. When warnings are added up, one voice counts for less.
 
-**The first version stays.** In February it met all four conditions against version 2's best method: 0.71% to 0.72% of honest logins stopped, and at least 9.2 points more hidden thieves. This does not wipe out the missed condition of the final test. Together, the two tests say that its false alarms move between about 0.7% and 1.1% from month to month.
+**The first version stays.** In February it met all four conditions against version 2's best method: 0.71% to 0.72% of honest logins stopped, and at least 9.2 points more hidden thieves. Only three of the four were tested anew, because the marked thefts are those of the practice months. This does not wipe out the missed condition of the final test. Together, the two tests say that its false alarms move between about 0.7% and 1.1% from month to month.
 
-Idea 1 looks good for hidden thieves in February, but it also stopped far more honest logins. It had lost before, and I do not choose again after seeing the result. It is worth testing on new data.
+Idea 1 looks good for hidden thieves in February, but it also stopped far more honest logins. It had lost before, by one marked theft, which may be luck. But I do not choose again after seeing the result. It is worth testing on new data.
 
 **What I learnt:** the practice months could not show this fault, because I had kept the hidden thieves out of them. That is what hidden thieves are for.
 
 ## What the results mean
 
+**Do three specialists find more than one score?** For the marked thefts, yes: 37 of 38, against 34 for the best specialist alone and 31 for version 2's best score. But these thefts were known before. For the simulated thieves it is not shown. Regression alone caught more on four of five kinds in the final test, but it also stopped more honest logins. And without marked thefts from later months, I cannot say which would do better on real ones.
+
 **Different thieves need different clues.** Without the risky network, marked thefts fall from 37 to 28. Without the careful specialist, simulated far-away thieves fall from about 71% to about 23%. So each of these two adds something.
 
-**The far-away specialist costs more than it brings.** Without it, the practice months lose one marked theft, but simulated same-country thieves rise from about 24% to about 36%. In the final test, honest logins stopped fall to 0.98% to 0.99%, and more hidden thieves are caught. Only far-away thieves are caught less often: about 73% instead of 81%. One reason is the shared 1%: each specialist uses up a part of the false alarms.
+**The far-away specialist costs more than it brings.** Without it, the practice months lose one marked theft, but simulated same-country thieves rise from about 24% to about 36%. In the final test, honest logins stopped fall to 0.98% to 0.99%, and more hidden thieves are caught. Only far-away thieves are caught less often: about 73% instead of 81%. Without it, the system would even have met all four conditions of the final test. I saw this only afterwards, so I report it and do not change the system. One reason is the shared 1%: each specialist uses up a part of the false alarms.
 
 **One network explains much of that rise.** Network 207674 in Norway had one theft in about 28,000 logins. All its logins get the same network score, so they fall above or below the line as a block. The simulated same-country thieves and copycats come from only 12 to 15 networks a month. So one block moves the result a lot, and the true uncertainty is larger than the narrow ranges in my tables.
 
@@ -165,7 +168,7 @@ Idea 1 looks good for hidden thieves in February, but it also stopped far more h
 
 ## Insights for login security
 
-1. **Remember where confirmed thefts came from.** This one count found most of the marked thefts and needs no trained model. A service must decide how fast it confirms thefts, because a slower answer catches less.
+1. **Remember where confirmed thefts came from.** This one count found most of the marked thefts and needs no trained model. A service must also decide how fast it confirms thefts. My data gives no clear answer on what a slower one costs.
 2. **Set the line for everybody, and watch it every month.** A line drawn on November gave 1.07% in December and January. A line drawn on January gave about 0.72% in February. A service should measure this and move the line.
 3. **Ask, do not block.** A made-up example: if 1 login in 10,000 were a copycat, a million logins would hold 100 of them. The system would catch about 30 and stop about 10,700 honest logins. So about 1 alarm in 360 would be a thief.
 4. **Do not trust a new network at once.** The slow thief gets in because one accepted login makes his network familiar. A new network could count as familiar only after a passed second proof. Waiting a week was tried on the practice months, and it did not help.
@@ -180,11 +183,15 @@ Idea 1 looks good for hidden thieves in February, but it also stopped far more h
 
 ## Limitations
 
-- **Artificial data from one Norwegian service.** Other services may differ.
-- **Version 2's regression and tree** learned only from people with 10 or more logins, as in version 2, but were judged on everybody. That makes them look weaker.
-- **One training run** decided between regression and boosting. The gap is small enough to be luck.
+The first two could change the conclusion.
+
 - **Few marked thefts, all seen before.** No new real theft was available, so I cannot say how the system does on new ones.
-- **My own simulated thieves.** They show which tricks the clues can see. They do not show how often real thieves use them.
+- **My own simulated thieves.** They show which tricks the clues can see. They do not show how often real thieves use them. For the far-away kind each network has the same chance. That favours rare networks, which are easy to see, so about 80% caught may be too high.
+- **Artificial data from one Norwegian service.** Other services may differ.
+- **Regression has a known fault:** a rarer new country lowers its score a little (Part C). I found it late and did not repair it.
+- **One training run** decided between regression and boosting. In two later runs the rule gave the same winner, but boosting once caught more simulated thieves (Part B).
+- **Boosting may not have shown its best.** The largest setting I tried was also the best one, so a larger one might do better.
+- **Version 2's regression and tree** learned only from people with 10 or more logins, as in version 2, but were judged on everybody. That makes them look weaker.
 - **Seven days until a theft is confirmed** is a guess. The data does not say.
 - **Choices made on the practice months** make those results look a little too good. Table D7 shows how a gain there can disappear.
 - **The same people** appear in learning and test months, with later logins.

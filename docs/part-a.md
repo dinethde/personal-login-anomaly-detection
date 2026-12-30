@@ -23,7 +23,7 @@ An autoencoder, a neural network that learns to copy normal cases, looks better 
 **Gradient boosting** builds many small trees, each repairing the mistakes of the earlier ones. The evidence for it is mixed:
 
 - On real takeovers at a car marketplace, its F1 was 0.75 and later 0.70. A linear model, a close relative of logistic regression, had 0.77 and later 0.83 (Kawase et al., 2019, p. 7).
-- On 492 real card frauds, one kind of boosting ranked payments slightly better than regression: 0.766 against 0.736, where 1 is perfect (Hashemi et al., 2023, pp. 3, 8).
+- On 492 real card frauds, one kind of boosting ranked payments slightly better than regression: an AUC-PR of 0.766 against 0.736, where 1 is perfect (Hashemi et al., 2023, pp. 3, 8).
 
 The two do not settle the question. Kawase et al. compare the models at different alarm levels, and Hashemi et al. (2023, p. 7) mix the dates at random.
 
@@ -68,6 +68,7 @@ I used Claude Code, an AI assistant made by Anthropic that runs Claude models, f
 | Design | Listed options, their weak points and a recommendation | Chose several specialists, one for each kind of thief, and made the ten main decisions |
 | Code | Wrote all code and tests, and ran them | Approved the plan and the task cards |
 | Final test | Wrote down the rule for winning before the test, and ran the test | Decided to hand in this version although one condition was missed |
+| Improvement | Reviewed the model, built two ideas and tested them on February | Approved in advance that the two best ideas are tried, and that February is opened once |
 | Report | Wrote the first draft of Parts A to E, drew the diagram, and compared numbers and sources with the saved results and notes | [STUDENT TO CONFIRM: what I changed and checked myself] |
 
 Two earlier versions of this project were made with the same help. An LLM can be wrong. So the code was tested with examples worked out by hand and with slow recounts (Part D). The full log is in the project's repository.
