@@ -16,6 +16,7 @@
 from sklearn.tree import DecisionTreeClassifier
 
 SEEDS = [1, 2, 3]
+WORST_NETWORK = worst["honest_logins_stopped"].idxmax()  # section 5: most false alarms. Used in section 10
 THEFT_COUNTRY = logins.loc[logins["theft"] & (logins["time"] < PRACTICE_START), "country"].mode()[0]
 OLD_CLUES = [f"{kind}_{column}" for column in VALUES for kind in ("new", "surprise", "rare")] + ["new_address"]
 
@@ -57,27 +58,37 @@ TEAMS = {"version 3": SPECIALISTS} | {f"without {name}": [other for other in SPE
     f"only {name}": [name] for name in SPECIALISTS}
 
 
-def test_period(data, start, end, kinds, seeds):
+def all_methods(data, start, seed):
+    """Every team of specialists and the methods of version 2, trained for a test that starts on this day."""
+    system = train_system(data, start, seed)
+    teams = {name: lambda clues, old, team=only(system, members): judge(team, clues, data)["alarm"] for name, members in TEAMS.items()}
+    return teams | train_rivals(data, start, seed)
+
+
+def both_clues(events, data):
+    """The clues of this version and of version 2. Logins from the file already have theirs."""
+    if "honest" in events:
+        return data["clues"].loc[events.index], data["old_clues"].loc[events.index]
+    return thief_clues(events, data, clues_for), thief_clues(events, data, old_clues_for)
+
+
+def test_period(data, start, end, kinds, seeds, methods_of=all_methods):
     """All methods on one period. One row for each method, seed, kind of login and group of people: how many, and how many with an alarm."""
     logins, found = data["logins"], []
     now = logins["time"].between(start, end, inclusive="left")
     honest = logins[now & logins["honest"] & (logins["group"] == "drawn")]
     for seed in seeds:
-        system = train_system(data, start, seed)
-        methods = {name: lambda clues, old, team=only(system, team): judge(team, clues, data)["alarm"].to_numpy() for name, team in TEAMS.items()}
-        methods |= train_rivals(data, start, seed)
+        methods = methods_of(data, start, seed)
         tested = {"honest": honest, "marked thefts": logins[now & logins["theft"]]} | {
             f"{kind} (simulated)": make_thieves(kind, honest, data, 3_000, 1_000 + seed) for kind in kinds}
         for kind, events in tested.items():
             if events.empty:  # a period without marked thefts
                 continue
-            in_file = "honest" in events  # real logins already have their clues
-            clues, old = [data[name].loc[events.index] if in_file else None for name in ("clues", "old_clues")]
-            if not in_file:
-                clues, old = thief_clues(events, data, clues_for), thief_clues(events, data, old_clues_for)
+            clues, old = both_clues(events, data)
             assert np.isfinite(clues[CLUES]).all(axis=None) and np.isfinite(old).all(axis=None)
             groups = pd.DataFrame({"experience": experience_group(clues["earlier_logins"]).to_numpy(),
                                    "country": events["country"].to_numpy(), "device": events["device"].to_numpy(),
+                                   "worst network": events["network"].to_numpy() == WORST_NETWORK,
                                    "login": events.index if kind == "marked thefts" else -1})  # to compare two methods theft by theft
             for method, alarm_of in methods.items():
                 alarm = np.asarray(alarm_of(clues, old))
@@ -86,7 +97,7 @@ def test_period(data, start, end, kinds, seeds):
                     each = rows.pop(kind).groupby(events["thief"].to_numpy())
                     rows = {f"{kind}, first login": each.first(), f"{kind}, any login": each.first().assign(alarm=each["alarm"].any())}
                 for name, table in rows.items():
-                    counted = table.groupby(["experience", "country", "device", "login"])["alarm"].agg(["sum", "size"]).reset_index()
+                    counted = table.groupby(["experience", "country", "device", "worst network", "login"])["alarm"].agg(["sum", "size"]).reset_index()
                     found.append(counted.assign(start=start, method=method, seed=seed, kind=name))
     return pd.concat(found, ignore_index=True)
 
@@ -125,7 +136,7 @@ every_run.rename(columns={"sum": "with an alarm", "size": "logins"}).to_csv(OUTP
 #
 # **Does each specialist earn its place?** The rule of the plan: a specialist is dropped only if nothing gets worse without it. Without any of the
 # three something gets worse, so all three stay. For the far-away specialist it is close: without it one marked theft less is caught, but more
-# of the simulated thieves from Norway, because the other two then get more of the shared 1%.
+# of the simulated thieves from Norway, because the other two then get more of the shared 1%, and because one network crosses the line (section 10).
 #
 # **Why do the checklist and the old tree catch nobody?** They give the same highest score to more than 1% of the honest logins of the month before.
 # No line can cut between equal scores, so at a true 1% they must stay silent. The next table shows what happens if everybody with the highest
@@ -213,11 +224,12 @@ save(pd.DataFrame.from_dict(dates, orient="index"), "08_dates")
 # *One row for each test month. Learning and the line always end before the test begins.*
 #
 # ## All small examples in one table
-# The expected answers were worked out by hand, from the rule and not from the code.
+# Most expected answers were worked out by hand from the rule. Three were counted a second time in another way: the regression score, the
+# far-away score of the marked theft, and the Wilson range.
 
 # %%
 save(pd.DataFrame(tests), "08_tests")
 print(f"{sum(test['result'] == 'pass' for test in tests)} of {len(tests)} pass")
 
 # %% [markdown]
-# *Expected beside actual for each hand-made example.*
+# *Expected beside actual for each example.*

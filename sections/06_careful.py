@@ -8,7 +8,7 @@
 # * **Gradient boosting** builds many small trees one after another. Each new tree repairs the mistakes of the ones before. It can find clues that
 #   only matter together. We tell it that a stranger value or a new address can never lower the score.
 #
-# **Training data:** honest logins of the learning months, and the same number of far-away, same-country and copycat thieves (all
+# **Training data:** honest logins of the learning months, and 8,000 thieves of each kind: far-away, same country and copycat (all
 # simulated). Honest logins are weighted, so that both sides count the same. **At a first login this specialist is silent,** because there are no
 # habits yet, so first logins are not in the training.
 
@@ -136,7 +136,8 @@ axis.set(xlabel="weight (clues on one scale)", title="Logistic regression: towar
 save(figure, "06_weights")
 
 # %% [markdown]
-# *Related clues share their weight, so one weight should not be read on its own.*
+# *Related clues share their weight, so one weight should not be read on its own. The rarity of a country has a negative weight, and this protects
+# people who always log in from a small country. But a country that is new **and** rare then scores a little lower than one that is new and common.*
 #
 # ## How long do the three techniques take?
 # Making the clues is not included, because all three need them.

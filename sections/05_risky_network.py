@@ -7,7 +7,7 @@
 # | plain share | $\frac{\text{thefts}}{\text{logins}}$ | the simplest form |
 # | fairer share | $\frac{\text{thefts} + m \cdot \text{average}}{\text{logins} + m}$ | with few logins we know little, so stay close to the average of all networks |
 #
-# * **A theft counts only 7 days later,** and a login too. This is an assumption: the file does not say when a theft was confirmed.
+# * **A theft counts only after 7 full days,** and a login too. This is an assumption: the file does not say when a theft was confirmed.
 # * **Old thefts and old logins fade** in the same way: after one half-life they count half.
 # * **A stolen account counts once** on each network, so that one long theft does not look like many.
 # * A network that nobody used before gets the average: "we do not know" is not "safe".

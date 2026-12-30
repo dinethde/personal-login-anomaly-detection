@@ -27,6 +27,10 @@ for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import sklearn
+
+print(f"numpy {np.__version__}, pandas {pd.__version__}, scikit-learn {sklearn.__version__}, matplotlib {plt.matplotlib.__version__}")
+assert tuple(int(part) for part in sklearn.__version__.split(".")[:2]) >= (1, 10), "please install scikit-learn 1.10.0 or newer"
 
 started = time.perf_counter()
 OPENED = ["until_november"]  # the lock: other months are only added here when their test begins
@@ -53,11 +57,11 @@ def save(result, name):
         plt.show()
 
 
-tests = []  # every small example worked out by hand, shown together in section 8
+tests = []  # every small example with a known answer, shown together in section 8
 
 
 def check(part, what, expected, actual):
-    """Compares an answer worked out by hand with the answer of the code."""
+    """Compares a known answer with the answer of the code."""
     is_number = np.asarray(expected).dtype.kind == "f"
     same = np.allclose(expected, actual) if is_number else expected == actual
     tests.append({"part": part, "what is tested": what, "expected": expected,

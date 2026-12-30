@@ -51,3 +51,20 @@ Both are tested beside the first version on September to November, month by mont
 4. Fewer honest logins stopped in small countries (each under 1% of the honest logins of the learning months).
 
 If both pass, the one with fewer false alarms in small countries is kept. If none passes, the first version stays. The table also shows the result without network 207674, but this does not decide.
+
+## Result of the choice
+Idea 2 passes all four conditions on September to November. Idea 1 misses one marked theft more than the first version (36 against 37 of 38), so it is out. The numbers are in `outputs/10_ideas.csv`.
+
+## Locked before February is opened
+**Settings:** everything of the first version stays. Only the joining changes: each score on the shared scale becomes a warning, -ln(1 - score + 1/n), with n the number of honest logins of the line month. The three warnings are added up. One line at 1% of all honest logins, drawn on 1 to 24 January. Learning: 1 March to 24 December. Test: 1 to 28 February 2021. Three seeds, 3,000 simulated thieves of each of the five kinds. The code is `sections/10_improved.py` at this commit.
+
+**The rule.** Both models are first judged by the four conditions of the first final test, against version 2's best method. Then the improved model is better than the first version only if all five hold:
+1. It stops at most 1.05% of honest logins, or no more than the first version, with every seed.
+2. No fewer marked thefts in the practice months (already known: 37 against 37 of 38).
+3. More simulated thieves on average over the five kinds, with every seed.
+4. Fewer honest logins stopped in small countries, on average.
+5. Neither hidden kind is caught more than 1 percentage point less often, on average.
+
+**Handed in:** the model that meets the four conditions against version 2. If both do, the improved one if it is better by the five conditions, otherwise the first. If neither does, the owner decides.
+
+**What was already seen:** version 2 used February once, with other simulated thieves. For version 3 only rows were counted. The code was rehearsed on November; the results for the hidden thieves were not looked at.

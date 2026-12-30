@@ -4,7 +4,7 @@
 # score? 0.99 then means the same for all three: stranger than 99% of honest logins.
 #
 # The final score is the **highest** of the three. There is an alarm if it is above one line, and the line lets at most 1% of all
-# honest logins through to an alarm. So the three share the 1%, and it is enough if any of them is very sure. An average would let two specialists who see
+# honest logins get an alarm. So the three share the 1%, and it is enough if any of them is very sure. An average would let two specialists who see
 # nothing cancel the one who does.
 #
 # Scale and line come from the month before the test. No login of that month was used to train a specialist.
@@ -95,15 +95,37 @@ save(pd.DataFrame.from_dict({name: result_row(lambda clues: judge(only(system, m
 # %% [markdown]
 # *Marked thefts as "x of y", simulated thieves as a share. The three together catch the most marked thefts.*
 #
+# How much is caught if more or fewer false alarms are allowed? For this chart each line is drawn on the practice months themselves.
+
+# %%
+allowed = np.linspace(0.001, 0.03, 30)
+figure, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+for name, members in teams.items():
+    final = {kind: judge(only(system, members), clues, data)["final"] for kind, clues in ({"honest": practice_honest} | practice).items()}
+    lines = [alarm_line(final["honest"], share) for share in allowed]
+    axes[0].plot(allowed, [(final["marked thefts"] > line).mean() for line in lines], label=name)
+    axes[1].plot(allowed, [np.mean([(final[kind] > line).mean() for kind in SIMULATED]) for line in lines], label=name)
+for axis, title in zip(axes, ("38 marked thefts", "simulated thieves, average of three kinds")):
+    axis.axvline(LIMIT, color="grey", linestyle=":")
+    axis.set(title=title, xlabel="honest logins stopped", ylim=(0, 1))
+    axis.xaxis.set_major_formatter(plt.matplotlib.ticker.PercentFormatter(1, decimals=1))
+axes[0].set_ylabel("share caught")
+axes[0].legend(fontsize=8)
+save(figure, "07_trade_off")
+
+# %% [markdown]
+# *Practice months. The dotted line is the limit of 1%. The best team depends on the kind of thief.*
+#
 # ## One login, from the raw row to the decision
-# A marked theft and an honest login of the practice months. The reason is given in words, so that a person at the help desk can use it.
+# A marked theft, a simulated copycat that only the careful specialist stops, and an honest login of the practice months. The reason is given in
+# words, so that a person at the help desk can use it.
 
 # %%
 WORDS = {"rare_country": "a country that few people use", "rare_network": "a network that few people use",
          "surprise_country": "an unusual country for this person", "surprise_network": "an unusual network for this person",
          "surprise_browser_name": "an unusual browser for this person", "surprise_system_name": "an unusual system for this person",
          "surprise_device": "an unusual kind of device for this person", "new_address": "a new address",
-         "new_address_settled": "a new address, although this person rarely changes it", "experience": "a long history"}
+         "new_address_settled": "a new address, although this person rarely changes it"}
 
 
 def reasons(system, clues, decision):
@@ -115,8 +137,9 @@ def reasons(system, clues, decision):
         found.append("earlier thefts on this network")
     if decision["careful"] > system["line"]:
         scale, regression = system["model"]
-        points = pd.Series((clues[CLUES].to_numpy(float) - scale.mean_) / scale.scale_ * regression.coef_[0], index=CLUES)
-        found += [WORDS[clue] for clue in points.nlargest(2).index]
+        stranger = pd.Series((clues[CLUES].to_numpy(float) - scale.mean_) / scale.scale_, index=CLUES)
+        points = (stranger * regression.coef_[0])[stranger > 0].drop("experience", errors="ignore")  # only name what is really unusual
+        found += [WORDS[clue] for clue in points[points > 0].nlargest(2).index]
     return ", ".join(found) or "nothing special"
 
 
@@ -131,7 +154,12 @@ def follow(system, one_row, data):
 
 shown_theft = practice_thefts[practice_thefts["earlier_logins"] > 0].head(1)
 shown_honest = practice_logins[(practice_logins["earlier_logins"] > 0) & ~practice_alarm].head(1)
-save(pd.DataFrame({"a marked theft": follow(system, shown_theft, data), "an honest login": follow(system, shown_honest, data)}), "07_one_login")
+copycats = make_thieves("copycat", practice_logins, data, 5_000, SEED + 1)  # the same thieves as in `practice`
+judged = judge(system, practice["copycat (simulated)"], data)
+only_careful = (judged["careful"] > system["line"]) & (judged[["far-away", "risky network"]] <= system["line"]).all(axis=1)
+shown_copycat = copycats.assign(browser=copycats["browser_name"], system=copycats["system_name"])[only_careful].head(1)
+save(pd.DataFrame({"a marked theft": follow(system, shown_theft, data), "a copycat (simulated)": follow(system, shown_copycat, data),
+                   "an honest login": follow(system, shown_honest, data)}), "07_one_login")
 
 # %% [markdown]
 # *The last three scores are shares of honest logins with a lower score. An alarm needs a final score above the line.*
