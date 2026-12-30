@@ -25,15 +25,15 @@ A **false alarm** asks an honest person for a second proof. The system aims at 1
 
 Country names in this data are random labels. The rows show what happens to **small groups**, not to real countries.
 
-**Small countries carry the burden.** One in five honest logins from the smallest countries is stopped, about 30 times the rate of Norway. They are 2.5% of the honest logins but, by my calculation, almost half of all false alarms. The reason is in the design: two of the three specialists treat a rare country as suspicious. In the practice months the country with the most marked thefts had 7.41% of its honest logins stopped.
+**Small countries carry the burden.** One in five honest logins from the smallest countries is stopped, about 30 times the rate of Norway. They are 2.5% of the honest logins but, by my calculation, almost half of all false alarms. The reason is in the design. The far-away specialist asks "is this rare for everybody?" and never "is it normal for this person?". So somebody who always logs in from a small country looks far away every time.
 
 **Protection is not equal either.** Four of the five simulated kinds only visit people who usually log in from Norway. So I cannot say how well people elsewhere are protected against them.
 
-**New people are treated fairly here.** At a first login 0.77% are stopped, with 1 to 9 earlier logins about 1.0%, and with 10 or more about 1.3%. My earlier version stopped 2.77% of first logins with its best single clue.
+**New people do not get more false alarms.** At a first login 0.77% are stopped, with 1 to 9 earlier logins about 1.0%, and with 10 or more about 1.3%. My earlier version stopped 2.77% of first logins with its best single clue. But new people are **less protected**: at a first login 41.1% to 46.6% of simulated far-away thieves are caught, and with 10 or more earlier logins 99.2% to 99.8%.
 
 **Device types are close to each other.**
 
-Could each group get its own line? Corbett-Davies et al. (2017, pp. 4, 6) show, for decisions in court, that equal false alarm rates are possible, but that fewer of the truly risky cases are then caught. So this is a choice between two values, not a calculation. My suggestion is a line per country group, with the lost catches shown openly. I have not built it.
+Could each group get its own line? Corbett-Davies et al. (2017, pp. 4, 6) show, for decisions in court, that equal false alarm rates are possible, but that fewer of the truly risky cases are then caught. Here that would mean: fewer alarms for people in small countries, and more thieves who get in. So this is a choice between two values, not a calculation. My suggestion is a line per country group, with the lost catches shown openly. I have not built it.
 
 **The data has no age, gender or disability, so I cannot say whether the system is fair to those groups.**
 

@@ -46,7 +46,7 @@ I compare the three techniques named in Part A: k-means, logistic regression and
 
 **Weaknesses and disadvantages.** It needs examples of thieves as well. It has more settings, such as the size and the number of trees. A score from many trees, 200 in my model, is hard to explain to a person who was stopped. A flexible model can also learn details that do not last.
 
-**How it did here.** On the learning months, with people kept aside, boosting was far ahead: it caught 57.6% of the simulated thieves on average, against 38.2% for regression. In the later practice months the lead was gone: 41.9% against 44.6%. It also caught fewer marked thefts, 18 of 38 against 23. My reading is that it had partly learned the earlier months.
+**How it did here.** On the learning months, with people kept aside, boosting was far ahead: it caught 57.6% of the simulated thieves on average, against 38.2% for regression. In the later practice months the lead was gone: 41.9% against 44.6%. It also caught fewer marked thefts, 18 of 38 against 23. My reading is that it had partly learned the earlier months and the few networks of my simulated thieves.
 
 ## Comparison
 
@@ -65,7 +65,7 @@ I compare the three techniques named in Part A: k-means, logistic regression and
 | **Can it explain an alarm?** | Partly: how far, and from which group | Yes: points for each clue | Hardly: many trees share the decision |
 | **Marked thefts caught at 1%, practice months** | 5 of 38 | 23 of 38 | 18 of 38 |
 
-The times are the middle of three runs on one processor core (section 6). Making the clues is not included. K-means had another job and only two clues, so its last row should not be compared directly with the other two. Regression and boosting had the same clues, the same training logins and four settings each.
+The times are the middle of three runs on one processor core (section 6). Making the clues is not included. K-means had another job and only two clues, so its last row should not be compared directly with the other two. I did not try it on all ten clues. Regression and boosting had the same clues, the same training logins and four settings each.
 
 ## Choice for Part C
 

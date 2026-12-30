@@ -129,7 +129,7 @@ Each takes the place of a real login: same person, same moment. So the hour and 
 
 The rule for each contest was fixed before looking at its result.
 
-*Table C7. The three contests. "Practice months" are September to November 2020, at 1% of honest logins stopped.*
+*Table C7. The three contests. Specialists 1 and 3: September to November 2020, at 1% of honest logins stopped. Specialist 2: March to August, at 0.3%.*
 
 | Specialist | Question | Competitors | Result | Kept |
 |---|---|---|---|---|
@@ -150,7 +150,8 @@ Here $x$ is a clue on one scale, $w$ its weight, and $b$ a fixed number. Trainin
 - **Training data:** 77,200 honest logins and 24,000 simulated thieves, 8,000 of each training kind. Honest logins are weighted, so that both sides count the same.
 - **Setting:** $\alpha$ = 1000, 100, 10 and 1 were tried on people kept aside, who never train a model. 100 was best (38.2% of simulated thieves on average), but 10 and 1 were within half a point. So the exact value hardly matters.
 - **Silent at a first login,** because there are no habits yet.
-- **Boosting looked better first.** On the people kept aside, in the learning months, it led by 57.6% to 38.2%. In the later practice months it lost. So it had probably learned details of those months that did not last. This is why the choice was made on later months.
+- **Boosting looked better first.** On the people kept aside, in the learning months, it led by 57.6% to 38.2%. In the later practice months it lost. So it had probably learned details of those months that did not last. Another likely reason: the simulated thieves of those months, for training and for choosing, use the same few networks. This is why the final choice was made on later months.
+- **What the weights say.** An unusual country, an unusual network and a new address push towards "thief". The weight of a *rare* country is negative (-1.73). This helps people who always log in from a small country. But when a country is new for the person, its surprise and its rarity rise together. By my calculation, one more point of rarity then adds about 0.70 and takes away about 0.87. So a rarer new country even lowers the score a little. That is a weakness of adding clues up. The far-away specialist covers part of it.
 
 ### Joining the three
 
