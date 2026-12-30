@@ -4,7 +4,7 @@ Spotting account takeover from logins that look strange. University coursework, 
 
 **Status:** planned, nothing is built yet. The plan is in [.claude/PLAN.md](.claude/PLAN.md).
 
-**The idea:** thieves differ, so one model is not enough. Three specialists each look for one kind of thief, and a small final model joins their scores.
+**The idea:** thieves differ, so one model is not enough. Three specialists each look for one kind of thief, and there is an alarm if any of them is very sure.
 
 | Path | What it is |
 |---|---|

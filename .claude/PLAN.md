@@ -1,10 +1,10 @@
 # CW1 version 3: the plan
 
 **Goal:** catch three kinds of thief, also when the victim is a new user, while at most 1% of honest logins are stopped.
-**The idea:** thieves differ, so one model is not enough. Three specialists each do one job, and a small final model joins their scores.
+**The idea:** thieves differ, so one model is not enough. Three specialists each do one job, and there is an alarm if any of them is very sure.
 **Due:** 6 January 2027, 1:00pm IST. **Backup:** version 2, on `dev-v2`, is finished and can be handed in as it is.
 
-One login → clues → three specialists → final model → one risk score → allow, or ask for a second proof
+One login → clues → three specialists → the highest of their scores → allow, or ask for a second proof
 
 **One rule:** a step starts only when the step before it is finished and you say go.
 
@@ -63,11 +63,11 @@ Each card has one question. No building and no training. Everything useful is st
 |---|---|---|---|
 | 1 | Is version 3 for the 6 January hand-in, or for later? | Yes, but build the smallest version first (end of section 3). Code stops on the evening of 2 January. If it does not run by then, hand in version 2 | |
 | 2 | Which data? | The Norway logins, all people, February 2020 to February 2021. No second dataset: we found none that fits | |
-| 3 | Far-away thief: which techniques compete? | A ranked rule, "rare country and rare network", is the one to beat. K-means and an autoencoder challenge it with the same clues | |
+| 3 | Far-away thief: which techniques compete? | A ranked rule, "rare country and rare network", is the one to beat. K-means and an autoencoder challenge it with the same clues | **K-means, compared with the simple rule. No autoencoder** (30 Dec) |
 | 4 | Risky network: which counts compete? | The plain share of earlier thefts, and one pulled towards the average for small networks. Both wait 7 days, and old thefts fade | |
-| 5 | Careful thief: which techniques compete? | Logistic regression, one tree, many trees (gradient boosting), and a simple rule. At a tie the simpler one wins | |
-| 6 | How are the scores joined? | "Alarm if any specialist is very sure", with the 1% divided among them, compared with a sum of the high scores and a small logistic regression. The best single specialist is always shown | |
-| 7 | How are new users scored? | Rely on what is normal for everyone, and more on the person with each login. The third specialist is silent at a first login. The 1% counts all honest logins, with a ceiling for new people | |
+| 5 | Careful thief: which techniques compete? | Logistic regression, one tree, many trees (gradient boosting), and a simple rule. At a tie the simpler one wins | **Logistic regression against gradient boosting. At a tie, regression. One tree is the backup if boosting is too hard to explain** (30 Dec) |
+| 6 | How are the scores joined? | "Alarm if any specialist is very sure", with the 1% divided among them, compared with a sum of the high scores and a small logistic regression. The best single specialist is always shown | **"Alarm if any is very sure", sharing the 1%** (30 Dec) |
+| 7 | How are new users scored? | Rely on what is normal for everyone, and more on the person with each login. The third specialist is silent at a first login. The 1% counts all honest logins, with a ceiling for new people | **As suggested. New people are also in the training data. The ceiling is chosen later, on numbers from earlier months** (30 Dec) |
 | 8 | Which simulated thieves? | Far-away, same country, copycat. Hidden from all training: home network, and slow and patient. "Same device" is dropped: in our data it equals the copycat | |
 | 9 | What is the final test? | Two tests with two names. "Real thieves, seen": month by month. "New thieves, simulated": December to February, opened once | |
 | 10 | What counts as success? | At a true 1% of all honest logins: at least as many real thefts as version 2's best at the same limit, and clearly more of the new simulated thieves. No "proven better" on real thefts | |
@@ -80,22 +80,32 @@ Each job is a competition. The winner is chosen on earlier months only.
 
 | Job | What gives the thief away | Who competes |
 |---|---|---|
-| Far-away thief | Rare country and rare network, for everyone | Decision 3 |
-| Risky network | Confirmed thefts there before this login | Decision 4 |
-| Careful thief | Small changes from this person's own habits | Decision 5 |
+| Far-away thief | Rare country and rare network, for everyone | K-means and the simple rule |
+| Risky network | Confirmed thefts there before this login | The share of earlier thefts (decision 4 is open) |
+| Careful thief | Small changes from this person's own habits | Logistic regression and gradient boosting |
+
+**Why these:** k-means is taught in the module (Week 7), so it is built and shown even if the simple rule wins. Boosting is an extra and needs its reason in Part B.
+**Part B compares:** k-means, logistic regression and gradient boosting.
+
+### People with few earlier logins
+- **Training:** each person's first logins are used too, and simulated thieves also attack new people.
+- **Clues:** trust in the person's own history = earlier logins ÷ (earlier logins + m). The rest is what is normal for everyone. m is chosen on earlier months.
+- **The number of earlier logins is a clue.**
+- **First login:** the careful specialist is silent. K-means and the network do the work.
+- **First weeks of the file:** only used to build history, because everybody looks new there.
 
 ### Rules that do not change
 - **A clue uses only what was known before that login.** A theft counts for its network only after it could have been confirmed.
 - **Marks are never a clue** for the first and third specialist.
 - **One shared limit.** Everything together may stop at most 1% of honest logins, not 1% for each specialist.
-- **The final model learns only from logins that the specialists did not train on.**
+- **The three scores get one shared scale,** made from earlier honest logins, before they are joined.
 - **Each part must earn its place.** Take one away; if nothing gets worse, it is dropped.
 - **Same terms for all:** version 2's methods get the same people, months, thieves and limit.
 - **Always shown apart:** each kind of thief; 0, 1 to 9 and 10 or more earlier logins; the main theft country and all others. Marked and simulated thieves are never added together.
 - **Few thefts:** write "x of y" beside every share.
 
 ### The smallest version that still answers the question
-If time runs out, stop after this and leave the rest as "future work": the simple rule, the plain count and logistic regression, joined by "any is very sure",
+If time runs out, stop after this and leave the rest as "future work": k-means beside the simple rule, the share of earlier thefts, and logistic regression, joined by "any is very sure",
 tested against version 2 with one part removed at a time.
 
 ## 4. Clean and build
@@ -111,7 +121,7 @@ tested against version 2 with one part removed at a time.
 | [4.7](tasks/4.7.md) | Specialist 1: the far-away thief | N4 |
 | [4.8](tasks/4.8.md) | Specialist 2: the risky network | N4 |
 | [4.9](tasks/4.9.md) | Specialist 3: the careful thief | N4 |
-| [4.10](tasks/4.10.md) | The final model that joins the scores | N4 |
+| [4.10](tasks/4.10.md) | Join the three scores | N4 |
 | [4.11](tasks/4.11.md) | Version 2's methods, to compare with | N4 |
 | [4.12](tasks/4.12.md) | Follow one login, and add charts | N5 |
 | [4.13](tasks/4.13.md) | Tidy the code and join it into the notebook | N1, N3 |
