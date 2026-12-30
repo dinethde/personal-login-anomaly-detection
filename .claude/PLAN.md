@@ -6,6 +6,7 @@
 Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs fixing · ⏸ waiting for the owner
 
 ## 1. Already decided (30 December 2026)
+
 - Group **logins, people and networks**.
 - **k-means** finds the groups. **Isolation Forest** is the second check, because rare thefts can hide inside a large group.
 - No autoencoder in this study.
@@ -14,7 +15,7 @@ Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs
 ## 2. Decisions of the owner
 
 | # | Decision | Choice | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Which months? | Find patterns in February to August. Check them in September to November. Do not open December to February | Accepted, 30 Dec |
 | 2 | Who is kept out? | A random 1 in 5 people, never used here, so that a later version has new people to be tested on | Accepted, 30 Dec |
 | 3 | Which clues go in? | Every column of the file, as in section 3 | Accepted, 30 Dec |
@@ -26,7 +27,7 @@ Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs
 Version 2 cut the version numbers off and dropped several columns. This study keeps every detail.
 
 | Column | How it is used |
-|---|---|
+| --- | --- |
 | Full browser string, browser with version, system with version | Yes, next to the short names of version 2 |
 | Address, country, network, device | Yes |
 | Login success | Yes, to count failed tries before a login |
@@ -39,7 +40,7 @@ Version 2 cut the version numbers off and dropped several columns. This study ke
 k-means needs numbers, so each value becomes: is it new for this person, how rare is it among everybody, and how suddenly did it appear?
 
 | What is grouped | Clues |
-|---|---|
+| --- | --- |
 | **Logins** | The three numbers above for each column; how often this person's address changes; number of earlier logins; days since the last login; failed tries just before |
 | **People** | Number of logins; how many countries, networks, addresses and devices they use; how often these change; how regularly they log in |
 | **Networks** | Number of logins and accounts; share of failed tries; accounts per address; share of first-time visitors; how long the network has been seen |
@@ -49,7 +50,7 @@ k-means needs numbers, so each value becomes: is it new for this person, how rar
 The steps and the full check of each task are in its card.
 
 | # | Task | How to check it | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Set up the branch, rules, package list and plan | Files are there, the git hooks work, `dev-v2` is unchanged | ✅ |
 | 2 | Answer section 2 | Every row has a choice | ✅ |
 | [3](tasks/3.md) | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
@@ -64,11 +65,3 @@ Simulated copycats are placed into the finished groups separately in task 7. The
 pattern may only show how we made them.
 
 **Time:** code changes for the coursework stop on 2 January 2027. If this study is not finished by then, version 2 is handed in as it is.
-
-## 5. Honest limits
-- Grouping finds **unusual** logins, not thieves. Most unusual logins are honest.
-- There are only 141 marked thefts from February to November, 140 of them successful logins, so one group may look good by luck.
-- September to November was already looked at in versions 1 and 2, and some patterns were tested on both periods on 30 December.
-  That check is therefore not a fresh exam, for the kept-out people either.
-- Patterns fade. One exact browser string is on 87 of the 140 successful marked thefts, but on 76 of 106 before 8 September and only 11 of 34 after.
-- The service's own team marked the thefts. A pattern may partly show how they searched.
