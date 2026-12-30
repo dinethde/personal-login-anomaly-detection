@@ -49,6 +49,9 @@ never the age of a version or the owner of a network. Times contain noise, so "s
 | **People** | Number of logins; how many countries, networks, addresses and devices they use; how often these change; how regularly they log in |
 | **Networks** | Number of logins and accounts; share of failed tries; accounts per address; share of first-time visitors; how long the network has been seen; browser strings per address; share of logins with its most common browser string |
 
+**When people and networks are described:** at the start of each month, from the 90 days before it. So a theft never helps to describe its own victim or network.
+February has no days before it, and people without a login in those 90 days have no description. Both are counted as "not in a group".
+
 ### 3a. Added after the research (30 December 2026)
 
 - For each pattern, show how many different **victims** and **networks** its thefts have. If all come from one network, call it "one attacker", not a general pattern.
@@ -71,7 +74,7 @@ The steps and the full check of each task are in its card.
 | [R3](tasks/R3.md) | Research: checking patterns fairly. Use `/ego-browser` | Same as R1 | ✅ |
 | | **Stop:** show the owner what the research suggests. They decide if section 2 or 3 changes | Their answer is in the plan | ✅ all accepted, 30 Dec |
 | [3](tasks/3.md) | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ✅ |
-| [4](tasks/4.md) | Build the clues from earlier logins only | Tiny examples with known answers; 200 logins counted again the slow way | ⬜ |
+| [4](tasks/4.md) | Build the clues from earlier logins only | Tiny examples with known answers; 200 logins counted again the slow way | ✅ |
 | [5](tasks/5.md) | Group networks, then people, then logins | Same seed gives the same groups; other seeds give similar ones; the marks are not among the inputs | ⬜ |
 | [6](tasks/6.md) | Run Isolation Forest on the logins | Same seed, same scores | ⬜ |
 | [7](tasks/7.md) | Bring in the answer key: thefts and honest logins in each group | Totals equal the counts of task 3 | ⬜ |
