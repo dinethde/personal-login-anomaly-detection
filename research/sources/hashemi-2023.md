@@ -1,6 +1,6 @@
 # Hashemi, Mirtaheri and Greco (2023): regression and boosting on real card fraud
 
-**Full reference:** Hashemi, S.K., Mirtaheri, S.L. and Greco, S. (2023) 'Fraud Detection in Banking Data by Machine Learning Techniques', *IEEE Access*, 11, pp. 3034-3043 (page numbers as printed in our copy; first page from memory: check). Our PDF copy
+**Full reference:** Hashemi, S.K., Mirtaheri, S.L. and Greco, S. (2023) 'Fraud Detection in Banking Data by Machine Learning Techniques', *IEEE Access*, 11, pp. 3034-3043. doi: [10.1109/ACCESS.2022.3232287](https://doi.org/10.1109/ACCESS.2022.3232287). Our PDF copy (page numbers as printed in it)
 **Opened:** 30 December 2026, our own PDF copy
 **Read:** pages 7 to 9 as text, page 8 also as a picture (Table 4, Figures 5 and 6); passages found by search on 3 and 5. Not read in full: 1 to 6
 **Used by card:** R4
@@ -26,7 +26,7 @@ All from p.8. *Recall*: share of the frauds that is found. *Precision*: share of
 | LightGBM | 0.799 | 0.753 | 0.770 | 0.947 | 0.7657 |
 | XGBoost | 0.795 | 0.786 | 0.783 | 0.952 | 0.7364 |
 | CatBoost | 0.810 | 0.643 | 0.707 | 0.939 | 0.7637 |
-| Best vote | 0.808 | 0.726 | 0.758 | 0.946 | 0.7672 |
+| Vote of LightGBM and CatBoost (best AUC-PR) | 0.808 | 0.726 | 0.758 | 0.946 | 0.7672 |
 
 **Our own sum from these numbers:** regression raised about 6,500 false alarms, 2.3% of the honest payments; LightGBM about 0.05%. So the F1 numbers compare two very different alarm levels.
 

@@ -32,7 +32,7 @@ A computer sends police to the area with the most recorded crime. Police find cr
 - **Use:** name this risk for specialist 2: if the security team looked harder at networks with known thefts, those networks collect more marks, and our result looks too good.
 - **Use:** count thefts as a share, never as a plain number, and keep the other two specialists, which do not use old marks.
 - **Avoid:** saying that fading solves the loop. Here it did not.
-- **Against our plan:** we cannot repair it. The repair needs to know how each theft was found. [TO FILL: how the marks in our dataset were made, if any source says it]
+- **Against our plan:** we cannot repair it. The repair needs to know how each theft was found. The makers of our dataset say that each theft was "identified as account takeover by incident response team of the online service" (https://github.com/das-group/rba-dataset, opened 30 December 2026; the same in Wiefling et al. 2022, p.7). How the team found each one, and whether it looked at networks, is not said.
 - **Still open:** the size of this effect in our data.
 
 This part is our own thinking, not the source's.

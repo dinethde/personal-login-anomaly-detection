@@ -1,6 +1,6 @@
 # Carcillo et al. (2021): do scores for "odd" payments help a fraud model?
 
-**Full reference:** Carcillo, F., Le Borgne, Y.-A., Caelen, O., Kessaci, Y., Oblé, F. and Bontempi, G. (2021) 'Combining unsupervised and supervised learning in credit card fraud detection', *Information Sciences*. Journal page: https://www.sciencedirect.com/science/article/pii/S0020025519304451. Volume and pages: [TO FILL: not on the copy read]
+**Full reference:** Carcillo, F., Le Borgne, Y.-A., Caelen, O., Kessaci, Y., Oblé, F. and Bontempi, G. (2021) 'Combining unsupervised and supervised learning in credit card fraud detection', *Information Sciences*, 557, pp. 317-331. doi: 10.1016/j.ins.2019.05.042. Journal page: https://www.sciencedirect.com/science/article/pii/S0020025519304451. Volume and pages from the publisher's record at Crossref (30 December 2026), because the copy we read does not show them
 **Opened:** 30 December 2026, the authors' preprint of 13 April 2019 on ResearchGate (27 pages)
 **Read:** pages 1 to 23 as text. The bar charts (Figures 2 to 5, 7, 8) were read only through the text around them. Not read: the references
 **Used by card:** R2, R3, R1, R5

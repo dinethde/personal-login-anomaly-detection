@@ -1,7 +1,7 @@
 # Van Calster et al. (2020): shrinking the weights does not repair a lack of examples
 
 **Full reference:** Van Calster, B., van Smeden, M., De Cock, B. and Steyerberg, E.W. (2020) 'Regression shrinkage methods for clinical prediction models do not guarantee improved performance: Simulation study', *Statistical Methods in Medical Research*, 29(11), pp. 3166-3178. doi: 10.1177/0962280220921415.
-**Opened:** 30 December 2026, the authors' accepted manuscript (198 pages, most of them extra tables). Volume, pages and DOI come from the publisher's listing, not from this copy: check them before citing.
+**Opened:** 30 December 2026, the authors' accepted manuscript (198 pages, most of them extra tables). Volume, pages and DOI come from the publisher's listing, not from this copy; confirmed on Crossref. An earlier version with other page numbers is open at https://arxiv.org/abs/1907.11493 (138 pages).
 **Read:** PDF pages 1-28 (all of the main text), as text. Of the tables only one line of Table 1 (p. 38: the event rates 0.1 and 0.5). Not read: references, the other tables, charts and supplement.
 **Used by card:** R1
 

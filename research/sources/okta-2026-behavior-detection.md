@@ -50,6 +50,8 @@ This part is our own thinking, not the source's.
 ## Added for card R5 (new people)
 Read on 30 December 2026: the start of the same page for Okta's newer product (Identity Engine), https://help.okta.com/oie/en-us/content/topics/security/behavior-detection/about-behavior-detection.htm
 
-- "New country" there means: not the source of an earlier successful login, checked against the last 10. Read literally, everything is new at a first login. What Okta really does then is not said on the parts we read.
+- "New country" there means: not the source of an earlier successful login, checked against the last 10. Read literally, everything is new at a first login. See the next points for what Okta does then.
+- Okta's page *Risk scoring* (https://help.okta.com/oie/en-us/content/topics/security/security_risk_scoring.htm, read by the reviewer): the risk engine "automatically identifies all new user sign-on attempts as "high" risk events". Each later successful login adds to the user's baseline. The customer decides what "high" leads to, for example a second proof.
+- Okta's support article *How to Configure Behavior Detection* (updated 5 March 2026, https://support.okta.com/help/s/article/How-to-configure-Behavior-Detection?language=en_US): a behaviour "is considered new until a successful login is performed".
 - You cannot refuse access because of these checks; only a failed second proof does that.
 - **Use:** if a first login must be treated as unusual, the cost should be a code, not a locked door.

@@ -1,6 +1,6 @@
 # Corbett-Davies et al. (2017): what equal false alarm rates cost
 
-**Full reference:** Corbett-Davies, S., Pierson, E., Feller, A., Goel, S. and Huq, A. (2017) 'Algorithmic Decision Making and the Cost of Fairness', *Proceedings of the 23rd ACM SIGKDD International Conference (KDD '17)*. doi: 10.1145/3097983.3098095. Open copy: https://arxiv.org/abs/1701.08230
+**Full reference:** Corbett-Davies, S., Pierson, E., Feller, A., Goel, S. and Huq, A. (2017) 'Algorithmic Decision Making and the Cost of Fairness', *Proceedings of the 23rd ACM SIGKDD International Conference (KDD '17)*, pp. 797-806. doi: 10.1145/3097983.3098095. Open copy: https://arxiv.org/abs/1701.08230
 **Opened:** 30 December 2026, the arXiv PDF (version 4, 10 pages)
 **Read:** PDF pages 1-8 and part of 9, as text. The charts were not measured.
 **Used by card:** R5

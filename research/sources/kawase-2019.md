@@ -3,7 +3,7 @@
 **Full reference:** Kawase, R., Diana, F., Czeladka, M., Schüler, M. and Faust, M. (2019) 'Internet Fraud: The Case of Account Takeover in Online Marketplace', *30th ACM Conference on Hypertext and Social Media (HT '19)*. doi: [10.1145/3342220.3343651](https://doi.org/10.1145/3342220.3343651). Open copy: https://dl.acm.org/doi/pdf/10.1145/3342220.3343651
 **Opened:** 30 December 2026, the free PDF on the ACM site (10 pages). Pages below are pages of that PDF
 **Read:** pages 1, 4, 5, 6, 7 and 8 in full, most of 2 and 3, most of 9. Bar charts were not measured. Not read: 10 and the references
-**Used by card:** R4, R6
+**Used by card:** R4, R6, R3
 
 ## In short
 mobile.de, a large German car market, fights thieves who take over the accounts of car dealers.

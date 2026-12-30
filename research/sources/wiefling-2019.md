@@ -1,6 +1,6 @@
 # Wiefling, Lo Iacono and Dürmuth (2019): what big websites really do at an unusual login
 
-**Full reference:** Wiefling, S., Lo Iacono, L. and Dürmuth, M. (2019) 'Is This Really You? An Empirical Study on Risk-Based Authentication Applied in the Wild', in *ICT Systems Security and Privacy Protection (IFIP SEC 2019)*. Springer. doi: 10.1007/978-3-030-22312-0_10. Open copy: https://arxiv.org/abs/2003.07622
+**Full reference:** Wiefling, S., Lo Iacono, L. and Dürmuth, M. (2019) 'Is This Really You? An Empirical Study on Risk-Based Authentication Applied in the Wild', in *ICT Systems Security and Privacy Protection (IFIP SEC 2019)*, pp. 134-148. Springer. doi: 10.1007/978-3-030-22312-0_10. Open copy: https://arxiv.org/abs/2003.07622
 **Opened:** 30 December 2026, the arXiv PDF (14 pages)
 **Read:** all 14 pages, as text
 **Used by card:** R5

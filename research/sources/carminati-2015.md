@@ -1,6 +1,6 @@
 # Carminati et al. (2015): BankSealer, three profiles for online banking fraud
 
-**Full reference:** Carminati, M., Caron, R., Maggi, F., Epifani, I. and Zanero, S. (2015) 'BankSealer: A Decision Support System for Online Banking Fraud Analysis and Investigation', *Computers & Security*. doi: 10.1016/j.cose.2015.04.002 (volume, pages and DOI are not in our copy and still need checking).
+**Full reference:** Carminati, M., Caron, R., Maggi, F., Epifani, I. and Zanero, S. (2015) 'BankSealer: A Decision Support System for Online Banking Fraud Analysis and Investigation', *Computers & Security*, 53, pp. 175-186. doi: 10.1016/j.cose.2015.04.002 (volume, pages and DOI from Crossref, not from our copy).
 **Opened:** 30 December 2026, our PDF copy: the authors' preprint, 20 pages
 **Read:** the text of all 20 pages; Table 4 (p. 17) also as a picture. Curves in the figures were not measured.
 **Used by card:** R1, R5

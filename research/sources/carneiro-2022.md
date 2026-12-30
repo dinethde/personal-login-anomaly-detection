@@ -21,8 +21,8 @@ Some columns have hundreds of values: postcodes, kinds of shop. Many people thro
 | Frauds found within two months | around 80% (they cite another study for it) | p.2 |
 | Customers can dispute a payment for | 180 days | p.2 |
 | Real alarms among all alarms of the bank's rule system | roughly 10% | p.2 |
-| Set 1 (40 frauds): with the many-value columns | better on all three measures; for example part 1: F-1 from 0.47 to 0.76 (F-1 joins "how many caught" and "how many alarms right"; 1 is perfect) | p.14 |
-| Set 2 (51 frauds) | better on F-1, but **no significant gain** on the precision-recall area | p.16, 18 |
+| Set 1 (40 frauds): with the many-value columns | better on all three measures; for example part 1: F-1 from 0.47 to 0.75 with the grouped shares, and 0.76 with one yes/no column for each value (F-1 joins "how many caught" and "how many alarms right"; 1 is perfect) | p.14 |
+| Set 2 (51 frauds) | better on F-1, but **no significant gain** on the precision-recall area; with the grouped shares the AUC was significantly **lower** than without the columns | p.16, 18 |
 | Values not seen before | go to a standard group | p.8 |
 | Work out the shares on a part of the data only | advised, to avoid learning by heart | p.8 |
 

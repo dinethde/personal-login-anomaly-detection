@@ -24,8 +24,8 @@ So "a new address" means much for one person and nothing for another.
 | Average life of one address | 9.3 days | p.4 |
 | Addresses that last less than a week / more than 2 months | 77.3% / 7.1% of all addresses | p.4, Figure 5 |
 | People with at least one address kept for more than a month / 2 months | about 87% / 70% of people | p.5 |
-| Countries: average life in Germany / USA | 5.42 / 18.93 days | p.5, Figure 6 (numbers matched to names by their order in the text of the figure: check the picture before citing) |
-| Lowest and highest country in the same figure | 3.95 and 36.96 days | p.5, Figure 6 |
+| Countries: average life in Germany / USA | 5.42 / 18.93 days | p.5, Figure 6 (checked on the picture) |
+| Lowest and highest of the ten countries in the same figure | Russia 3.95, Netherlands 36.96 days | p.5, Figure 6 |
 | Average life when the last part of the address is ignored | 19.51 days instead of 9.3 | p.6 |
 | People whose set of long-lived addresses is unique | about 93% | p.6 |
 | People with a weekly rhythm between the same few long-lived addresses, for more than a month | 443 users (of 2,230) | p.6 |

@@ -22,6 +22,7 @@ Software documentation. No data, no thefts, no test.
 | The constraints "only marginally constrain" the model: they hold when all other clues stay the same |
 
 ## How far can we trust it?
+- **Limits the authors name:** no fixed directions for problems with more than two classes, nor for clues that are categories.
 - It is the maker's own description of the tool, so good for *how*, silent on *how much it helps*.
 
 ## What we learn for version 3

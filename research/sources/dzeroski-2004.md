@@ -1,6 +1,6 @@
 # Džeroski and Ženko (2004): is a trained model on top better than the best single one?
 
-**Full reference:** Džeroski, S. and Ženko, B. (2004) 'Is Combining Classifiers with Stacking Better than Selecting the Best One?', *Machine Learning*, 54, pp. 255-273. Open copy: https://sci2s.ugr.es/keel/pdf/specific/articulo/dzeroskizenko04.pdf
+**Full reference:** Džeroski, S. and Ženko, B. (2004) 'Is Combining Classifiers with Stacking Better than Selecting the Best One?', *Machine Learning*, 54(3), pp. 255-273. doi: 10.1023/B:MACH.0000015881.36452.6e. Open copy: https://sci2s.ugr.es/keel/pdf/specific/articulo/dzeroskizenko04.pdf
 **Opened:** 30 December 2026, the PDF on a university site (19 pages)
 **Read:** PDF pages 1-18, as text. Not used: the reference list.
 **Used by card:** R1

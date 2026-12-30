@@ -1,7 +1,7 @@
 # scikit-learn (2026): turning a network into a fair risk number
 
 **Full reference:** scikit-learn developers (2026) *TargetEncoder* (API page), *Preprocessing data: Target Encoder* (user guide) and *Target Encoder's Internal Cross fitting* (example), version 1.9 or later (the page speaks of changes in 1.9). https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html
-**Opened:** 30 December 2026, the three web pages. The method goes back to Micci-Barreca (2001), whose paper we could **not** open
+**Opened:** 30 December 2026, the three web pages. The method goes back to Micci-Barreca (2001), whose paper has its own file: [micci-barreca-2001](micci-barreca-2001.md)
 **Read:** the API page to the start of the examples; section "Target Encoder" of https://scikit-learn.org/stable/modules/preprocessing.html with the formula for yes/no targets; the whole example https://scikit-learn.org/stable/auto_examples/preprocessing/plot_target_encoder_cross_val.html
 **Used by card:** R3
 

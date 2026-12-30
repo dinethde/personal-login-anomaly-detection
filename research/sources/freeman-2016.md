@@ -3,7 +3,7 @@
 **Full reference:** Freeman, D.M., Jain, S., Dürmuth, M., Biggio, B. and Giacinto, G. (2016) 'Who Are You? A Statistical Approach to Measuring User Authenticity', *Network and Distributed System Security Symposium (NDSS '16)*. doi: 10.14722/ndss.2016.23240. Open copy: https://www.ndss-symposium.org/wp-content/uploads/2017/09/who-are-you-statistical-approach-measuring-user-authenticity.pdf
 **Opened:** 30 December 2026, the PDF on the NDSS site (15 pages)
 **Read:** PDF pages 1-13 and the first half of 14, as text. Not read: the rest of the future work and the reference list (pp. 14-15). Curves in the figures were not measured.
-**Used by card:** R1, R5, R4, R6
+**Used by card:** R1, R5, R4, R6, R2, R3
 
 ## In short
 A password alone does not prove who is logging in. The authors score how unusual a login is by comparing "how common is this value for everybody" with "how common is it for this person". The hard part is a value the person never used: they fill that gap step by step from the larger group (address, then network, then country, then the world). On real LinkedIn logins this caught 75% of thefts at 10% false alarms without any theft marks, and 89% when a small logistic regression, trained on marked thefts, weighted the parts.
@@ -32,7 +32,7 @@ A password alone does not prove who is logging in. The authors score how unusual
 | How much is set aside for unseen values matters most | "One unseen value per group" gave AUC 0.70; "as many unseen as seen" gave 0.912. The first did not punish a new country enough: only 2 times less likely than a common address | 9, 11 |
 | Backoff or interpolation | "essentially equivalent" | 11 |
 | Finer levels | Address, organisation, network, country, world was slightly better than address, network, world | 10, 11 |
-| Simple rule "new country for this person" | Honest logins from a known country: 96.3%. Confirmed compromised accounts: 93.3%. Botnet: 1.0% | 9 |
+| Simple rule "new country for this person" | Honest logins from a known country: 96.3%. Confirmed compromised accounts: 93.3%. Botnet: 1.0%, so the rule alone stops 99% of this botnet. The authors link the gap between 93.3% and 1.0% to LinkedIn's own defence, which already used the country | 9 |
 | **Little history:** fewer than 8 earlier logins (73% of the data) against 8 or more (27%) | Compromised accounts: 75% against 77% caught. Botnet: 97% against 94% | 12 |
 | **No history** | Left out: "our model is not designed to protect accounts that have no login history" | 9 |
 | Without the reputation list | Compromised accounts: from 77% to 60% caught. Simulated copycat: from 74% to 19%. The real botnet: from 95% *up* to 99% | 12 |
@@ -47,7 +47,7 @@ A password alone does not prove who is logging in. The authors score how unusual
 
 **We see:**
 - 10% false alarms is ten times our limit. No table gives the marked thefts at 1%.
-- The split by history is on the whole test at one shared limit. It does not say how the false alarms are divided between the two groups.
+- The split by history gives both results at 10% false alarms. It does not say clearly whether that is 10% inside each group.
 - Training and test logins come from the same months, so part of the regression's gain may not last over time.
 - The number of thefts used for training is missing, so we cannot say "it works with 100".
 - LinkedIn's data and its reputation list are not public.
@@ -73,6 +73,7 @@ Pages 11 and 12 were read again for this part (NDSS PDF, 30 December 2026). All 
 | Real attacks were "more sophisticated" than the simple simulated ones | 95% (real botnet) and 77% (compromised accounts) | 12 |
 | Without the network risk list, the phishing attacker is hardly caught any more | from 74% to 19% | 12 |
 | People with more history were better protected against the phishing attacker | no number | 12 |
+| Time between logins, a rough look only: "low accuracy", honest and attack logins look very similar | no number | 13 |
 
 - **Use (R6):** their four attackers are a ladder from easy to hard. Our far-away, same-country and copycat thieves are the same ladder, so they have a published example.
 - **Use (R4):** for a copycat the risk of the network did most of the work. Personal clues alone caught 19%, at ten times our false alarms.

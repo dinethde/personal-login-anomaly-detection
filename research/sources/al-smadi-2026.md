@@ -12,7 +12,7 @@ He says himself that made-up hijacks can make a detector look better than it is.
 
 ## What they did
 - **Data 1:** CLUE-LDS, real cloud activity. **Up to 30 simulated hijacks** in the busiest users, giving 23,094 windows of 50 events; 2,664 windows (11.5%) are marked hijacked (p.4, 5).
-- **How the hijacks are made** (p.5): a random start; 8 hours long; 3 to 7 failed logins from unusual addresses just before; a burst of suspicious actions, often at untypical hours; changed addresses, also impossibly fast jumps.
+- **How the hijacks are made** (p.5): a random start; 8 hours long; 3 to 7 failed logins from unusual addresses just before; a burst of suspicious actions, "often at a typical hours" (so printed; probably "atypical"); changed addresses, also impossibly fast jumps.
 - **Data 2:** CERT r6.2, a known test dataset with insiders at a company (made up too, from our own background knowledge, not from the pages we read).
 - **Method:** mainly a random forest with 100 trees on 26 clues about the person's own past (p.1, 8).
 
