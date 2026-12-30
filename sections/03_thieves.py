@@ -191,7 +191,7 @@ from sklearn.metrics import roc_auc_score
 
 def things_a_thief_should_not_change(rows):
     moment = rows["time"].dt
-    return np.column_stack([moment.hour, moment.dayofweek, moment.month, count_before(rows, history)])
+    return np.column_stack([moment.hour, moment.day_of_week, moment.month, count_before(rows, history)])
 
 
 give_aways = {}

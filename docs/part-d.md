@@ -1,0 +1,149 @@
+# Part D: Testing and evaluation
+
+## Test methods
+
+I tested two things: does the code do what I say, and does the idea work?
+
+### Does the code do what I say?
+
+- **24 small examples worked out by hand.** Section 8 lists them all, expected beside actual. All 24 pass. Table D1 shows eight.
+- **A slow recount.** The clues of 200 random logins were worked out again in the slowest, simplest way. All matched.
+- **No looking ahead.** All logins from June on were changed. No clue before June changed.
+- **Locked months.** The code refuses to read a file that is still closed.
+- **A second count of the raw file.** The numbers of logins and thefts per month were counted again with other code, outside the notebook. They were equal.
+
+*Table D1. Eight of the 24 hand-made tests.*
+
+| Part | What is tested | Expected | Actual | Result |
+|---|---|---|---|---|
+| Cleaning | A version number is dropped | Opera Mobile | Opera Mobile | pass |
+| Cleaning | Namibia (NA) is not read as missing | NA, NO | NA, NO | pass |
+| Clues | Earlier logins; the same moment does not count | 0, 2, 2, 2, 3 | 0, 2, 2, 2, 3 | pass |
+| Scoring | The line for 2% of 100 logins with scores 1 to 100 | 98 | 98 | pass |
+| Far-away | K-means distance: login (3, 5), group (0, 1) | 5 | 5 | pass |
+| Risky network | A theft counts only from day 8 | 0, 0, 0.5 | 0, 0, 0.5 | pass |
+| Careful | Regression score, all points added by hand | 2.3319 | 2.3319 | pass |
+| Joining | Score 3.5 beats 3 of 4 earlier ones | 0.75 | 0.75 | pass |
+
+The tests did not find everything. The final test stopped twice with an error before it showed any result. One cause was a real fault in the clues of the simulated slow thief. I repaired both without changing a setting or a rule, and added a test and a check for that fault.
+
+### Does the idea work?
+
+- **Split by date.** The system learns from the past and is judged on later months. Pendlebury et al. (2019, p. 6) show why a test that mixes past and future looks too good.
+- **One limit for all methods:** a line that lets at most 1% of *all* honest logins above it, set on an earlier month. A **false alarm** is an honest login that is stopped.
+- **Two tests with two names.** *Practice months*, September to November 2020: 38 marked thefts and simulated thieves. *Final test*, December 2020 and January 2021: these hold no marked theft, so only honest logins and simulated thieves.
+- **Three repeats** (seeds), with new simulated thieves and newly trained models. A range such as "80.5% to 81.3%" covers the three.
+- **Rivals:** the four methods of my earlier version 2, on the same terms, and each specialist alone.
+- **A rule for winning, fixed before the final test.**
+
+**What I had already seen.** Results on the marked thefts were known from my earlier versions when I planned this one. The practice months also helped to choose the methods. So the marked thefts show how well the system fits known thefts, not how well it will do on new ones.
+
+## What I expected and what happened
+
+*Table D2. The rule for winning, final test. All four conditions had to hold.*
+
+| Condition | Result | Met? |
+|---|---|---|
+| 1. At most 1.05% of honest logins stopped, with every seed | 1.06% to 1.08% | **No** |
+| 2. At least as many marked thefts as version 2's best (practice months) | 37 against 31 of 38 | Yes (known before) |
+| 3. Hidden simulated thieves: at least 5 points above version 2's best, with every seed | 6.8 points | Yes |
+| 4. Neither hidden kind caught less often | 9.0% against 2.9%, and 16.5% against 8.3% | Yes |
+
+**By my own rule, the system did not win.** It missed the first condition by 0.01 to 0.03 points. Version 2's best method stopped 1.06%, so it misses that condition too. If other people had been drawn, the 1.07% could be anything from 0.92% to 1.24% (500 redraws of the people). So the miss may be luck, but a rule fixed beforehand is not changed afterwards. I still hand in this version, because it catches more at almost the same number of false alarms.
+
+## Results
+
+### The final test
+
+*Table D3. December and January. All thieves here are simulated. "Hidden" kinds were never used for training or for a choice.*
+
+| Method | Honest stopped | Far-away | Same country | Copycat | Home network (hidden) | Slow and patient (hidden) |
+|---|---|---|---|---|---|---|
+| **Three specialists** | 1.06% to 1.08% | 80.5% to 81.3% | 31.6% to 32.1% | 28.4% to 30.7% | 16.1% to 17.2% | 8.6% to 9.3% |
+| Only far-away | 0.99% | 55.0% to 55.1% | 0.0% | 0.0% | 0.1% | 0.0% to 0.2% |
+| Only risky network | 1.18% | 1.4% to 1.9% | 21.4% to 22.1% | 21.0% to 22.6% | 0.0% | 0.5% |
+| Only careful | 1.18% to 1.19% | 78.0% to 78.4% | 34.1% to 36.4% | 30.2% to 33.2% | 36.6% to 38.1% | 18.7% to 20.3% |
+| Version 2: network score | 1.06% | 79.7% to 80.7% | 4.7% to 5.3% | 5.0% to 5.6% | 8.0% to 8.7% | 2.4% to 3.3% |
+| Version 2: regression | 0.78% to 0.85% | 45.3% to 48.8% | 6.6% to 11.6% | 1.2% to 2.2% | 1.2% to 2.8% | 2.3% to 3.9% |
+
+Version 2's network score is one clue alone: how surprising is this network for this person? Its checklist and decision tree are in section 9. Many of their logins share one score, so a line at 1% hardly works for them.
+
+**For:** the system beats version 2's best method on every simulated kind, and by far on thieves from the victim's own country.
+
+**Against:**
+
+- About seven in ten simulated copycats, more than eight in ten home-network thieves and nine in ten slow thieves **get through**.
+- The careful specialist alone caught more than the three together on four of the five kinds, and about twice as many hidden thieves. But it also stopped more honest logins (1.18% to 1.19%).
+
+### The marked thefts
+
+*Table D4. Practice months, September to November 2020. The 38 thefts were marked by the company; all other thieves are simulated.*
+
+| Method | Honest stopped | Marked thefts | Far-away (simulated) | Same country (simulated) | Copycat (simulated) |
+|---|---|---|---|---|---|
+| **Three specialists** | 0.82% to 0.84% | **37 of 38** | 70.5% to 71.6% | 23.9% to 24.0% | 22.9% to 23.2% |
+| Without far-away | 0.87% to 0.88% | 36 of 38 | 72.6% to 72.7% | 35.5% to 36.2% | 34.0% to 34.6% |
+| Without risky network | 0.95% to 0.97% | 28 of 38 | 76.0% to 76.4% | 17.1% to 18.0% | 14.9% to 15.5% |
+| Without careful | 0.82% | 37 of 38 | 22.4% to 22.9% | 25.8% to 26.0% | 25.8% to 26.7% |
+| Only risky network | 1.01% | 34 of 38 | 7.7% to 8.4% | 25.8% to 26.0% | 25.8% to 26.7% |
+| Version 2: network score | 1.00% | 31 of 38 | 65.0% to 66.6% | 2.8% to 3.1% | 3.2% to 3.4% |
+
+37 of 38 looks excellent, but it needs care:
+
+- **It is not proven better.** Seven thefts were caught only by the new system and one only by version 2's network score. A fair coin gives a split at least that uneven in about 7% of cases.
+- **The thefts are not independent.** The 38 come from only 19 networks, and 22 of them from one country label.
+- **One specialist does most of the work.** The risky network alone catches 34. Thieves in this file come back to the same networks. We do not know how the company found its thefts. If it looked at networks too, this clue partly repeats its own search.
+- **Waiting costs catches.** I assume that a theft is confirmed after 7 days. At a 1% line, this specialist alone caught 35 of 38 in the contest of section 5. With 30 days it was 31.
+
+### New and known people
+
+*Table D5. Final test, by number of earlier logins. "-" means that this thief needs a victim with a history.*
+
+| Earlier logins | Method | Honest stopped | Far-away (simulated) | Copycat (simulated) | Home network (simulated, hidden) |
+|---|---|---|---|---|---|
+| 0 | Three specialists | 0.77% | 41.1% to 46.6% | - | - |
+| 0 | Version 2: network score | 2.77% | 66.8% to 71.7% | - | - |
+| 1 to 9 | Three specialists | 1.04% to 1.05% | 82.7% to 84.0% | 21.6% to 23.4% | 0.9% to 1.6% |
+| 1 to 9 | Version 2: network score | 0.81% | 77.7% to 79.0% | 0.0% to 0.1% | 3.0% to 4.0% |
+| 10 or more | Three specialists | 1.28% to 1.31% | 99.2% to 99.8% | 37.5% to 41.4% | 35.4% to 38.3% |
+| 10 or more | Version 2: network score | 0.49% | 88.2% to 91.9% | 11.9% to 12.4% | 14.3% to 14.9% |
+
+New people are treated much better than in version 2, and all three groups stay under my ceiling of 3%. The price is that more far-away thieves pass at a first login. The gain on hidden thieves comes **only from people with 10 or more earlier logins**. With 1 to 9, the system finds almost none of the home-network thieves, and version 2's single clue found slightly more.
+
+## What the results mean
+
+**Different thieves need different clues.** Without the risky network, marked thefts fall from 37 to 28. Without the careful specialist, simulated far-away thieves fall from about 71% to about 23%. So these two add something that the others cannot.
+
+**The far-away specialist adds little.** Without it, the practice months lose one marked theft, but simulated same-country thieves rise from about 24% to about 36%. The reason is the shared 1%: each specialist uses up a part of the false alarms. The careful specialist already sees rare countries and networks.
+
+**Simple can beat clever.** The simple rule beat k-means, and logistic regression beat boosting on later months. Boosting led clearly on the learning months. Hand (2006, pp. 8-9) describes this pattern: the early lead of a more complex model can fade when customers change over time.
+
+**The careful specialist only knows kinds it has seen something like.** When far-away thieves were left out of its training, it caught none of them in the practice months. For copycats the fall was from 26.4% to 7.6%. A new kind of thief can therefore slip through.
+
+**A slow thief who passes once is safe.** Counting any of his logins instead of the first changed almost nothing. After the first login his network and address are part of the victim's history, so he looks normal.
+
+## Insights for login security
+
+1. **Remember where confirmed thefts came from.** This one count found most of the marked thefts and needs no trained model. A service must decide how fast it confirms thefts, because a slower answer catches less.
+2. **Set the line for everybody, and watch it every month.** A line drawn on November gave 1.07% in December and January, not 1%. A service should measure this and move the line.
+3. **Ask, do not block.** A made-up example: if 1 login in 10,000 were a copycat, a million logins would hold 100 of them. The system would catch about 30 and stop about 10,700 honest logins. So about 1 alarm in 360 would be a thief.
+4. **Do not trust a new network at once.** The slow thief gets in because one accepted login makes his network familiar. A new network could count as familiar only after a passed second proof or some weeks.
+5. **Protect the steps after login too.** Most simulated copycats pass. Changing a password or paying should need its own check.
+
+## Strengths
+
+- The rule was written down before the final test, and the missed condition is reported.
+- All people are judged, also new ones, at one true limit. My earlier version drew its line only for people with a long history.
+- Hidden thieves show how the system reacts to a thief it was not built for.
+- Every alarm has a reason in words, and every method had a simple rival.
+
+## Limitations
+
+- **Artificial data from one Norwegian service.** Other services may differ.
+- **Few marked thefts, all seen before.** No new real theft was available, so I cannot say how the system does on new ones.
+- **My own simulated thieves.** They show which tricks the clues can see. They do not show how often real thieves use them.
+- **Seven days until a theft is confirmed** is a guess. The data does not say.
+- **Choices made on the practice months** make those results look a little too good.
+- **The same people** appear in learning and test months, with later logins.
+- **Honest people share networks with thieves.** In the practice months, one network in Norway caused 126 false alarms for 75 people at a 0.3% line, and not one marked theft was caught there.
+- **Small countries pay most.** Part E shows this.

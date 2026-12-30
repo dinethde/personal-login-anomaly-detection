@@ -210,9 +210,14 @@ for start, end in MONTHS.items():
 save(pd.DataFrame.from_dict(dates, orient="index"), "08_dates")
 
 # %% [markdown]
+# *One row for each test month. Learning and the line always end before the test begins.*
+#
 # ## All small examples in one table
 # The expected answers were worked out by hand, from the rule and not from the code.
 
 # %%
 save(pd.DataFrame(tests), "08_tests")
 print(f"{sum(test['result'] == 'pass' for test in tests)} of {len(tests)} pass")
+
+# %% [markdown]
+# *Expected beside actual for each hand-made example.*

@@ -138,6 +138,32 @@ save(figure, "06_weights")
 # %% [markdown]
 # *Related clues share their weight, so one weight should not be read on its own.*
 #
+# ## How long do the three techniques take?
+# Making the clues is not included, because all three need them.
+
+
+# %%
+def middle_time(action):
+    """The middle one of three measured times, in seconds."""
+    times = []
+    for _ in range(3):
+        begin = time.perf_counter()
+        action()
+        times.append(time.perf_counter() - begin)
+    return sorted(times)[1]
+
+
+ten_thousand = practice_honest.head(10_000)
+trainers = {"k-means": lambda: train_kmeans(kmeans_training, K, SEED)} | {
+    method: lambda train=train, method=method: train(table, CHOSEN[method]) for method, (train, _) in METHODS.items()}
+scorers = {"k-means": contest["k-means, start 0"]} | careful_contest
+save(pd.DataFrame({"training (seconds)": {name: middle_time(train) for name, train in trainers.items()},
+                   "scoring 10,000 logins (seconds)": {name: middle_time(lambda: score(ten_thousand)) for name, score in scorers.items()}}).round(4),
+     "06_times")
+
+# %% [markdown]
+# *The middle of three measured times, on one processor core. They differ a little with every run.*
+#
 # One regression score, worked out by hand: put each clue on the common scale, multiply by its weight, and add up.
 
 # %%
@@ -151,6 +177,10 @@ silent = pd.DataFrame({"earlier_logins": [0, 1]} | {clue: [5.0, 5.0] for clue in
 check("careful thief", "silent at a first login, not at a second", [1.0, 0.0],
       np.isneginf(careful_score(regression, silent)).astype(float).tolist())
 
+# %% [markdown]
+# *"points" is how much each clue adds to the score of one simulated copycat: distance from the average, in spreads, times the weight.*
+
+# %%
 assert set(table["kind"]) == {"honest", *TRAINING_KINDS}  # no hidden thief
 assert not set(training_honest["user"]) & set(aside_people)
 assert training_table(training_honest, data, SEED).equals(table)

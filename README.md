@@ -15,6 +15,7 @@ Spotting account takeover from logins that look strange. University coursework, 
 | `checks/` | A second count of the raw file |
 | `outputs/` | The tables and charts of the last run |
 | `docs/` | The report, the locked decisions and the LLM use log |
+| `build_notebook.py`, `cw1.ipynb` | Joins report, code and data into one notebook, and that notebook |
 
 Finished versions: `dev` (version 1) and `dev-v2` (version 2).
 
@@ -29,4 +30,10 @@ Python 3.14:
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .githooks/* .git/hooks/
+```
+
+## Build the notebook
+
+```bash
+.venv/bin/python build_notebook.py --run
 ```
