@@ -13,3 +13,4 @@ Nothing is built yet. Each file is made by the card beside it.
 | `07_join.py` | Joins the three into one decision, and follows one login | 4.7 |
 | `08_practice.py` | Month by month, against version 2 | 5.1 |
 | `09_final_test.py` | The final test, opened once | 5.2 |
+| `10_improved.py` | The improved model beside the first, if there is one | 7.2 |
