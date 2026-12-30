@@ -3,7 +3,7 @@
 **Full reference:** Wiefling, S., Jørgensen, P.R., Thunem, S. and Lo Iacono, L. (2022) 'Pump Up Password Security! Evaluating and Enhancing Risk-Based Authentication on a Real-World Large-Scale Online Service', *ACM Transactions on Privacy and Security*, 26(1), Article 6. doi: 10.1145/3546069. Open copy: https://arxiv.org/abs/2206.15139
 **Opened:** 30 December 2026, the arXiv PDF (version 2, 35 pages). Also the dataset's own `README.md`, stored beside the raw file.
 **Read:** PDF pages 1-28 (all of the text) and 32-35 (appendices), as text. Not read: the reference list (pp. 28-31). Curves in the figures were not measured; only numbers printed in the text and tables are used.
-**Used by card:** R1, R5, R2, R4, R6, R3
+**Used by card:** R1, R5, R2, R4, R6, R3, R7
 
 ## In short
 The authors studied "risk-based authentication" (RBA): ask for a second proof only when a login looks unusual. They used 12.5 million successful logins of a Norwegian telecom's sign-in service and the scoring formula of [Freeman et al. (2016)](freeman-2016.md). The score rarely disturbs people once they have a few earlier logins. People with few logins, or who log in seldom, are asked much more often. A limit that changes with the number of earlier logins worked better than one fixed limit. They then published a made-up copy of the data: this is the file we use.

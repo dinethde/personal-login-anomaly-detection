@@ -20,7 +20,7 @@ In Kaggle contests people send in answers again and again and see a score each t
 |---|---|---|
 | Little or no sign of harm from repeated looks | 120 contests; one had up to 35,000 entries | pp. 2, 8, 9 |
 | Size of the effect among the best entries, where it could exist | typically less than 1 point of accuracy | pp. 2, 5 |
-| Exceptions: a contest with 90 public test cases, one built from only 7 people, others with 100 or 209 final test cases | gaps larger than usual | pp. 5, 7 |
+| Exceptions: a contest with 90 public test cases, one built from only 7 people, others with 100 or 209 final test cases | gaps larger than usual. The authors call them outliers and do **not** count them as examples of harm from repeated looks (p. 7) | pp. 5, 7 |
 | Suggested smallest test set to be safe from this harm | at least 10,000 cases, "reasonable", but not yet a firm rule | p. 7 |
 | Data that change between learning and test may be a bigger danger than looking twice | no number | p. 9 |
 

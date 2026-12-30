@@ -21,6 +21,7 @@ Sources that could not be opened go in the last table below. They are never used
 | [carcillo-2021](carcillo-2021.md) | Real card fraud: do scores for "odd" help a model that learns from marks? | R1, R2, R3, R5 | High |
 | [carminati-2015](carminati-2015.md) | BankSealer: own past, similar customers and time; weak for new customers (made-up frauds) | R1, R5 | High |
 | [carneiro-2022](carneiro-2022.md) | Turning postcodes and shop kinds into fraud shares; how late a bank learns of fraud | R3 | Medium |
+| [certifieddata-2026](certifieddata-2026.md) | 100,000 made-up login events for sale | R7 | None: made up |
 | [corbett-davies-2017](corbett-davies-2017.md) | What it costs to give each group the same false alarm rate | R5 | High |
 | [correa-bahnsen-2016](correa-bahnsen-2016.md) | Clues made from a customer's recent payments | R3 | Low |
 | [dalpozzolo-2015](dalpozzolo-2015.md) | Card fraud when the answers come late, and averaging two models | R1, R3, R7 | High |
@@ -39,10 +40,12 @@ Sources that could not be opened go in the last table below. They are never used
 | [jain-2005](jain-2005.md) | Putting scores on one scale, then sum, highest or lowest | R1 | High |
 | [javed-2016](javed-2016.md) | Simple rules for stolen logins at a laboratory: two signs together, one known theft | R2 | High |
 | [jesus-2022](jesus-2022.md) | Bank Account Fraud: made-up applications for a bank account, not logins | R7 | Medium |
+| [jurisic-2025](jurisic-2025.md) | TOMATO: a simulated marketplace with account takeovers | R7 | Low: made up |
 | [kapoor-2022](kapoor-2022.md) | Eight kinds of leak, found in 17 fields | R7 | High |
 | [kawase-2019](kawase-2019.md) | Real account takeovers at a car market: four models compared over time | R3, R4, R6 | Very high |
 | [kent-2015](kent-2015.md) | Los Alamos office logins with a planned break-in | R7 | Low |
 | [kus-2022](kus-2022.md) | Detectors that collapse on a kind of attack kept out of training | R4, R6 | High |
+| [landauer-2022](landauer-2022.md) | CLUE: five years of real cloud users, no thefts; advises swapping two users to simulate one | R6, R7 | Medium |
 | [leborgne-2022](leborgne-2022.md) | Fraud handbook: share of frauds for each shop terminal, with a one-week wait | R3 | High |
 | [lin-2022](lin-2022.md) | Phishing pages that copy the victim's browser, and which services were not fooled | R4, R6 | High |
 | [lopez-paz-2017](lopez-paz-2017.md) | Can a model tell two groups apart? A test for give-aways | R6 | High |
@@ -55,6 +58,8 @@ Sources that could not be opened go in the last table below. They are never used
 | [onaolapo-2016](onaolapo-2016.md) | 100 bait accounts, and how real thieves logged in to them | R6 | High |
 | [pelanovic-2025](pelanovic-2025.md) | A student thesis on our dataset; k-means was not run | R2 | Low |
 | [pendlebury-2019](pendlebury-2019.md) | Three rules for a fair test over time | R7 | High |
+| [peng-2026](peng-2026.md) | 180,000 made-up office logins on Kaggle | R7 | None: made up |
+| [pravmuthu-undated](pravmuthu-undated.md) | A program that makes takeover data | R7 | None: made up |
 | [ramanathan-2020](ramanathan-2020.md) | Honest people hit by lists of bad addresses | R3 | Medium |
 | [raschka-2018](raschka-2018.md) | Comparing two models on the same cases, with few cases | R7 | High |
 | [roelofs-2019](roelofs-2019.md) | 120 Kaggle contests: little harm from repeated looks, but tiny tests are the exception | R7 | Medium |
@@ -72,7 +77,7 @@ Sources that could not be opened go in the last table below. They are never used
 | [wei-2013](wei-2013.md) | Careful fraud in online banking, found with three joined models | R2, R4 | High |
 | [west-2010](west-2010.md) | Giving networks a bad name that fades | R3 | High |
 | [wiefling-2019](wiefling-2019.md) | What big websites do at an unusual login | R5 | Medium |
-| [wiefling-2022](wiefling-2022.md) | The paper behind our dataset | R1, R2, R3, R4, R5, R6 | Very high |
+| [wiefling-2022](wiefling-2022.md) | The paper behind our dataset | R1, R2, R3, R4, R5, R6, R7 | Very high |
 | [xu-2025](xu-2025.md) | Models that never saw a kind of attack mostly miss it | R4, R6 | Medium |
 | [yen-2013](yen-2013.md) | A method close to k-means that looks for odd computers in a company | R2 | Medium |
 | [zhao-2019](zhao-2019.md) | Ten years of reports about bad networks | R3 | Medium |
