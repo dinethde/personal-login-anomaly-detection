@@ -95,7 +95,8 @@ CLUES = FAR_AWAY_CLUES + PERSONAL_CLUES
 # No thief is needed for this choice. First logins are left out, because $m$ changes nothing there.
 
 # %%
-history = logins[["user", "time", "ip", *VALUES]]  # all successful logins, because a service does not know the bad ones at once
+# A person's history is all their successful logins, because a service does not know the bad ones at once
+history, daily = logins, data["daily"]
 february = history[history["time"] < FIRST_LEARNING_DAY].sort_values(["user", "time"])
 same_person = february["user"].eq(february["user"].shift())
 USUAL_RATE = float(february["ip"].ne(february["ip"].shift())[same_person].mean())
@@ -115,7 +116,12 @@ print(f"chosen: m = {M}. Usual rate of changing address in February: {USUAL_RATE
 # *The lowest average surprise wins. A small $m$ means that people's own habits are trusted quickly.*
 
 # %%
-clues_of_logins = build_clues(logins, history, daily, M, USUAL_RATE)
+def clues_for(events, data):
+    """The clues with the two settings chosen above."""
+    return build_clues(events, data["logins"], data["daily"], M, USUAL_RATE)
+
+
+clues_of_logins = clues_for(logins, data)
 logins["earlier_logins"] = clues_of_logins["earlier_logins"]
 save(clues_of_logins.loc[drawn_and_honest & (logins["period"] == "learn"), CLUES].describe().T[["min", "50%", "mean", "max"]].round(2),
      "02_clue_ranges")

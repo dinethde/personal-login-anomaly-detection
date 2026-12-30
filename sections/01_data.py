@@ -122,7 +122,6 @@ check("cleaning", "a digit in the name itself stays", "1Password", name_only("1P
 check("cleaning", "an empty name becomes unknown", "unknown", name_only(""))
 cleaned = clean_logins(raw)
 check("cleaning", "Namibia (NA) is not read as missing", True, "NA" in set(cleaned["country"]))
-daily = clean_daily(read("daily", "until_november"))
 print(f"{len(raw):,} rows before cleaning, {len(cleaned):,} after")
 example = raw.index[raw["browser"].str.startswith("Opera Mobile") & (raw["group"] == "drawn")][0]
 save(pd.DataFrame({"before": raw.loc[example], "after": cleaned.loc[example]}).fillna("").loc[cleaned.columns],
@@ -170,9 +169,23 @@ def period_of(times, test_start):
 
 
 PRACTICE_START = "2020-09-01"
-attack_rows = cleaned[cleaned["group"] == "attack"]
-logins = cleaned[cleaned["group"] != "attack"].sort_values(["user", "time"], kind="stable").reset_index(drop=True)
-logins["honest"] = logins["successful"] & ~logins["attack_ip"] & ~logins["theft"]
+
+
+def load(*periods):
+    """The cleaned tables that all later steps use, for one or more files of the sample."""
+    rows = pd.concat([clean_logins(read("logins", period)) for period in periods], ignore_index=True)
+    is_attack = rows["group"] == "attack"
+    logins = rows[~is_attack].sort_values(["user", "time"], kind="stable").reset_index(drop=True)
+    logins["honest"] = logins["successful"] & ~logins["attack_ip"] & ~logins["theft"]
+    return {
+        "logins": logins,
+        "attack_rows": rows[is_attack].reset_index(drop=True),
+        "daily": pd.concat([clean_daily(read("daily", period)) for period in periods], ignore_index=True),
+    }
+
+
+data = load("until_november")
+logins = data["logins"]
 logins["period"] = period_of(logins["time"], PRACTICE_START)
 
 drawn_people = np.unique(logins.loc[logins["group"] == "drawn", "user"])
