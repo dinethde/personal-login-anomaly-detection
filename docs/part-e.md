@@ -27,6 +27,8 @@ Country names in this data are random labels. The rows show what happens to **sm
 
 **Small countries carry the burden.** One in five honest logins from the smallest countries is stopped, about 30 times the rate of Norway. They are 2.5% of the honest logins but, by my calculation, almost half of all false alarms. The reason is in the design. The far-away specialist asks "is this rare for everybody?" and never "is it normal for this person?". So somebody who always logs in from a small country looks far away every time.
 
+The two later ideas (Part D) lowered this. In February 2021 the final system stopped 11.39% to 11.54% of honest logins in small countries (here: each country with under 1% of all honest logins). The best idea for them still stopped 9.47%. So the problem is smaller there, but not solved.
+
 **Protection is not equal either.** Four of the five simulated kinds only visit people who usually log in from Norway. So I cannot say how well people elsewhere are protected against them.
 
 **New people do not get more false alarms.** At a first login 0.77% are stopped, with 1 to 9 earlier logins about 1.0%, and with 10 or more about 1.3%. My earlier version stopped 2.77% of first logins with its best single clue. But new people are **less protected**: at a first login 41.1% to 46.6% of simulated far-away thieves are caught, and with 10 or more earlier logins 99.2% to 99.8%.
@@ -64,7 +66,8 @@ A person must be able to say "this was me". The reason in words helps: "an unusu
 | False alarms measured by country, device and history | Yes |
 | A ceiling of 3% for new people | Yes, checked |
 | A reason in words for each alarm | Yes |
-| A line for small countries | No |
+| Two ideas with fewer false alarms in small countries | Built and tested, not kept |
+| A separate line for small countries | No |
 | Second way to pass, appeal, review by a person | No |
 
 ## Sustainability
@@ -77,11 +80,11 @@ A person must be able to say "this was me". The reason in words helps: "an unusu
 |---|---|---|
 | Train the final system, with simulated thieves and line | about 4 s | about 40 J |
 | Judge 10,000 logins, from row to decision | about 1.1 s | about 11 J |
-| The whole notebook, one run | about 260 s | about 2,600 J |
+| The whole notebook, one run | about 430 s | about 4,300 J |
 
 I assumed 10 watts for one busy core, so only the rough size means anything. Times change a little with every run and more with another computer.
 
-At this speed a million logins take about two minutes. Training again every month costs almost nothing. Most of the cost is the research: contests, three seeds, version 2's methods for comparison, and many test runs. The large language model that helped me is not counted. I could not measure it, and it may be larger than all my runs together.
+At this speed a million logins take about two minutes. Training again every month costs almost nothing. Most of the cost is the research: contests, three seeds, two tests, version 2's methods for comparison, and many trial runs. The large language model that helped me is not counted. I could not measure it, and it may be larger than all my runs together.
 
 Choosing simple methods also saves energy. Boosting took longer to train than regression (Table B1) and caught less on later months.
 

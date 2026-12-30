@@ -59,7 +59,8 @@ The tests did not find everything. The final test stopped twice with an error be
 
 | Method | Honest stopped | Far-away | Same country | Copycat | Home network (hidden) | Slow and patient (hidden) |
 |---|---|---|---|---|---|---|
-| **Three specialists** | 1.06% to 1.08% | 80.5% to 81.3% | 31.6% to 32.1% | 28.4% to 30.7% | 16.1% to 17.2% | 8.6% to 9.3% |
+| **Version 3: three specialists** | 1.06% to 1.08% | 80.5% to 81.3% | 31.6% to 32.1% | 28.4% to 30.7% | 16.1% to 17.2% | 8.6% to 9.3% |
+| Without far-away | 0.98% to 0.99% | 73.3% to 73.6% | 34.7% to 35.6% | 31.5% to 33.7% | 21.8% to 22.1% | 11.5% to 12.5% |
 | Only far-away | 0.99% | 55.0% to 55.1% | 0.0% | 0.0% | 0.1% | 0.0% to 0.2% |
 | Only risky network | 1.18% | 1.4% to 1.9% | 21.4% to 22.1% | 21.0% to 22.6% | 0.0% | 0.5% |
 | Only careful | 1.18% to 1.19% | 78.0% to 78.4% | 34.1% to 36.4% | 30.2% to 33.2% | 36.6% to 38.1% | 18.7% to 20.3% |
@@ -81,7 +82,7 @@ Version 2's network score is one clue alone: how surprising is this network for 
 
 | Method | Honest stopped | Marked thefts | Far-away (simulated) | Same country (simulated) | Copycat (simulated) |
 |---|---|---|---|---|---|
-| **Three specialists** | 0.82% to 0.84% | **37 of 38** | 70.5% to 71.6% | 23.9% to 24.0% | 22.9% to 23.2% |
+| **Version 3: three specialists** | 0.82% to 0.84% | **37 of 38** | 70.5% to 71.6% | 23.9% to 24.0% | 22.9% to 23.2% |
 | Without far-away | 0.87% to 0.88% | 36 of 38 | 72.6% to 72.7% | 35.5% to 36.2% | 34.0% to 34.6% |
 | Without risky network | 0.95% to 0.97% | 28 of 38 | 76.0% to 76.4% | 17.1% to 18.0% | 14.9% to 15.5% |
 | Without careful | 0.82% | 37 of 38 | 22.4% to 22.9% | 25.8% to 26.0% | 25.8% to 26.7% |
@@ -110,6 +111,42 @@ Version 2's network score is one clue alone: how surprising is this network for 
 
 New people are treated much better than in version 2, and all three groups stay under my ceiling of 3%. The price is that more far-away thieves pass at a first login. The gain on hidden thieves comes **only from people with 10 or more earlier logins**. With 1 to 9, the system finds almost none of the home-network thieves, and version 2's single clue found slightly more.
 
+## Can it be improved?
+
+The final test showed two weak spots. Honest people in small countries were stopped too often, and the far-away specialist used up false alarms without bringing much. A separate review of the model gave five ideas. I built the two with the best evidence:
+
+- **Idea 1:** the far-away specialist judges only first logins. After that, the careful specialist knows the person.
+- **Idea 2:** the three warnings are added up, instead of taking only the highest. Two specialists who are both a little worried can then raise an alarm together.
+
+The rule for keeping an idea was written before I built them, but the rough numbers of the review were already known.
+
+*Table D6. The two ideas on the practice months, September to November 2020. All thieves but the marked thefts are simulated.*
+
+| | Honest stopped | Honest stopped, small countries | Marked thefts | Far-away | Same country | Copycat | Kept? |
+|---|---|---|---|---|---|---|---|
+| First version | 0.82% to 0.84% | 14.28% to 14.32% | 37 of 38 | 70.5% to 71.6% | 23.9% to 24.0% | 22.9% to 23.2% | |
+| Idea 1 | 0.90% | 9.56% to 9.66% | 36 of 38 | 74.2% to 74.4% | 34.6% to 34.8% | 33.2% to 33.6% | No: one marked theft less |
+| Idea 2 | 0.79% to 0.80% | 11.03% to 11.06% | 37 of 38 | 76.1% to 76.7% | 27.3% | 28.3% to 28.7% | **Yes** |
+
+Then the settings and a new rule were locked, and **February 2021** was opened, once. The month holds no marked theft. Version 2 had used it before, with other simulated thieves.
+
+*Table D7. The last test, February 2021. All thieves are simulated.*
+
+| | Honest stopped | Honest stopped, small countries | Far-away | Same country | Copycat | Home network (hidden) | Slow and patient (hidden) |
+|---|---|---|---|---|---|---|---|
+| **First version** | 0.71% to 0.72% | 11.39% to 11.54% | 84.0% to 85.9% | 21.7% to 23.3% | 18.7% to 20.8% | 21.4% to 21.6% | 11.3% to 12.4% |
+| Idea 1 | 1.06% to 1.08% | 9.47% | 83.0% to 84.3% | 34.9% to 36.7% | 32.4% to 34.5% | 25.2% to 26.4% | 13.9% to 14.5% |
+| Idea 2 | 0.82% to 0.83% | 10.80% | 83.7% to 85.4% | 26.7% to 28.9% | 27.2% to 28.2% | 11.5% to 12.4% | 8.2% to 9.2% |
+| Version 2: network score | 1.18% | 15.53% | 82.1% to 83.4% | 5.2% to 6.3% | 5.2% to 6.2% | 9.5% to 10.7% | 3.9% to 5.4% |
+
+**The improvement did not hold.** Idea 2 failed two of its five conditions. On average over the five kinds it was not better with every seed (0.3 points worse with the weakest), and it caught 9.6 points fewer home-network thieves. My reading: a careful thief worries only one specialist. When warnings are added up, one voice counts for less.
+
+**The first version stays.** In February it met all four conditions against version 2's best method: 0.71% to 0.72% of honest logins stopped, and at least 9.2 points more hidden thieves. This does not wipe out the missed condition of the final test. Together, the two tests say that its false alarms move between about 0.7% and 1.1% from month to month.
+
+Idea 1 looks good for hidden thieves in February, but it also stopped far more honest logins. It had lost before, and I do not choose again after seeing the result. It is worth testing on new data.
+
+**What I learnt:** the practice months could not show this fault, because I had kept the hidden thieves out of them. That is what hidden thieves are for.
+
 ## What the results mean
 
 **Different thieves need different clues.** Without the risky network, marked thefts fall from 37 to 28. Without the careful specialist, simulated far-away thieves fall from about 71% to about 23%. So each of these two adds something.
@@ -129,7 +166,7 @@ New people are treated much better than in version 2, and all three groups stay 
 ## Insights for login security
 
 1. **Remember where confirmed thefts came from.** This one count found most of the marked thefts and needs no trained model. A service must decide how fast it confirms thefts, because a slower answer catches less.
-2. **Set the line for everybody, and watch it every month.** A line drawn on November gave 1.07% in December and January, not 1%. A service should measure this and move the line.
+2. **Set the line for everybody, and watch it every month.** A line drawn on November gave 1.07% in December and January. A line drawn on January gave about 0.72% in February. A service should measure this and move the line.
 3. **Ask, do not block.** A made-up example: if 1 login in 10,000 were a copycat, a million logins would hold 100 of them. The system would catch about 30 and stop about 10,700 honest logins. So about 1 alarm in 360 would be a thief.
 4. **Do not trust a new network at once.** The slow thief gets in because one accepted login makes his network familiar. A new network could count as familiar only after a passed second proof. Waiting a week was tried on the practice months, and it did not help.
 5. **Protect the steps after login too.** Most simulated copycats pass. Changing a password or paying should need its own check.
@@ -149,7 +186,7 @@ New people are treated much better than in version 2, and all three groups stay 
 - **Few marked thefts, all seen before.** No new real theft was available, so I cannot say how the system does on new ones.
 - **My own simulated thieves.** They show which tricks the clues can see. They do not show how often real thieves use them.
 - **Seven days until a theft is confirmed** is a guess. The data does not say.
-- **Choices made on the practice months** make those results look a little too good.
+- **Choices made on the practice months** make those results look a little too good. Table D7 shows how a gain there can disappear.
 - **The same people** appear in learning and test months, with later logins.
 - **Honest people share networks with thieves.** In the practice months, one network in Norway caused 126 false alarms for 75 people at a 0.3% line, and not one marked theft was caught there.
 - **Small countries pay most.** Part E shows this.

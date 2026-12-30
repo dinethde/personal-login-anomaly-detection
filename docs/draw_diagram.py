@@ -52,7 +52,7 @@ row(8.1, GREY, [
     ("3. Split by date", "History, learning, a month\nfor the alarm line, test.\n7 days between the last three"),
     ("4. Make clues", "10 numbers from earlier\nlogins: rare for everybody?\nUnusual for this person?"),
 ])
-lane(4.95, "LEARN: only from months before the test", BLUE)
+lane(4.95, "LEARN: from earlier months. Methods chosen up to November", BLUE)
 row(5.1, BLUE, [
     ("5. Simulated thieves", "Far-away, same country and\ncopycat, each in the place\nof a real honest login"),
     ("6. Contests", "Simple rule or k-means?\nPlain or fairer share?\nRegression or boosting?"),
@@ -61,8 +61,8 @@ row(5.1, BLUE, [
 ])
 lane(1.95, "JUDGE: later months", ORANGE)
 row(2.1, ORANGE, [
-    ("9. A login arrives", "An honest login, a marked\ntheft, or a simulated thief\n(also two hidden kinds)"),
-    ("10. Three scores", "Each specialist gives its\nscore, put on one scale\nfrom 0 to 1"),
+    ("9. A login arrives", "Honest, marked theft or\nsimulated thief (also hidden\nkinds). Same cleaning, clues"),
+    ("10. Three scores", "Each on one scale, 0 to 1.\nConfirmed thefts feed the\nrisky network after 7 days"),
     ("11. The highest counts", "It is enough if one\nspecialist is very sure"),
     ("12. Decide", "Above the line: ask for a\nsecond proof, with a reason.\nBelow: let the person in"),
 ])
