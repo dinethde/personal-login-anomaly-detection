@@ -1,0 +1,4 @@
+,training (seconds),"scoring 10,000 logins (seconds)"
+k-means,0.0687,0.0008
+logistic regression,0.0478,0.0009
+gradient boosting,0.6584,0.0414
