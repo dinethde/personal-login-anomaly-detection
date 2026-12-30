@@ -151,5 +151,5 @@ Each job is a competition. The winner is chosen on earlier months only.
 
 | Task | What it gives |
 |---|---|
-| [7.1](tasks/7.1.md) | Our own marks, and the faults fixed |
+| [7.1](tasks/7.1.md) | Our own marks, a review of the model with ideas to improve it, and the faults fixed |
 | [7.2](tasks/7.2.md) | The demo, and the file handed in by **you** |

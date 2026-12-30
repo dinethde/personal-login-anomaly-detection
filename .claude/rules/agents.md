@@ -8,4 +8,5 @@
 - **Several agents also to write (step 6) and to score (step 7),** when the owner says yes for version 3. Never more than four at a time.
 - Each agent gets one card, or one part of the report (6.1), and writes one file of its own. It does not change code, results, the plan or another agent's file.
 - An agent cannot see our chat. Its brief names the card, the files to read, the file to write, and the rules in `accuracy.md`.
+- **The model reviewer (7.1) is one agent** and did not build the model. It sees the code, results and research, may search the web, and writes only `docs/model-review.md`.
 - Markers see only the notebook, the brief and `RUBRIC.md`: not each other's marks, earlier marks or our chat.
