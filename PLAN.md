@@ -1,7 +1,7 @@
 # Plan: find the patterns
 
 **Question:** which clues, together, separate thefts from honest logins?
-**Status:** set up. Waiting for the owner's answers in section 2. Nothing is built before that.
+**Status:** set up and decided. Building starts only when the owner says "start".
 
 Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs fixing · ⏸ waiting for the owner
 
@@ -11,33 +11,46 @@ Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs
 - No autoencoder in this study.
 - The study has its own branch.
 
-## 2. Decisions for the owner
+## 2. Decisions of the owner
 
-| # | Decision | Suggestion | Your choice |
+| # | Decision | Choice | Status |
 |---|---|---|---|
-| 1 | Which months? | Find patterns in February to August. Check them in September to November. Do not open December to February | |
-| 2 | Who is kept out? | A random 1 in 5 people, never used here, so that a later version has new people to be tested on | |
-| 3 | Which clues go in? | The lists in section 3 | |
-| 4 | How many groups? | Try 10, 30 and 100 and show all three | |
-| 5 | When is a pattern worth keeping? | Its groups hold at least 1 in 4 marked thefts and at most 1% of honest logins, in both periods | |
+| 1 | Which months? | Find patterns in February to August. Check them in September to November. Do not open December to February | Accepted, 30 Dec |
+| 2 | Who is kept out? | A random 1 in 5 people, never used here, so that a later version has new people to be tested on | Accepted, 30 Dec |
+| 3 | Which clues go in? | Every column of the file, as in section 3 | Accepted, 30 Dec |
+| 4 | How many groups? | Try 10, 30 and 100 and show all three | Accepted, 30 Dec |
+| 5 | When is a pattern worth keeping? | Its groups hold at least 1 in 4 marked thefts and at most 1% of honest logins, in both periods | Accepted, 30 Dec |
 
-## 3. Suggested clues
+## 3. Clues
+
+Version 2 cut the version numbers off and dropped several columns. This study keeps every detail.
+
+| Column | How it is used |
+|---|---|
+| Full browser string, browser with version, system with version | Yes, next to the short names of version 2 |
+| Address, country, network, device | Yes |
+| Login success | Yes, to count failed tries before a login |
+| Time | Yes, with care: the makers of the data say the times contain randomness |
+| Region, city | Tried, not trusted: they come from generated addresses and are blank for 34% of honest logins |
+| Round-trip time | Looked at only: blank for 92.5% of honest logins, and assigned at random |
+| User ID | Only to link the logins of one person |
+| Theft mark, attack-address mark | **Never a clue.** They are the answer key, used after the groups are made |
+
+k-means needs numbers, so each value becomes: is it new for this person, how rare is it among everybody, and how suddenly did it appear?
 
 | What is grouped | Clues |
 |---|---|
-| **Logins** | New, unusual and rare values for country, network, browser, system and device; new address; how often this person's address changes; number of earlier logins; days since the last login; failed tries just before |
+| **Logins** | The three numbers above for each column; how often this person's address changes; number of earlier logins; days since the last login; failed tries just before |
 | **People** | Number of logins; how many countries, networks, addresses and devices they use; how often these change; how regularly they log in |
 | **Networks** | Number of logins and accounts; share of failed tries; accounts per address; share of first-time visitors; how long the network has been seen |
-
-**Never a clue:** the theft mark and the attack-address mark. They are the answer key, used only after the groups are made.
 
 ## 4. Tasks
 
 | # | Task | How to check it | Status |
 |---|---|---|---|
 | 1 | Set up the branch, rules, package list and plan | Files are there, the git hooks work, `dev-v2` is unchanged | ✅ |
-| 2 | Answer section 2 | Every row has a choice | ⏸ |
-| 3 | Read the full file, clean it with version 2's rules, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
+| 2 | Answer section 2 | Every row has a choice | ✅ |
+| 3 | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
 | 4 | Build the clues from earlier logins only | Tiny examples with known answers; 200 logins counted again the slow way | ⬜ |
 | 5 | Group networks, then people, then logins | Same seed gives the same groups; other seeds give similar ones; the marks are not among the inputs | ⬜ |
 | 6 | Run Isolation Forest on the logins | Same seed, same scores | ⬜ |
@@ -52,7 +65,8 @@ pattern may only show how we made them.
 
 ## 5. Honest limits
 - Grouping finds **unusual** logins, not thieves. Most unusual logins are honest.
-- There are only 141 marked thefts from February to November, so one group may look good by luck.
+- There are only 141 marked thefts from February to November, 140 of them successful logins, so one group may look good by luck.
 - September to November was already looked at in versions 1 and 2, and some patterns were tested on both periods on 30 December.
   That check is therefore not a fresh exam, for the kept-out people either.
+- Patterns fade. One exact browser string is on 87 of the 140 successful marked thefts, but on 76 of 106 before 8 September and only 11 of 34 after.
 - The service's own team marked the thefts. A pattern may partly show how they searched.
