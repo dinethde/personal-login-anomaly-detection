@@ -1,7 +1,7 @@
 # One agent or many
 - **Research (step 1): four agents side by side,** two cards each. The owner asked for this on 30 December 2026, to be faster.
-  - First each agent researches its cards and writes the source files and notes. Then each checks the cards of **another** agent, never its own.
-  - Pairs: R1 and R5, R2 and R3, R4 and R6, R7 and R8.
+  - First each agent researches its cards and writes the source files and notes. Then each checks the cards of **another** agent, never its own, and writes the result in `research/checks/R<number>.md`.
+  - Who does and who reviews what is in section 1 of the plan.
   - A source that two cards need has one file. Who finds it already there adds to it and removes nothing.
   - The main session keeps the source list, the cards, the plan, `research/answers.md` and all commits.
 - **Building and testing: one agent,** one card at a time, in order.

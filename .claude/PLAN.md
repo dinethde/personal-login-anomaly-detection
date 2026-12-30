@@ -10,7 +10,7 @@ One login → clues → three specialists → final model → one risk score →
 
 | Step | Finished when | Status |
 |---|---|---|
-| 1. Research | All eight cards pass their check | 🔄 Started 30 December |
+| 1. Research | All eight cards pass their check | ⬜ Waiting for your "start" |
 | 2. Lock decisions | You have filled in every "Your choice" | ⬜ |
 | 3. Plan the build | The rules in section 3 are final and you approve the cards | ⬜ |
 | 4. Clean and build | The notebook runs from top to bottom | ⬜ |
@@ -22,7 +22,7 @@ Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs
 The status of each task is at the top of its card. What we already know is in `research/starting-point.md`.
 
 ## 1. Research
-Each card has one question. No building and no training. Four agents work side by side, two cards each, and then check each other's cards (`rules/agents.md`). Everything useful is stored in the repo, **in depth**, so that nobody has to open a source twice:
+Each card has one question. No building and no training. Everything useful is stored in the repo, **in depth**, so that nobody has to open a source twice:
 
 | What | Where |
 |---|---|
@@ -40,6 +40,19 @@ Each card has one question. No building and no training. Four agents work side b
 | [R6](tasks/R6.md) | Which kinds of simulated thief are believable, and which should stay hidden? | 8 |
 | [R7](tasks/R7.md) | What can still be a fair final test? | 2 and 9 |
 | [R8](tasks/R8.md) | What can be reused from version 2 and the pattern search? | 1 |
+
+**How it runs, to be fast:** four agents at the same time, then a review. Nobody checks their own work.
+
+| Agent | 1. Researches and writes | 2. Then reviews |
+|---|---|---|
+| A | R1 and R5 | R2 and R3 |
+| B | R2 and R3 | R4 and R6 |
+| C | R4 and R6 | R7 and R8 |
+| D | R7 and R8 | R1 and R5 |
+
+1. **Research and write:** each agent reads its sources and writes the source files and notes right away.
+2. **Review:** when all four are finished, each opens the sources of another agent again, compares them with the text, corrects clear slips, and writes what it found in `research/checks/`.
+3. **Put together:** the main session settles what is left, fills in the source list and the cards, and writes `research/answers.md`. Then it stops for your decisions.
 
 **Finished when** every source has its own file, every card has its note, and `research/answers.md` gives you a suggestion for each decision.
 
