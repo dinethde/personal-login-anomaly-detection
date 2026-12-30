@@ -224,3 +224,6 @@ __marimo__/
 
 # One folder per working branch when several agents work at once
 .worktrees/
+
+# Logs and state of running jobs
+.claude/state/
