@@ -25,6 +25,6 @@ if tries > 3:
     switch.write_text("on")
     sys.exit()
 switch.write_text(f"on {tries} {now}")
-nxt = min(left, key=lambda c: (c[0] != "R", c))  # research first
+nxt = min(left, key=lambda c: (c[0] != "R", len(c), c))  # research first
 print(json.dumps({"decision": "block", "reason": f"/run-plan is on and {len(left)} cards are not finished. Go on with card {nxt}. "
       "If you must wait for a job, an agent or the user, write `wait` to .claude/state/run first."}))
