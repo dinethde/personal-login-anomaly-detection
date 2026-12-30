@@ -1,7 +1,7 @@
 # The research in one page
 
 For the owner, 30 December 2026. Eight questions, 74 sources. Almost all were opened by one agent and again by another.
-These are suggestions. Decided so far: 3, 5, 6 and 7; the plan has your choices, and they win over this page. **You decide** the rest: fill in "Your choice" in section 2 of the [plan](../.claude/PLAN.md).
+These are suggestions. Decided so far: 1, 2, 3, 5, 6, 7 and 9; the plan has your choices, and they win over this page. **You decide** the rest: fill in "Your choice" in section 2 of the [plan](../.claude/PLAN.md).
 
 ## Four things to know first
 1. **Version 2's "1% false alarms" was not 1% of everybody.** It held for people with a long history. Among all honest logins it was roughly 3.2% (network score), 4.3% (regression) and 7.0% (tree), September to November. So "29 of 34" is not yet the number to beat: version 2 must be measured again at a true 1%. ([R8](notes/R8.md))
@@ -21,7 +21,7 @@ These are suggestions. Decided so far: 3, 5, 6 and 7; the plan has your choices,
 | 6 | Joining the scores | **"Alarm if any is very sure", with the 1% divided among the three.** Compare it with a sum of only the high scores and with a small regression. Always show the best single specialist | A trained top model is the riskiest choice with so few thefts ([R1](notes/R1.md)) |
 | 7 | New users | **Start with "normal for everybody", and trust the person's own past more with each login.** The third specialist is silent at a first login. The 1% counts **all** honest logins, with a ceiling for new people | 29 of the 34 later victims had fewer than 10 earlier logins ([R5](notes/R5.md)) |
 | 8 | Simulated thieves | **Training: far-away, same country, copycat. Hidden: home network, and slow and patient. Drop "same device"** | In our data "same device" is the same as the copycat. Version 2 already scored home network, so only slow and patient is new ([R6](notes/R6.md)) |
-| 9 | Final test | **Two tests with two names.** "Real thieves, seen": month by month. "New thieves, simulated": December to February, opened once | No real theft in our file is new to us ([R7](notes/R7.md)) |
+| 9 | Final test | **Two tests with two names.** "Real thefts": month by month. "Simulated thieves": December to February, opened once | No real theft in our file is new to us ([R7](notes/R7.md)) |
 | 10 | Success | **At a true 1% of all honest logins:** at least as many real thefts as version 2's best at the same limit, and clearly more of the new simulated thieves. Never write "proven better" on real thefts | See points 1 and 2 above |
 
 **The smallest version:** the ranked rule, the share of earlier thefts, logistic regression, joined by "any is very sure", against version 2 at the same true 1%. Everything else comes later, if time is left.

@@ -61,15 +61,15 @@ Each card has one question. No building and no training. Everything useful is st
 
 | # | Decision | My suggestion after the research | Your choice |
 |---|---|---|---|
-| 1 | Is version 3 for the 6 January hand-in, or for later? | Yes, but build the smallest version first (end of section 3). Code stops on the evening of 2 January. If it does not run by then, hand in version 2 | |
-| 2 | Which data? | The Norway logins, all people, February 2020 to February 2021. No second dataset: we found none that fits | |
+| 1 | Is version 3 for the 6 January hand-in, or for later? | Yes, but build the smallest version first (end of section 3). Code stops on the evening of 2 January. If it does not run by then, hand in version 2 | **Build everything, without a stop day for code** (30 Dec) |
+| 2 | Which data? | The Norway logins, all people, February 2020 to February 2021. No second dataset: we found none that fits | **The Norway logins** (30 Dec) |
 | 3 | Far-away thief: which techniques compete? | A ranked rule, "rare country and rare network", is the one to beat. K-means and an autoencoder challenge it with the same clues | **K-means, compared with the simple rule. No autoencoder** (30 Dec) |
 | 4 | Risky network: which counts compete? | The plain share of earlier thefts, and one pulled towards the average for small networks. Both wait 7 days, and old thefts fade | |
 | 5 | Careful thief: which techniques compete? | Logistic regression, one tree, many trees (gradient boosting), and a simple rule. At a tie the simpler one wins | **Logistic regression against gradient boosting. At a tie, regression. One tree is the backup if boosting is too hard to explain** (30 Dec) |
 | 6 | How are the scores joined? | "Alarm if any specialist is very sure", with the 1% divided among them, compared with a sum of the high scores and a small logistic regression. The best single specialist is always shown | **"Alarm if any is very sure", sharing the 1%** (30 Dec) |
 | 7 | How are new users scored? | Rely on what is normal for everyone, and more on the person with each login. The third specialist is silent at a first login. The 1% counts all honest logins, with a ceiling for new people | **As suggested. New people are also in the training data. The ceiling is chosen later, on numbers from earlier months** (30 Dec) |
 | 8 | Which simulated thieves? | Far-away, same country, copycat. Hidden from all training: home network, and slow and patient. "Same device" is dropped: in our data it equals the copycat | |
-| 9 | What is the final test? | Two tests with two names. "Real thieves, seen": month by month. "New thieves, simulated": December to February, opened once | |
+| 9 | What is the final test? | Two tests with two names. "Real thefts": month by month. "Simulated thieves": December to February, opened once | **Test on both: real thefts and simulated thieves. The real thefts are not labelled "seen"** (30 Dec) |
 | 10 | What counts as success? | At a true 1% of all honest logins: at least as many real thefts as version 2's best at the same limit, and clearly more of the new simulated thieves. No "proven better" on real thefts | |
 
 ## 3. Plan the build
@@ -104,8 +104,8 @@ Each job is a competition. The winner is chosen on earlier months only.
 - **Always shown apart:** each kind of thief; 0, 1 to 9 and 10 or more earlier logins; the main theft country and all others. Marked and simulated thieves are never added together.
 - **Few thefts:** write "x of y" beside every share.
 
-### The smallest version that still answers the question
-If time runs out, stop after this and leave the rest as "future work": k-means beside the simple rule, the share of earlier thefts, and logistic regression, joined by "any is very sure",
+### The order of building
+The owner wants everything built. Build this part first, so that something always works: k-means beside the simple rule, the share of earlier thefts, and logistic regression, joined by "any is very sure",
 tested against version 2 with one part removed at a time.
 
 ## 4. Clean and build
