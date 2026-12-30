@@ -1,0 +1,10 @@
+#!/bin/sh
+# main and dev (version 1) are never pushed from here. dev-v2 and dev-v3 were pushed once, to create them; after that they only receive pull requests.
+while read -r _ _ remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main) echo "Push stopped: only the owner changes main."; exit 1 ;;
+    refs/heads/dev) echo "Push stopped: dev holds the finished version 1."; exit 1 ;;
+    refs/heads/dev-v2|refs/heads/dev-v3) case "$remote_sha" in *[!0]*) echo "Push stopped: open a pull request instead."; exit 1 ;; esac ;;
+  esac
+done
+exit 0

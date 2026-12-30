@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# One folder per working branch
+.worktrees/
+
+# Tables cut from the 9 GB file: large, and made again by the code
+data/
+
+# Logs and state of running jobs
+.claude/state/
