@@ -6,7 +6,7 @@ sys.dont_write_bytecode = True
 from git_rules import git_problem
 
 d = json.load(sys.stdin)
-root = Path(__file__).resolve().parents[2]
+root = Path(__file__).resolve().parents[3]  # the folder that holds this repo and the raw dataset
 inp = d.get("tool_input", {})
 why = None
 if d.get("tool_name") == "Bash":
