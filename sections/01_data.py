@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 started = time.perf_counter()
-OPENED = ["until_november"]  # the lock: "final_test" is added once in card 5.2, and "february" once in card 7.2
+OPENED = ["until_november"]  # the lock: other months are only added here when their test begins
 
 SEED = 42
 HOME = "NO"  # Norway, where most people of this service log in from

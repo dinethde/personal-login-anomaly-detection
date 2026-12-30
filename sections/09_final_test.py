@@ -1,7 +1,8 @@
 # %% [markdown]
 # # 9. The final test: December and January
 # These two months were not used for any choice. All settings and the rule for winning were written in `docs/decisions.md` and saved in git
-# **before** this file was opened. It was opened once.
+# **before** this file was opened. Two earlier runs stopped with a code error before they showed any result. The repairs changed no setting and
+# are written there too. The results below come from the first run that finished.
 #
 # * There are **no marked thefts** in these months. So this test only shows the false alarms on real honest logins, and the catches of
 #   **simulated** thieves.
@@ -82,7 +83,7 @@ save(false_alarms_by(final_counts, "device"), "09_device")
 caught = final_counts[(final_counts["method"] == "version 3") & ~final_counts["kind"].isin(["marked thefts"])]
 kinds = [kind for kind in caught["kind"].unique() if kind != "honest"]
 bars = pd.DataFrame({name: shares.loc[name, kinds].mean() for name in ("version 3", "only risky network", RIVAL)})
-figure, axis = plt.subplots(figsize=(9, 3.8))
+figure, axis = plt.subplots(figsize=(11, 3.8))
 bars.rename(index=lambda kind: kind.replace(" (simulated)", "\n(simulated)").replace(", ", "\n")).plot.bar(ax=axis, rot=0, width=0.8)
 axis.set(ylabel="share caught", ylim=(0, 1), title="Simulated thieves caught, December and January, limit 1% false alarms")
 axis.legend(fontsize=8, ncols=3)
@@ -109,23 +110,13 @@ print(f"honest logins stopped: {per_person[:, 0].sum() / per_person[:, 1].sum():
 # %%
 import pickle
 
-
-def middle_time(action):
-    """The middle one of three measured times, in seconds."""
-    times = []
-    for _ in range(3):
-        begin = time.perf_counter()
-        action()
-        times.append(time.perf_counter() - begin)
-    return sorted(times)[1]
-
-
 ten_thousand = final_honest.head(10_000)
 cost = {
     "training, with simulated thieves and line (seconds)": middle_time(lambda: train_system(final_data, "2020-12-01", SEEDS[0])),
     "10,000 logins from row to decision (seconds)": middle_time(lambda: judge(final_system, clues_for(ten_thousand, final_data), final_data)),
     "regression model (kilobytes)": len(pickle.dumps(final_system["model"])) / 1e3,
-    "sample files, all periods (megabytes)": sum(path.stat().st_size for path in Path("sample").glob("*.gz")) / 1e6}
+    "sample files, all periods (megabytes)": sum(path.stat().st_size for path in Path("sample").glob("*.gz")) / 1e6,
+    "the whole notebook up to here (seconds)": time.perf_counter() - started}
 save(pd.Series(cost, name="measured").round(1).to_frame(), "09_cost")
 
 # %% [markdown]

@@ -93,6 +93,8 @@ save(pd.DataFrame.from_dict({name: result_row(lambda clues: judge(only(system, m
                              for name, members in teams.items()}, orient="index"), "07_alone")
 
 # %% [markdown]
+# *Marked thefts as "x of y", simulated thieves as a share. The three together catch the most marked thefts.*
+#
 # ## One login, from the raw row to the decision
 # A marked theft and an honest login of the practice months. The reason is given in words, so that a person at the help desk can use it.
 

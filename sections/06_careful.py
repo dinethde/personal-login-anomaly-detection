@@ -177,6 +177,10 @@ silent = pd.DataFrame({"earlier_logins": [0, 1]} | {clue: [5.0, 5.0] for clue in
 check("careful thief", "silent at a first login, not at a second", [1.0, 0.0],
       np.isneginf(careful_score(regression, silent)).astype(float).tolist())
 
+# %% [markdown]
+# *"points" is how much each clue adds to the score of one simulated copycat: distance from the average, in spreads, times the weight.*
+
+# %%
 assert set(table["kind"]) == {"honest", *TRAINING_KINDS}  # no hidden thief
 assert not set(training_honest["user"]) & set(aside_people)
 assert training_table(training_honest, data, SEED).equals(table)
