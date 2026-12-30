@@ -79,8 +79,8 @@ The steps and the full check of each task are in its card.
 | [6](tasks/6.md) | Run Isolation Forest on the logins | Same seed, same scores | ✅ |
 | [7](tasks/7.md) | Bring in the answer key: thefts and honest logins in each group | Totals equal the counts of task 3 | ✅ |
 | [8](tasks/8.md) | Check the kept patterns in September to November | The rule of decision 5, with groups fixed before looking | 🔄 |
-| [9](tasks/9.md) | Research the findings: who saw the same, who saw the opposite, and why. Use `/ego-browser` | Same as R1, and the results did not change | ⬜ |
-| [10](tasks/10.md) | Only then write one page of findings: which clues and methods to use next | Every number comes from a saved table; the owner can explain it | ⬜ |
+| [9](tasks/9.md) | Research the findings: who saw the same, who saw the opposite, and why. Use `/ego-browser` | Same as R1, and the results did not change | ✅ |
+| [10](tasks/10.md) | Only then write one page of findings: which clues and methods to use next | Every number comes from a saved table; the owner can explain it | 🔄 |
 
 Simulated copycats are placed into the finished groups separately in task 7. They never help to make the groups, because their
 pattern may only show how we made them.
