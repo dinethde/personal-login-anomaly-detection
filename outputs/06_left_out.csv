@@ -1,0 +1,7 @@
+kind (simulated),method,in the training,left out,fall
+far-away,logistic regression,0.788,0.0,0.788
+far-away,gradient boosting,0.79,0.0,0.79
+same country,logistic regression,0.287,0.115,0.172
+same country,gradient boosting,0.249,0.182,0.067
+copycat,logistic regression,0.264,0.076,0.188
+copycat,gradient boosting,0.218,0.149,0.069
