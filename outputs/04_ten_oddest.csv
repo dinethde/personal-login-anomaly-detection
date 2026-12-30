@@ -1,0 +1,11 @@
+rank,score,earlier logins,new values,why it is odd
+1,0.699,93,2,"high rare device (+12.3), high rare system name (+10.1), high rare browser name (+9.4), high sudden browser name (+7.2)"
+2,0.699,116,0,"high sudden network (+13.7), high rare device (+12.2), high rare system name (+10.0), high rare browser name (+8.9)"
+3,0.699,117,0,"high sudden network (+13.7), high rare device (+12.2), high rare system name (+10.0), high rare browser name (+8.9)"
+4,0.695,91,2,"high rare device (+12.3), high rare system name (+10.1), high rare browser name (+9.4), high sudden browser name (+7.2)"
+5,0.694,129,1,"high rare device (+12.2), high rare system name (+9.9), high sudden system name (+9.4), high rare browser name (+8.8)"
+6,0.694,1,6,"high rare device (+11.7), high rare system name (+10.6), high sudden system name (+9.4), high rare browser name (+7.6)"
+7,0.693,2,6,"high rare device (+11.7), high rare system name (+10.7), high sudden system name (+9.3), high rare browser name (+7.6)"
+8,0.693,97,0,"high rare device (+12.3), high sudden network (+11.7), high rare system name (+10.1), high rare browser name (+9.4)"
+9,0.693,122,1,"high rare device (+12.2), high rare system name (+10.0), high rare browser name (+8.9), high sudden system name (+8.7)"
+10,0.691,212,0,"high sudden network (+12.6), high rare device (+11.9), high rare system name (+9.6), high rare browser name (+7.9)"
