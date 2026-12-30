@@ -1,7 +1,7 @@
 # The research in one page
 
 For the owner, 30 December 2026. Eight questions, 74 sources. Almost all were opened by one agent and again by another.
-These are suggestions. Decided so far: 1, 2, 3, 5, 6, 7 and 9; the plan has your choices, and they win over this page. **You decide** the rest: fill in "Your choice" in section 2 of the [plan](../.claude/PLAN.md).
+These are suggestions. **All ten are decided.** Your choices are in section 2 of the [plan](../.claude/PLAN.md), and they win over this page.
 
 ## Four things to know first
 1. **Version 2's "1% false alarms" was not 1% of everybody.** It held for people with a long history. Among all honest logins it was roughly 3.2% (network score), 4.3% (regression) and 7.0% (tree), September to November. So "29 of 34" is not yet the number to beat: version 2 must be measured again at a true 1%. ([R8](notes/R8.md))
