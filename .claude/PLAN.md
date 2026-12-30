@@ -10,8 +10,8 @@ One login → clues → three specialists → final model → one risk score →
 
 | Step | Finished when | Status |
 |---|---|---|
-| 1. Research | All eight cards pass their check | ⬜ Waiting for your "start" |
-| 2. Lock decisions | You have filled in every "Your choice" | ⬜ |
+| 1. Research | All eight cards pass their check | ✅ 30 December 2026 |
+| 2. Lock decisions | You have filled in every "Your choice" | ⏸ Waiting for you |
 | 3. Plan the build | The rules in section 3 are final and you approve the cards | ⬜ |
 | 4. Clean and build | The notebook runs from top to bottom | ⬜ |
 | 5. Test | The final test is opened once and the results are saved | ⬜ |
@@ -57,20 +57,20 @@ Each card has one question. No building and no training. Everything useful is st
 **Finished when** every source has its own file, every card has its note, and `research/answers.md` gives you a suggestion for each decision.
 
 ## 2. Lock decisions
-**You decide.** The suggestions are first guesses, updated after the research.
+**You decide.** The suggestions were updated after the research. The reasons are in [`research/answers.md`](../research/answers.md).
 
-| # | Decision | My suggestion for now | Your choice |
+| # | Decision | My suggestion after the research | Your choice |
 |---|---|---|---|
-| 1 | Is version 3 for the 6 January hand-in, or for later? | Aim for it. Hand in version 2 if version 3 is not finished and better by the day you choose. The old stop for code changes was 2 January, which is very tight for this whole plan | |
-| 2 | Which data? | The Norway logins, all people, February 2020 to February 2021. Ask before downloading a second dataset | |
-| 3 | Far-away thief: which techniques compete? | A simple rule, k-means, an autoencoder | |
-| 4 | Risky network: which counts compete? | A plain count, and one adjusted for small networks | |
-| 5 | Careful thief: which techniques compete? | Logistic regression, one tree, many trees (gradient boosting) | |
-| 6 | How are the scores joined? | A small logistic regression, compared with "alarm if any specialist is very sure" | |
-| 7 | How are new users scored? | Rely on what is normal for everyone, and more on the person with each login | |
-| 8 | Which simulated thieves? | Far-away, same country, copycat, same device. Hidden from all training: home network, and slow and patient | |
-| 9 | What is the final test? | R7 must answer this first: no marked theft in our file is untouched | |
-| 10 | What counts as success? | At the same 1%, catch more than version 2's best method on that test, and not be clearly worse for new users | |
+| 1 | Is version 3 for the 6 January hand-in, or for later? | Yes, but build the smallest version first (end of section 3). Code stops on the evening of 2 January. If it does not run by then, hand in version 2 | |
+| 2 | Which data? | The Norway logins, all people, February 2020 to February 2021. No second dataset: we found none that fits | |
+| 3 | Far-away thief: which techniques compete? | A ranked rule, "rare country and rare network", is the one to beat. K-means and an autoencoder challenge it with the same clues | |
+| 4 | Risky network: which counts compete? | The plain share of earlier thefts, and one pulled towards the average for small networks. Both wait 7 days, and old thefts fade | |
+| 5 | Careful thief: which techniques compete? | Logistic regression, one tree, many trees (gradient boosting), and a simple rule. At a tie the simpler one wins | |
+| 6 | How are the scores joined? | "Alarm if any specialist is very sure", with the 1% divided among them, compared with a sum of the high scores and a small logistic regression. The best single specialist is always shown | |
+| 7 | How are new users scored? | Rely on what is normal for everyone, and more on the person with each login. The third specialist is silent at a first login. The 1% counts all honest logins, with a ceiling for new people | |
+| 8 | Which simulated thieves? | Far-away, same country, copycat. Hidden from all training: home network, and slow and patient. "Same device" is dropped: in our data it equals the copycat | |
+| 9 | What is the final test? | Two tests with two names. "Real thieves, seen": month by month. "New thieves, simulated": December to February, opened once | |
+| 10 | What counts as success? | At a true 1% of all honest logins: at least as many real thefts as version 2's best at the same limit, and clearly more of the new simulated thieves. No "proven better" on real thefts | |
 
 ## 3. Plan the build
 These are drafts. They become final after step 2, before any result is seen.
