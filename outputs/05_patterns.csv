@@ -1,0 +1,15 @@
+,groups,thefts,caught,share caught,honest inside,passes,victims,networks,thefts without known browser,caught without known browser,honest inside without known browser
+networks 10,5,87,33,0.379,0.00931,True,33,19,26,4,0.0093
+networks 30,15,87,39,0.448,0.00819,True,39,22,26,6,0.00819
+networks 100,22,87,44,0.506,0.00845,True,44,24,26,8,0.00844
+people 10,1,87,2,0.023,0.00238,False,2,2,26,1,0.00238
+people 30,3,87,4,0.046,0.00665,False,4,4,26,2,0.00664
+people 100,6,87,6,0.069,0.00725,False,6,6,26,2,0.00724
+logins 10,0,87,0,0.0,0.0,False,0,0,26,0,0.0
+logins 100,1,87,21,0.241,0.0048,False,21,11,26,4,0.0048
+logins 1000,18,87,68,0.782,0.00949,True,68,31,26,12,0.00949
+logins 100 with region and city,1,87,23,0.264,0.0067,True,23,12,26,4,0.0067
+"1% oddest logins, seed 42",,87,20,0.23,0.01012,False,20,13,26,3,0.01012
+"1% oddest logins, seed 1",,87,18,0.207,0.01009,False,18,12,26,4,0.01008
+"1% oddest logins, seed 2",,87,15,0.172,0.01006,False,15,9,26,3,0.01005
+known browser string alone,,87,61,0.701,6e-05,True,61,27,26,0,0.0

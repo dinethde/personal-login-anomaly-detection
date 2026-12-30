@@ -1,0 +1,14 @@
+,copycat (simulated),home-network copycat (simulated)
+networks 10,0.0002,0.0018
+networks 30,0.0018,0.0004
+networks 100,0.0016,0.0032
+people 10,0.0024,0.0024
+people 30,0.0082,0.0082
+people 100,0.011,0.011
+logins 10,0.0,0.0
+logins 100,0.0,0.0
+logins 1000,0.005,0.0064
+logins 100 with region and city,0.0,0.0
+"1% oddest logins, seed 42",0.032,0.0364
+"1% oddest logins, seed 1",0.0262,0.0288
+"1% oddest logins, seed 2",0.0176,0.0164
