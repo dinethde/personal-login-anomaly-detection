@@ -79,6 +79,7 @@ def build_clues(events, history, daily, m, usual_rate):
     clues["new_address"] = (count_before(events, history, "ip") == 0).astype(float)
     clues["new_address_settled"] = clues["new_address"] * (1 - address_change_rate(events, history, usual_rate))
     clues["experience"] = np.log1p(total)
+    clues |= {"network": events["network"].to_numpy(), "time": events["time"].to_numpy()}  # no clues, but needed to look up the network
     return pd.DataFrame(clues, index=events.index)
 
 
@@ -121,7 +122,7 @@ def clues_for(events, data):
     return build_clues(events, data["logins"], data["daily"], M, USUAL_RATE)
 
 
-clues_of_logins = clues_for(logins, data)
+data["clues"] = clues_of_logins = clues_for(logins, data)  # kept, so that they are worked out only once
 logins["earlier_logins"] = clues_of_logins["earlier_logins"]
 save(clues_of_logins.loc[drawn_and_honest & (logins["period"] == "learn"), CLUES].describe().T[["min", "50%", "mean", "max"]].round(2),
      "02_clue_ranges")
@@ -191,4 +192,4 @@ other_history = history.assign(country=history["country"].where(history["time"] 
 other_daily = daily.assign(logins=daily["logins"].where(daily["day"] < border, 1))
 assert build_clues(early, other_history, other_daily, M, USUAL_RATE).equals(clues_of_logins.loc[early.index])
 print("changing all logins from June on changes no clue before June")
-assert np.isfinite(clues_of_logins).all(axis=None) and len(CLUES) <= 15
+assert np.isfinite(clues_of_logins[CLUES]).all(axis=None) and len(CLUES) <= 15

@@ -100,8 +100,8 @@ print("chosen:", NETWORK_SETTINGS)
 # *Marked thefts from March to August. m = 0 is the plain share, "inf" means no fading.*
 
 # %%
-def network_score(events, data):
-    return theft_share(events, network_counts(data), **NETWORK_SETTINGS)
+def network_score(clues, data):
+    return theft_share(clues, network_counts(data), **NETWORK_SETTINGS)
 
 
 practice_thefts = logins[is_theft & in_practice]
