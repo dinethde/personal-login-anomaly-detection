@@ -1,0 +1,5 @@
+method,honest,honest in small countries,far-away (simulated),same country (simulated),copycat (simulated),home network (simulated),"slow and patient (simulated), first login","slow and patient (simulated), any login","same country (simulated), without network 207674"
+first version,0.71% to 0.72%,11.39% to 11.54%,84.0% to 85.9%,21.7% to 23.3%,18.7% to 20.8%,21.4% to 21.6%,11.3% to 12.4%,11.3% to 12.4%,21.0% to 22.4%
+idea 1: far-away only at first login,1.06% to 1.08%,9.47%,83.0% to 84.3%,34.9% to 36.7%,32.4% to 34.5%,25.2% to 26.4%,13.9% to 14.5%,13.9% to 14.5%,23.4% to 25.0%
+idea 2: warnings added up,0.82% to 0.83%,10.80%,83.7% to 85.4%,26.7% to 28.9%,27.2% to 28.2%,11.5% to 12.4%,8.2% to 9.2%,8.2% to 9.2%,15.7% to 16.9%
+v2 network score,1.18%,15.53%,82.1% to 83.4%,5.2% to 6.3%,5.2% to 6.2%,9.5% to 10.7%,3.9% to 5.4%,3.9% to 5.4%,5.2% to 6.2%

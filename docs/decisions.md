@@ -38,3 +38,38 @@ If one of them fails, the owner decides what is handed in.
 The first run of the final test stopped with an error before it showed or saved any result: December and January hold no marked theft, and the code could not score an empty table. The repair skips an empty table (two lines in `sections/08_practice.py`). No setting and no rule changed. The rehearsal was then repeated on a month with its thefts taken out.
 
 A second run stopped as well, again before any result was shown or saved. The clues of the slow thief had a fault: his own earlier logins were taken out of everybody's daily counts, although they were never in them. Now they are not taken out, a small example checks it, and the code stops if a clue is not a number. The practice results stayed the same, because they hold no slow thieves. The rehearsal then ran on September, October and November with all three seeds, without looking at the hidden thieves. No setting and no rule changed.
+
+# Improving the model (card 7.2)
+
+## The rule for choosing an idea, written before building
+Two ideas are rivals. **Idea 1:** the far-away specialist judges only first logins, compared with other first logins. **Idea 2:** add up the three warnings instead of taking the highest. The model reviewer had already tried both on the practice months, so their rough numbers are known (`docs/model-review.md`).
+
+Both are tested beside the first version on September to November, month by month, three seeds, limit 1%, with the three training kinds of simulated thieves only. An idea is kept only if all four hold:
+1. At most 1.05% of honest logins stopped, with every seed.
+2. No fewer marked thefts than the first version.
+3. More simulated thieves on average over the three kinds, with every seed.
+4. Fewer honest logins stopped in small countries (each under 1% of the honest logins of the learning months).
+
+If both pass, the one with fewer false alarms in small countries is kept. If none passes, the first version stays. The table also shows the result without network 207674, but this does not decide.
+
+## Result of the choice
+Idea 2 passes all four conditions on September to November. Idea 1 misses one marked theft more than the first version (36 against 37 of 38), so it is out. The numbers are in `outputs/10_ideas.csv`.
+
+## Locked before February is opened
+**Settings:** everything of the first version stays. Only the joining changes: each score on the shared scale becomes a warning, -ln(1 - score + 1/n), with n the number of honest logins of the line month. The three warnings are added up. One line at 1% of all honest logins, drawn on 1 to 24 January. Learning: 1 March to 24 December. Test: 1 to 28 February 2021. Three seeds, 3,000 simulated thieves of each of the five kinds. The code is `sections/10_improved.py` at this commit.
+
+**The rule.** Both models are first judged by the four conditions of the first final test, against version 2's best method. Then the improved model is better than the first version only if all five hold:
+1. It stops at most 1.05% of honest logins, or no more than the first version, with every seed.
+2. No fewer marked thefts in the practice months (already known: 37 against 37 of 38).
+3. More simulated thieves on average over the five kinds, with every seed.
+4. Fewer honest logins stopped in small countries, on average.
+5. Neither hidden kind is caught more than 1 percentage point less often, on average.
+
+**Handed in:** the model that meets the four conditions against version 2. If both do, the improved one if it is better by the five conditions, otherwise the first. If neither does, the owner decides.
+
+**What was already seen:** version 2 used February once, with other simulated thieves. For version 3 only rows were counted. The code was rehearsed on November; the results for the hidden thieves were not looked at.
+
+## Result of February, 30 December 2026
+Opened once, at 19:17 to 19:23, right after the commit with the rule. The first version meets all four conditions against version 2. The improved version misses condition 3 against version 2, and conditions 3 and 5 against the first version. So **the first version is handed in**, as the rule says. No setting changed afterwards. The tables are `outputs/10_february.csv` and `outputs/10_rule.csv`.
+
+Checks added after February, which change no choice: the contest of section 6 with two more seeds, and k-means on all ten clues.

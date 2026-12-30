@@ -73,24 +73,37 @@ def false_alarms_by(counts, column, smallest=300):
                         ).sort_values("honest logins", ascending=False).rename_axis(column)
 
 
-save(false_alarms_by(final_counts, "country"), "09_country")
+by_country = false_alarms_by(final_counts, "country")
+save(by_country, "09_country")
 save(false_alarms_by(final_counts, "device"), "09_device")
 
 # %% [markdown]
-# *Real honest logins of December and January, average of three seeds.*
+# *Honest logins of December and January from the file, average of three seeds.*
+
+# %%
+figure, axis = plt.subplots(figsize=(8, 3.2))
+axis.bar(by_country.index, by_country["stopped"].str.rstrip("%").astype(float))
+axis.axhline(100 * LIMIT, color="grey", linestyle=":")
+axis.set(ylabel="honest logins stopped (%)", title="Who pays? False alarms by country, December and January")
+save(figure, "09_country")
+
+# %% [markdown]
+# *"All others" are all countries with fewer than 300 honest logins. The dotted line is the limit of 1%. Country names in this data are random labels.*
 
 # %%
 caught = final_counts[(final_counts["method"] == "version 3") & ~final_counts["kind"].isin(["marked thefts"])]
-kinds = [kind for kind in caught["kind"].unique() if kind != "honest"]
+kinds = [kind for kind in caught["kind"].unique() if kind != "honest" and "first login" not in kind]
 bars = pd.DataFrame({name: shares.loc[name, kinds].mean() for name in ("version 3", "only risky network", RIVAL)})
 figure, axis = plt.subplots(figsize=(11, 3.8))
 bars.rename(index=lambda kind: kind.replace(" (simulated)", "\n(simulated)").replace(", ", "\n")).plot.bar(ax=axis, rot=0, width=0.8)
 axis.set(ylabel="share caught", ylim=(0, 1), title="Simulated thieves caught, December and January, limit 1% false alarms")
 axis.legend(fontsize=8, ncols=3)
+for group in axis.containers:
+    axis.bar_label(group, fmt="{:.0%}", fontsize=8)
 save(figure, "09_final")
 
 # %% [markdown]
-# *Average of three seeds. The three kinds on the right were hidden from all training (home network, and the slow thief counted in two ways).*
+# *Average of three seeds. The two kinds on the right were hidden from all training. The slow thief counts as caught at any of his logins.*
 #
 # ## How much is luck, and what does it cost?
 # We draw the people of the test again 500 times, some twice and some not at all, and look how much the share of false alarms moves.
@@ -101,11 +114,18 @@ in_final = final_logins["time"].between("2020-12-01", "2021-02-01", inclusive="l
 final_honest = final_logins[in_final & final_logins["honest"] & (final_logins["group"] == "drawn")]
 final_clues = final_data["clues"].loc[final_honest.index]
 final_system = train_system(final_data, "2020-12-01", SEEDS[0])
-per_person = judge(final_system, final_clues, final_data)["alarm"].groupby(final_honest["user"]).agg(["sum", "size"]).to_numpy()
-rng = np.random.default_rng(SEED)
-drawn = [per_person[rng.integers(len(per_person), size=len(per_person))].sum(axis=0) for _ in range(500)]
-low, high = np.quantile([alarms / size for alarms, size in drawn], [0.025, 0.975])
-print(f"honest logins stopped: {per_person[:, 0].sum() / per_person[:, 1].sum():.2%}, by luck of the people drawn {low:.2%} to {high:.2%}")
+
+
+def share_and_luck(alarm, people):
+    """The share of logins with an alarm, and the 95% range of that share when the people are drawn again 500 times."""
+    per_person = alarm.groupby(people).agg(["sum", "size"]).to_numpy()
+    rng = np.random.default_rng(SEED)
+    drawn = [per_person[rng.integers(len(per_person), size=len(per_person))].sum(axis=0) for _ in range(500)]
+    low, high = np.quantile([alarms / size for alarms, size in drawn], [0.025, 0.975])
+    return f"{alarm.mean():.2%}, by luck of the people drawn {low:.2%} to {high:.2%}"
+
+
+print("honest logins stopped:", share_and_luck(judge(final_system, final_clues, final_data)["alarm"], final_honest["user"]))
 
 # %%
 import pickle
@@ -115,8 +135,7 @@ cost = {
     "training, with simulated thieves and line (seconds)": middle_time(lambda: train_system(final_data, "2020-12-01", SEEDS[0])),
     "10,000 logins from row to decision (seconds)": middle_time(lambda: judge(final_system, clues_for(ten_thousand, final_data), final_data)),
     "regression model (kilobytes)": len(pickle.dumps(final_system["model"])) / 1e3,
-    "sample files, all periods (megabytes)": sum(path.stat().st_size for path in Path("sample").glob("*.gz")) / 1e6,
-    "the whole notebook up to here (seconds)": time.perf_counter() - started}
+    "sample files, all periods (megabytes)": sum(path.stat().st_size for path in Path("sample").glob("*.gz")) / 1e6}
 save(pd.Series(cost, name="measured").round(1).to_frame(), "09_cost")
 
 # %% [markdown]

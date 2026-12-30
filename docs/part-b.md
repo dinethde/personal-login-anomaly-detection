@@ -38,11 +38,11 @@ I compare the three techniques named in Part A: k-means, logistic regression and
 
 **How it works.** Gradient boosting is not a module technique: the Week 7 slides name it once but do not explain it. I add it as a rival. It is supervised too. It builds many small decision trees, one after another. A tree asks yes-or-no questions about the clues, and each new tree repairs mistakes of the trees before it. The answers of all trees are added into one score.
 
-**Used elsewhere.** On real account takeovers at a car marketplace, its alarms were often right (precision 0.86, later 0.85), but it caught 0.67 and later 0.59 of the thefts (Kawase et al., 2019, p. 7). On 492 real card frauds, one kind of boosting ranked payments a little better than regression, 0.766 against 0.736, and another kind was about equal (Hashemi et al., 2023, pp. 3, 8).
+**Used elsewhere.** On real account takeovers at a car marketplace, its alarms were often right (precision 0.86, later 0.85), but it caught 0.67 and later 0.59 of the thefts (Kawase et al., 2019, p. 7). On 492 real card frauds, one kind of boosting ranked payments a little better than regression, 0.766 against 0.736 (AUC-PR, a score for the order, where 1 is perfect), and another kind was about equal (Hashemi et al., 2023, pp. 3, 8).
 
 **Input and output.** The input is the same ten clues, honest logins and simulated thieves as for regression. The output is again one score.
 
-**Strengths and advantages.** Trees can find by themselves that clues matter together, for example a new address *and* a rare network. The clues need no common scale. I can also tell the model that a stranger value may never lower the score.
+**Strengths and advantages.** Trees can find by themselves that clues matter together, for example a new address *and* a rare network. The clues need no common scale. I can also tell the model that a value stranger for this person may never lower the score.
 
 **Weaknesses and disadvantages.** It needs examples of thieves as well. It has more settings, such as the size and the number of trees. A score from many trees, 200 in my model, is hard to explain to a person who was stopped. A flexible model can also learn details that do not last.
 
@@ -65,7 +65,7 @@ I compare the three techniques named in Part A: k-means, logistic regression and
 | **Can it explain an alarm?** | Partly: how far, and from which group | Yes: points for each clue | Hardly: many trees share the decision |
 | **Marked thefts caught at 1%, practice months** | 5 of 38 | 23 of 38 | 18 of 38 |
 
-The times are the middle of three runs on one processor core (section 6). Making the clues is not included. K-means had another job and only two clues, so its last row should not be compared directly with the other two. I did not try it on all ten clues. Regression and boosting had the same clues, the same training logins and four settings each.
+The times are the middle of three runs on one processor core (section 6). Making the clues is not included. K-means had another job and only two clues, so its last row should not be compared directly with the other two. After the final tests I also ran k-means on all ten clues, only as a check: it caught 19 of 38 marked thefts and 22% to 23% of the simulated thieves. That is still behind regression. Regression and boosting had the same clues, the same training logins and four settings each.
 
 ## Choice for Part C
 
@@ -81,9 +81,9 @@ K-means, also from the module, was built and tested as well. It lost to the simp
 
 **Evidence against my choice.** The picture is not one-sided:
 
-- **The gap is small.** Five more marked thefts out of 38 may be luck.
+- **The gap is small and moves.** I ran the contest again with two more seeds, after the final tests, as a check. Regression caught 23 of 38 marked thefts each time, boosting 18 to 20. But on simulated thieves boosting won one of the three runs, by 47.8% against 44.3%. By my rule regression would still win all three, because boosting caught fewer marked thefts each time.
 - **Boosting was ahead at a stricter limit, on simulated thieves.** With 0.3% of honest logins stopped, it caught 32.1% on average against 29.9%. On marked thefts it was behind, 9 of 38 against 16.
 - **Boosting coped better with two unseen kinds.** With same-country thieves left out of the training, it caught 18.2% of them and regression 11.5%. For copycats it was 14.9% against 7.6%. Both caught none of the far-away thieves when these were left out.
-- **A plain count did better on marked thefts.** In the month-by-month practice test, the network score alone caught 34 of 38 and regression alone 23 of 38. Regression earns its place with simulated far-away thieves: without it, the prototype's catch of them fell from about 71% to about 23%.
+- **A plain count did better on marked thefts.** In the month-by-month practice test, the risky-network specialist alone caught 34 of 38 and regression alone 23 of 38. Regression earns its place with simulated far-away thieves: without it, the prototype's catch of them fell from about 71% to about 23%.
 
-The final test on December and January ran regression only, so it says nothing about this contest. I do not claim that regression is always the better technique. It is the one that held up on later months here and that I can explain. A service with many real marked thefts should run the contest again.
+The final tests ran regression only, so they say nothing about this contest. I do not claim that regression is always the better technique. It is the one that held up on later months here and that I can explain. A service with many real marked thefts should run the contest again.

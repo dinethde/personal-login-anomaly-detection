@@ -7,7 +7,7 @@
 # | plain share | $\frac{\text{thefts}}{\text{logins}}$ | the simplest form |
 # | fairer share | $\frac{\text{thefts} + m \cdot \text{average}}{\text{logins} + m}$ | with few logins we know little, so stay close to the average of all networks |
 #
-# * **A theft counts only 7 days later,** and a login too. This is an assumption: the file does not say when a theft was confirmed.
+# * **A theft counts only after 7 full days,** and a login too. This is an assumption: the file does not say when a theft was confirmed.
 # * **Old thefts and old logins fade** in the same way: after one half-life they count half.
 # * **A stolen account counts once** on each network, so that one long theft does not look like many.
 # * A network that nobody used before gets the average: "we do not know" is not "safe".
@@ -116,7 +116,8 @@ for name, best in {"plain share": plain, "fairer share": fairer}.items():
 save(pd.DataFrame.from_dict(shown, orient="index").rename_axis(["share", "days until a theft counts"]), "05_contest")
 
 # %% [markdown]
-# *Marked thefts caught at a limit of 0.3% and 1%. We work with 7 days. The other waiting times show how much depends on that assumption.*
+# *Marked thefts caught at a limit of 0.3% and 1%. We work with 7 days. The other waiting times show how much depends on that assumption: the picture
+# is mixed, because 30 days did better from March to August and worse from September to November.*
 #
 # ## Who pays for it?
 # A network is shared by many people. The table shows the networks with the most honest logins above the line in the practice months.

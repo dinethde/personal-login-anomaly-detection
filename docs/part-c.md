@@ -12,9 +12,9 @@ My main technique is **logistic regression**. K-means, also taught in the module
 
 **Prepare.** The packed sample is loaded (1), cleaned (2) and split by date (3). Each login becomes ten numbers, called clues (4).
 
-**Learn.** Simulated thieves take the place of real honest logins (5). For each specialist, two methods compete on the same logins, and the simpler one is kept unless the other is clearly better (6). The three winners are the specialists (7). A later month, which trained nothing, puts their scores on one scale and sets the alarm line (8).
+**Learn.** Simulated thieves take the place of real honest logins (5). For each specialist, two methods compete on the same logins, and the simpler one is kept unless the other is clearly better (6). The contests of specialists 1 and 3 were decided on the practice months. The three winners are the specialists (7). A later month, which trained nothing, puts their scores on one scale and sets the alarm line (8).
 
-**Judge.** A new login (9) gets three scores (10). The highest counts (11). Above the line, the service should ask for a second proof, such as a code on the phone. Otherwise the person gets in (12). The prototype makes this decision and gives a reason in words. It does not send a code. The results are collected in (13).
+**Judge.** A new login is cleaned and turned into the same clues (9), and gets three scores (10). Thefts that were confirmed feed the risky-network specialist after 7 days. The highest counts (11). Above the line, the service should ask for a second proof, such as a code on the phone. Otherwise the person gets in (12). The prototype makes this decision and gives a reason in words. It does not send a code. The results are collected in (13).
 
 ## (b) Input data and preprocessing
 
@@ -42,10 +42,10 @@ The values are **artificial**. The authors rebuilt them from 31.3 million real l
 
 The full file has 31,269,264 rows. The notebook carries a sample as text inside its first code cell, so no download is needed. The months used for building and practice alone hold **362,530 rows, far more than the 1,000 data points required**. The sample has two tables:
 
-- **Logins.** All successful logins of 100,000 people, drawn at random with the same chance for everybody. I sampled people and not rows, because a history with holes would make normal logins look new. All other accounts marked as stolen were added, but only to count how many thefts are caught. Random failed logins from known attack addresses were added as raw material for simulated thieves.
+- **Logins.** All successful logins of 100,000 people, drawn at random with the same chance for everybody. 83,865 of them logged in before December, and the others came later. I sampled people and not rows, because a history with holes would make normal logins look new. All other accounts marked as stolen were added, but only to count how many thefts are caught. Random failed logins from known attack addresses were added as raw material for simulated thieves.
 - **Daily counts.** From the whole file: how many successful logins each country, network, browser, system and device had on each day. So "how rare is this?" is measured on everybody, not only on the sample.
 
-The whole file marks only **141 logins as thefts**. The paper counts 87 (p. 7), and I found no explanation for the difference.
+The whole file marks only **141 logins as thefts**. The paper counts 87 (p. 7), and I found no explanation for the difference. One of the 141 was a failed login, so 140 can be used.
 
 ### Preprocessing
 
@@ -63,7 +63,7 @@ All of it is done by code. Nothing was corrected by hand, and no row was removed
 | 6. Make clues | Ten numbers for each login | A model needs numbers, not names |
 | 7. One scale for regression | Subtracts the average and divides by the spread of the training logins | Weights can be compared, and nothing leaks from later months |
 
-*Table C3. The split by date, for the first practice test and the final test.*
+*Table C3. The split by date, for the first practice test and the final test. The last test, February 2021, moves everything on: learning ends on 24 December, and the line comes from January.*
 
 | Period | For the test that starts on 1 September | For the final test | Used for |
 |---|---|---|---|
@@ -90,7 +90,8 @@ Seven days are left out before the limit month and before the test, because a se
 | 6 | Specialist 3, careful thief: logistic regression against gradient boosting |
 | 7 | Join the three, and follow one login from raw row to decision |
 | 8 | Practice months, all hand-made tests |
-| 9 | The final test |
+| 9 | The final test, December and January |
+| 10 | Two ideas to improve the system, and the last test, February |
 
 ### The clues
 
@@ -155,6 +156,8 @@ Here $x$ is a clue on one scale, $w$ its weight, and $b$ a fixed number. Trainin
 
 ### Joining the three
 
-The three scores mean different things. So each is turned into one shared scale: which share of honest logins of the limit month had a lower score? Then the **highest** of the three counts, and one line lets at most 1% of all honest logins of that month above it. An average would let two specialists who see nothing cancel the one who does.
+The three scores mean different things. So each is turned into one shared scale: which share of honest logins of the limit month had a lower score? So 0.99 means: stranger than 99 of 100 honest logins. Then the **highest** of the three counts, and one line lets at most 1% of all honest logins of that month above it. An average would let two specialists who see nothing cancel the one who does.
 
-Output for each login: three scores, a decision, and a reason in words. Section 7 shows this for a marked theft (stopped, "earlier thefts on this network") and an honest login (allowed).
+Output for each login: three scores, a decision, and a reason in words. Section 7 shows this for a marked theft (stopped, "earlier thefts on this network"), a simulated copycat that only regression stops ("an unusual network for this person, a new address") and an honest login (allowed).
+
+Is the highest score the right way to join? Section 10 tests two other ways. Part D tells what came out.

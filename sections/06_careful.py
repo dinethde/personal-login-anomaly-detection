@@ -6,9 +6,9 @@
 # * **Logistic regression** gives each clue a **weight**, multiplies, and adds everything up:
 #   $\text{score} = b + w_1 x_1 + \dots + w_{10} x_{10}$. Each clue is first turned into "how far from the average", so that all are on one scale.
 # * **Gradient boosting** builds many small trees one after another. Each new tree repairs the mistakes of the ones before. It can find clues that
-#   only matter together. We tell it that a stranger value or a new address can never lower the score.
+#   only matter together. We tell it that a value that is stranger for this person, or a new address, can never lower the score.
 #
-# **Training data:** honest logins of the learning months, and the same number of far-away, same-country and copycat thieves (all
+# **Training data:** honest logins of the learning months, and 8,000 thieves of each kind: far-away, same country and copycat (all
 # simulated). Honest logins are weighted, so that both sides count the same. **At a first login this specialist is silent,** because there are no
 # habits yet, so first logins are not in the training.
 
@@ -106,6 +106,31 @@ save(pd.DataFrame.from_dict(by_experience, orient="index").rename_axis(["method"
 # %% [markdown]
 # *How many logins are above the 1% line, by the number of earlier logins of the person.*
 #
+# **Is the winner just lucky?** The contest was run once. Here it runs with two more seeds: new thieves to train on and new thieves to find. Beside it stands
+# k-means on the same ten clues, although it learns without marks. This check was added after the final tests. It changes no choice.
+
+# %%
+def kmeans_on_ten(seed):
+    model = make_pipeline(StandardScaler(), KMeans(K, n_init=5, random_state=seed)).fit(kmeans_training[CLUES])
+    return lambda clues: np.where(clues["earlier_logins"] == 0, -np.inf, model.transform(clues[CLUES]).min(axis=1))
+
+
+again = {}
+for seed in (SEED, SEED + 10, SEED + 20):
+    if seed == SEED:
+        contestants, thieves = dict(careful_contest), practice
+    else:
+        other_table = training_table(training_honest, data, seed)
+        contestants = {method: lambda clues, model=train(other_table, CHOSEN[method]): careful_score(model, clues) for method, (train, _) in METHODS.items()}
+        thieves = {"marked thefts": practice["marked thefts"]} | practice_thieves(practice_logins, TRAINING_KINDS, seed + 1)
+    again[seed] = compare(contestants | {"k-means, ten clues": kmeans_on_ten(seed)}, practice_honest, thieves, 0.01)
+again = pd.concat(again, names=["seed", "method"])
+again["average of simulated"] = again[SIMULATED].mean(axis=1).round(3)
+save(again, "06_three_seeds")
+
+# %% [markdown]
+# *Practice months, 1% of honest logins stopped.*
+#
 # ## Does it learn our simulated thieves by heart?
 # Each kind is left out of the training once. A large fall means that the method only knows the thieves it was shown.
 
@@ -136,7 +161,8 @@ axis.set(xlabel="weight (clues on one scale)", title="Logistic regression: towar
 save(figure, "06_weights")
 
 # %% [markdown]
-# *Related clues share their weight, so one weight should not be read on its own.*
+# *Related clues share their weight, so one weight should not be read on its own. The rarity of a country has a negative weight, and this protects
+# people who always log in from a small country. But a country that is new **and** rare then scores a little lower than one that is new and common.*
 #
 # ## How long do the three techniques take?
 # Making the clues is not included, because all three need them.
@@ -164,7 +190,7 @@ save(pd.DataFrame({"training (seconds)": {name: middle_time(train) for name, tra
 # %% [markdown]
 # *The middle of three measured times, on one processor core. They differ a little with every run.*
 #
-# One regression score, worked out by hand: put each clue on the common scale, multiply by its weight, and add up.
+# One regression score, added up step by step: put each clue on the common scale, multiply by its weight, and add up.
 
 # %%
 one = practice["copycat (simulated)"][lambda clues: clues["earlier_logins"] > 0].iloc[[0]]

@@ -1,0 +1,14 @@
+,,result,met
+first version against version 2's best,1. at most 1.05% of honest logins stopped,0.72%,yes
+first version against version 2's best,2. no fewer marked thefts (practice),37 against 31,yes
+first version against version 2's best,3. hidden kinds at least 5 points better,+9.2%,yes
+first version against version 2's best,4. neither hidden kind worse,"11.9% against 4.5%, 21.5% against 10.1%",yes
+idea 2: warnings added up against version 2's best,1. at most 1.05% of honest logins stopped,0.83%,yes
+idea 2: warnings added up against version 2's best,2. no fewer marked thefts (practice),37 against 31,yes
+idea 2: warnings added up against version 2's best,3. hidden kinds at least 5 points better,+2.4%,NO
+idea 2: warnings added up against version 2's best,4. neither hidden kind worse,"8.7% against 4.5%, 11.9% against 10.1%",yes
+improved against first version,"1. stops at most 1.05%, or no more than the first version",0.83% against 0.72%,yes
+improved against first version,2. no fewer marked thefts (practice),see the table of ideas,yes
+improved against first version,"3. more simulated thieves, average of five kinds",-0.3%,NO
+improved against first version,4. fewer honest logins stopped in small countries,10.8% against 11.5%,yes
+improved against first version,5. neither hidden kind more than 1 point worse,"-3.1%, -9.6%",NO

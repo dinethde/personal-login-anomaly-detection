@@ -1,0 +1,10 @@
+seed,method,honest stopped,marked thefts,far-away (simulated),same country (simulated),copycat (simulated),average of simulated
+42,logistic regression,0.01,23 of 38,0.788,0.287,0.264,0.446
+42,gradient boosting,0.0099,18 of 38,0.79,0.249,0.218,0.419
+42,"k-means, ten clues",0.01,19 of 38,0.487,0.141,0.053,0.227
+52,logistic regression,0.01,23 of 38,0.776,0.285,0.268,0.443
+52,gradient boosting,0.01,18 of 38,0.795,0.321,0.319,0.478
+52,"k-means, ten clues",0.01,19 of 38,0.489,0.134,0.051,0.225
+62,logistic regression,0.01,23 of 38,0.787,0.286,0.256,0.443
+62,gradient boosting,0.01,20 of 38,0.793,0.236,0.202,0.41
+62,"k-means, ten clues",0.01,19 of 38,0.485,0.138,0.05,0.224

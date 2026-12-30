@@ -37,3 +37,33 @@ Two Claude agents scored the notebook separately on 30 December 2026, with only 
 | The diagram leaves out the clues of a new login and the confirmed thefts | C | Card 7.2 |
 | Many single results in Part A, few links between them | A | Left for the owner, who rewrites the text in their own words |
 | K-means was not tried on all ten clues | B | Said in Part B |
+
+## Second round, after the changes
+
+Two new markers, who did not see the first marks.
+
+| Part | Of | Marker 3 | Marker 4 |
+|---|---|---|---|
+| A: review | 10 | 8.5 | 8 |
+| B: three techniques | 12 | 10.5 | 10.5 |
+| C: diagram | 5 | 4 | 4 |
+| C: input data | 4 | 4 | 4 |
+| C: preprocessing | 4 | 3.5 | 4 |
+| C: data handling | 5 | 4.5 | 4.5 |
+| C: code quality | 5 | 4 | 4 |
+| C: technique | 20 | 16 | 15.5 |
+| C: output | 5 | 4 | 4 |
+| D: testing | 5 | 4.5 | 4.5 |
+| D: meaning of the results | 10 | 8.5 | 8 |
+| D: strengths and limits | 5 | 4.5 | 4.5 |
+| E: fairness | 5 | 4.5 | 4.5 |
+| E: sustainability | 5 | 4 | 4 |
+| **Total** | **100** | **85** | **84** |
+
+**Fixed after this round:** the contradictions they found (waiting time, small countries counted in two ways, number of tests, missing people and the one failed theft), a direct answer to the question of Part C, the order of the limits, names cut in tables, values on the charts, the main contest with three seeds, and k-means on all ten clues.
+
+**Not fixed, and why**
+- Part A stays dense. The owner rewrites it in their own words, and that is the moment to shorten it.
+- Some long lines of code stay. Splitting them now risks new faults late in the project.
+- No CO2 figure, because no source for one was opened.
+- The diagram shows confirmed thefts only as words in box 10.
