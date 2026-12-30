@@ -92,16 +92,18 @@ save(figure, "09_country")
 
 # %%
 caught = final_counts[(final_counts["method"] == "version 3") & ~final_counts["kind"].isin(["marked thefts"])]
-kinds = [kind for kind in caught["kind"].unique() if kind != "honest"]
+kinds = [kind for kind in caught["kind"].unique() if kind != "honest" and "first login" not in kind]
 bars = pd.DataFrame({name: shares.loc[name, kinds].mean() for name in ("version 3", "only risky network", RIVAL)})
 figure, axis = plt.subplots(figsize=(11, 3.8))
 bars.rename(index=lambda kind: kind.replace(" (simulated)", "\n(simulated)").replace(", ", "\n")).plot.bar(ax=axis, rot=0, width=0.8)
 axis.set(ylabel="share caught", ylim=(0, 1), title="Simulated thieves caught, December and January, limit 1% false alarms")
 axis.legend(fontsize=8, ncols=3)
+for group in axis.containers:
+    axis.bar_label(group, fmt="{:.0%}", fontsize=8)
 save(figure, "09_final")
 
 # %% [markdown]
-# *Average of three seeds. The three kinds on the right were hidden from all training (home network, and the slow thief counted in two ways).*
+# *Average of three seeds. The two kinds on the right were hidden from all training. The slow thief counts as caught at any of his logins.*
 #
 # ## How much is luck, and what does it cost?
 # We draw the people of the test again 500 times, some twice and some not at all, and look how much the share of false alarms moves.

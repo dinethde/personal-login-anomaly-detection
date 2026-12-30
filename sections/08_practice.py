@@ -139,7 +139,7 @@ every_run.rename(columns={"sum": "with an alarm", "size": "logins"}).to_csv(OUTP
 # of the simulated thieves from Norway, because the other two then get more of the shared 1%, and because one network crosses the line (section 10).
 #
 # **Why do the checklist and the old tree catch nobody?** They give the same highest score to more than 1% of the honest logins of the month before.
-# No line can cut between equal scores, so at a true 1% they must stay silent. The next table shows what happens if everybody with the highest
+# No line can cut between equal scores, so at a true 1% they must stay silent: stopping one of these logins would mean stopping all of them. The next table shows what happens if everybody with the highest
 # score is stopped.
 
 # %%
@@ -169,7 +169,8 @@ save(show(by_country[by_country["kind"].isin(["honest", "marked thefts"])], ["me
 # *The same results by month, by the number of earlier logins, and for the country with the most thefts before September against all others.*
 #
 # ## How much of this could be luck?
-# 38 thefts are few. The Wilson range says which true shares fit the count. Then the two methods are compared theft by theft: only the thefts
+# 38 thefts are few. If the test could be repeated with other thefts, the share would change. The Wilson range says between which values the true
+# share probably lies. Then the two methods are compared theft by theft: only the thefts
 # that one catches and the other misses can tell them apart. If both were equally good, each of these would be a coin toss.
 
 # %%
@@ -183,7 +184,7 @@ def wilson(caught, of):
     return (middle - half) / (1 + z**2 / of), (middle + half) / (1 + z**2 / of)
 
 
-check("luck", "Wilson range of 29 of 34, worked out in research/notes/R7.md", [0.70, 0.94], [round(limit, 2) for limit in wilson(29, 34)])
+check("luck", "Wilson range of 29 of 34, worked out with the formula", [0.70, 0.94], [round(limit, 2) for limit in wilson(29, 34)])
 by_theft = practice_counts[(practice_counts["kind"] == "marked thefts") & (practice_counts["seed"] == SEEDS[0])]
 by_theft = by_theft.pivot(index="login", columns="method", values="sum").astype(bool)
 

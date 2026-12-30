@@ -30,7 +30,7 @@ import pandas as pd
 import sklearn
 
 print(f"numpy {np.__version__}, pandas {pd.__version__}, scikit-learn {sklearn.__version__}, matplotlib {plt.matplotlib.__version__}")
-assert tuple(int(part) for part in sklearn.__version__.split(".")[:2]) >= (1, 10), "please install scikit-learn 1.10.0 or newer"
+assert tuple(int(part) for part in sklearn.__version__.split(".")[:2]) >= (1, 10), "please run: pip install scikit-learn==1.10.0"
 
 started = time.perf_counter()
 OPENED = ["until_november"]  # the lock: other months are only added here when their test begins
@@ -44,6 +44,7 @@ GAP = pd.Timedelta(days=7)  # we assume that a theft is confirmed after a week
 KEPT_ASIDE = 0.20  # share of the drawn people who never train a model: settings are chosen on them
 OUTPUTS = Path("outputs")
 OUTPUTS.mkdir(exist_ok=True)
+pd.set_option("display.max_colwidth", None)  # never cut a long text in a table
 plt.style.use("tableau-colorblind10")  # colours that colour-blind readers can tell apart
 
 
@@ -206,7 +207,7 @@ split = logins.groupby("period").agg(
 ).loc[["history", "learn", "limit", "test"]]
 split["honest_of_drawn_people"] = logins[logins["honest"] & (logins["group"] == "drawn")].groupby("period").size()
 save(split, "01_split")
-print(f"{len(drawn_people) - len(aside_people):,} people to train on, {len(aside_people):,} kept aside")
+print(f"{len(drawn_people) - len(aside_people):,} people to train on, {len(aside_people):,} kept aside. The rest of the 100,000 first log in from December on")
 
 # %% [markdown]
 # *The periods follow each other and do not overlap. December to February lie in files of their own, which are still closed here.*

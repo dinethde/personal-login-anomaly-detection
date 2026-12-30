@@ -100,11 +100,11 @@ save(pd.DataFrame.from_dict({name: result_row(lambda clues: judge(only(system, m
 # %%
 allowed = np.linspace(0.001, 0.03, 30)
 figure, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
-for name, members in teams.items():
+for (name, members), style in zip(teams.items(), ("-", "--", ":", "-.")):
     final = {kind: judge(only(system, members), clues, data)["final"] for kind, clues in ({"honest": practice_honest} | practice).items()}
     lines = [alarm_line(final["honest"], share) for share in allowed]
-    axes[0].plot(allowed, [(final["marked thefts"] > line).mean() for line in lines], label=name)
-    axes[1].plot(allowed, [np.mean([(final[kind] > line).mean() for kind in SIMULATED]) for line in lines], label=name)
+    axes[0].plot(allowed, [(final["marked thefts"] > line).mean() for line in lines], style, label=name)
+    axes[1].plot(allowed, [np.mean([(final[kind] > line).mean() for kind in SIMULATED]) for line in lines], style, label=name)
 for axis, title in zip(axes, ("38 marked thefts", "simulated thieves, average of three kinds")):
     axis.axvline(LIMIT, color="grey", linestyle=":")
     axis.set(title=title, xlabel="honest logins stopped", ylim=(0, 1))
@@ -162,7 +162,7 @@ save(pd.DataFrame({"a marked theft": follow(system, shown_theft, data), "a copyc
                    "an honest login": follow(system, shown_honest, data)}), "07_one_login")
 
 # %% [markdown]
-# *The last three scores are shares of honest logins with a lower score. An alarm needs a final score above the line.*
+# *The last four scores are shares of honest logins with a lower score: 0.99 means stranger than 99 of 100. An alarm needs a final score above the line.*
 #
 # ## Checks
 

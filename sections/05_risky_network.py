@@ -116,7 +116,8 @@ for name, best in {"plain share": plain, "fairer share": fairer}.items():
 save(pd.DataFrame.from_dict(shown, orient="index").rename_axis(["share", "days until a theft counts"]), "05_contest")
 
 # %% [markdown]
-# *Marked thefts caught at a limit of 0.3% and 1%. We work with 7 days. The other waiting times show how much depends on that assumption.*
+# *Marked thefts caught at a limit of 0.3% and 1%. We work with 7 days. The other waiting times show how much depends on that assumption: the picture
+# is mixed, because 30 days did better from March to August and worse from September to November.*
 #
 # ## Who pays for it?
 # A network is shared by many people. The table shows the networks with the most honest logins above the line in the practice months.

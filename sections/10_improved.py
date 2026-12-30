@@ -8,7 +8,7 @@
 # | **Idea 1** | the far-away specialist judges only **first logins**, compared with other first logins | from the second login on, the careful specialist knows what is normal for this person |
 # | **Idea 2** | the three warnings are **added up**, instead of taking only the highest | two specialists who are both a little worried can raise an alarm together |
 #
-# For idea 2, a specialist's warning is $-\ln(1 - \text{score})$, with the score on the shared scale. This is the "how rare?" formula of the clues: a login stranger
+# For idea 2, a specialist's warning is $-\ln(1 - \text{score})$, with the score on the shared scale. It grows fast when the score comes close to 1. This is the "how rare?" formula of the clues: a login stranger
 # than 99% of honest logins gives $-\ln 0.01 = 4.6$, a normal one almost 0.
 #
 # The clues, the specialists and their training stay the same. **Fixed before building** (`docs/decisions.md`): an idea is kept only if, in
@@ -107,6 +107,21 @@ print("kept:", IMPROVED)
 # %% [markdown]
 # *The rule was written before the ideas were built.*
 #
+# Three facts behind these tables: how the block network looks, how few networks the simulated thieves use, and small countries in the final test,
+# counted in the same way as here.
+
+# %%
+is_block = (final_logins["network"] == WORST_NETWORK) & (final_logins["time"] < "2020-10-24")
+used, stolen = network_counts(final_data)
+block = used[(used["network"] == WORST_NETWORK) & (used["day"] < "2020-10-24")]["number"].sum()
+print(f"network {WORST_NETWORK} until 24 October: {block:,} logins in the whole file, {int(final_logins.loc[is_block, 'theft'].sum())} marked theft")
+for start, end in MONTHS.items():
+    month = logins[drawn_and_honest & logins["time"].between(start, end, inclusive="left")]
+    print(f"networks of 3,000 simulated copycats, month from {start}:", make_thieves("copycat", month, data, 3_000, 1_001)["network"].nunique())
+small_final = shares_by_seed(final_counts, ~final_counts["country"].isin(BIG_COUNTRIES))["honest"].unstack("method")
+print(f"final test, honest logins in small countries stopped: {small_final['version 3'].min():.2%} to {small_final['version 3'].max():.2%}, "
+      f"{small_final['without far-away'].min():.2%} to {small_final['without far-away'].max():.2%} without the far-away specialist")
+#
 # **A login where adding up helps.** This simulated copycat passes the first version, because no specialist alone is sure enough. The reason
 # names the loudest specialist.
 
@@ -195,6 +210,8 @@ figure, axis = plt.subplots(figsize=(11, 3.8))
 bars.rename(index=lambda kind: kind.replace(" (simulated)", "\n(simulated)").replace(", ", "\n")).plot.bar(ax=axis, rot=0, width=0.8)
 axis.set(ylabel="share", xlabel="", ylim=(0, 1), title="February 2021: simulated thieves caught, and the price for honest people in small countries")
 axis.legend(fontsize=8, ncols=3)
+for group in axis.containers:
+    axis.bar_label(group, fmt="{:.0%}", fontsize=8)
 save(figure, "10_february")
 
 # %% [markdown]
