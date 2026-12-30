@@ -6,7 +6,7 @@ os.environ["OMP_NUM_THREADS"] = "1"  # with more threads the same seed gave slig
 
 import numpy as np
 import pandas as pd
-from clues import LOGIN_CLUES, TRIED_CLUES
+from clues import LOGIN_CLUES, TRIED_CLUES, strongest_clues, to_scale
 from common import DATA, LATER, OUTPUTS, SEED, save_table
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
@@ -25,26 +25,11 @@ def early_clues(kind, columns=None):
     return to_scale(table[columns or table.columns], kind)
 
 
-def to_scale(table, kind):
-    ranges = pd.read_csv(OUTPUTS / "02_clue_ranges.csv", index_col=[0, 1]).loc[kind].loc[list(table.columns)]
-    return ((table - ranges["average"].to_numpy("float32")) / ranges["spread"].to_numpy("float32")).astype("float32")
-
-
 def make_groups(rows, size, seed, share=1.0):
     """Learns the centres on random rows. `share` below 1 first leaves a part of the rows out."""
     rng = np.random.default_rng(seed)
     allowed = rng.permutation(len(rows))[: int(share * len(rows))]
     return KMeans(size, n_init=1, random_state=seed).fit(rows[allowed[:LEARN_ROWS]])
-
-
-def describe(centres, columns, sizes):
-    """One sentence for each group: the three clues in which it differs most from the average."""
-    sentences = []
-    for centre, count in zip(centres, sizes):
-        strongest = np.argsort(-np.abs(centre))[:3]
-        parts = [f"{'high' if centre[i] > 0 else 'low'} {columns[i].replace('_', ' ')} ({centre[i]:+.1f})" for i in strongest]
-        sentences.append(f"{count / sizes.sum():.1%} of the rows, with " + ", ".join(parts))
-    return sentences
 
 
 if __name__ == "__main__":
@@ -69,8 +54,8 @@ if __name__ == "__main__":
         stability.append(line)
         counts = np.bincount(label, minlength=size)
         if kind != "logins" or size == 10:
-            sentences += [{"groups of": name, "group": i, "rows": counts[i], "what it is": text}
-                          for i, text in enumerate(describe(model.cluster_centers_, names, counts))]
+            sentences += [{"groups of": name, "group": i, "rows": counts[i], "share": round(counts[i] / len(rows), 4), "what it is": text}
+                          for i, text in enumerate(strongest_clues(model.cluster_centers_, names))]
         assert line["same seed again"] == 1, name
         prints.append({"groups of": name, "fingerprint": hashlib.sha256(label.astype("int16").tobytes()).hexdigest()[:16]})
         print(line, flush=True)
