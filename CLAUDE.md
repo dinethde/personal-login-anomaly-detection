@@ -22,6 +22,7 @@ If not, make it simpler, or explain it better.
 - **The owner decides.** Explain the choices in short, plain words for a beginner, recommend one, and wait for the answer.
 - `.claude/PLAN.md` is the only plan. Each task has a card in `.claude/tasks/`. **Nothing is built or trained before the research is done and the owner has filled in every "Your choice".**
 - A card becomes ✅ only after every step under "How to check" was done and its result, with the date, is written in the card.
+- **Read anything around this repo, change only this repo** (`.claude/rules/only-this-repo.md`).
 - **Everything of version 3 lives in this repo:** plan, research, code and report. The `.claude/` in the folder above belongs to version 2: if its rules say something else, follow this file.
 - The raw file is `../archive/rba-dataset.csv` (9 GB, read only). All cleaning is done by code, never by hand.
 - **This repo is public:** no full dataset, no papers, no student number or other private details.

@@ -1,4 +1,5 @@
 #!/bin/sh
+python3 "$(git rev-parse --show-toplevel)/.claude/hooks/outside.py" || exit 1  # nothing outside this repo may change
 # Work is committed on a working branch and reaches dev-v3 through a pull request.
 [ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ] && exit 0  # finishing a merge that had conflicts
 branch=$(git symbolic-ref --short -q HEAD) || exit 0      # a rebase has no branch name
