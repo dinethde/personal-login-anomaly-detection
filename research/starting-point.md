@@ -34,6 +34,11 @@ Every method was tried alone. The alarm line gives 1% false alarms for people wi
 - **Networks with earlier thefts** (at least 0.1% of their successful logins): 25 of 34, with 0.04% of honest logins flagged.
 - **A new address for someone who rarely changes address:** 20% of simulated copycats at 1% false alarms.
 
+## Read these numbers with care (added after research card R8)
+- **The two "34 thefts" are different sets.** Version 2 counts everybody from 8 September. The pattern search counts from 1 September, without the 1 in 5 kept-out people. Do not compare 29 of 34 with 21 of 34.
+- **"1%" has two meanings.** In version 2 it holds for people with a long history. Among all honest logins about 3.2% (network score), 4.3% (regression) and 7.0% (tree) were stopped, September to November. This is a rough sum.
+- **No saved table** holds "26 of the 34 with 1.56%" or the two ideas tested once. Count them again before using them.
+
 ## What is no longer a fresh test
 - **September to November:** seen by versions 1 and 2 and the pattern search.
 - **December to February:** opened once by version 2, with simulated thieves. They hold no marked theft.
