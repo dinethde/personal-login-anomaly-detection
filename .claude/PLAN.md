@@ -35,7 +35,7 @@ Version 2 cut the version numbers off and dropped several columns. This study ke
 | Time | Yes, with care: the makers of the data say the times contain randomness |
 | Region, city | Tried, not trusted: they come from generated addresses and are blank for 34% of honest logins |
 | Round-trip time | Looked at only: blank for 92.5% of honest logins, and assigned at random |
-| User ID | Only to link the logins of one person |
+| User ID | Only to link the logins of one person. One ID stands for all failed tries with an unknown name: it counts for networks, never as a person |
 | Theft mark, attack-address mark | **Never a clue.** They are the answer key, used after the groups are made |
 
 k-means needs numbers, so each value becomes: is it new for this person, how rare is it among everybody, and how suddenly did it appear?
@@ -70,7 +70,7 @@ The steps and the full check of each task are in its card.
 | [R2](tasks/R2.md) | Research: signs of thief networks and tools. Use `/ego-browser` | Same as R1 | ✅ |
 | [R3](tasks/R3.md) | Research: checking patterns fairly. Use `/ego-browser` | Same as R1 | ✅ |
 | | **Stop:** show the owner what the research suggests. They decide if section 2 or 3 changes | Their answer is in the plan | ✅ all accepted, 30 Dec |
-| [3](tasks/3.md) | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
+| [3](tasks/3.md) | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ✅ |
 | [4](tasks/4.md) | Build the clues from earlier logins only | Tiny examples with known answers; 200 logins counted again the slow way | ⬜ |
 | [5](tasks/5.md) | Group networks, then people, then logins | Same seed gives the same groups; other seeds give similar ones; the marks are not among the inputs | ⬜ |
 | [6](tasks/6.md) | Run Isolation Forest on the logins | Same seed, same scores | ⬜ |
