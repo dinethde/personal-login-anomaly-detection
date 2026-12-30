@@ -79,7 +79,7 @@ The marks in the brief, as checks. Page numbers are those of the brief.
 
 | # | Check |
 |---|---|
-| F1 | Every number, quote and claim about a paper traces to a note in `research/notes/` with a page or URL |
+| F1 | Every number, quote and claim about a paper traces to a file in `research/sources/` or `research/notes/` with a page or URL |
 | F2 | No invented results. Anything that needs the real data is written `[TO FILL: ...]` |
 | F3 | Hedges kept: "probably", "about", "may" are not turned into certainties |
 | F4 | Synthetic data is named as synthetic; simulated attackers are named as simulated |

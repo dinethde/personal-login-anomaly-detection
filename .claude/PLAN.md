@@ -22,7 +22,13 @@ Status signs: ⬜ to do · 🔄 in progress · ✅ done and checked · ❌ needs
 The status of each task is at the top of its card. What we already know is in `research/starting-point.md`.
 
 ## 1. Research
-Each card has one question and one note. No building and no training.
+Each card has one question. No building and no training. Everything useful is stored in the repo, **in depth**, so that nobody has to open a source twice:
+
+| What | Where |
+|---|---|
+| **Each source we read:** a summary, what it says with pages, how far to trust it, what we learn | `research/sources/`, one file for each source, with a list |
+| **Each question:** what the sources say together, and what that means for version 3 | `research/notes/`, one note for each card |
+| **Your summary** | `research/answers.md`, one page |
 
 | Task | Question | Helps decision |
 |---|---|---|
@@ -35,7 +41,7 @@ Each card has one question and one note. No building and no training.
 | [R7](tasks/R7.md) | What can still be a fair final test? | 2 and 9 |
 | [R8](tasks/R8.md) | What can be reused from version 2 and the pattern search? | 1 |
 
-**Result:** `research/answers.md`, one page for you.
+**Finished when** every source has its own file, every card has its note, and `research/answers.md` gives you a suggestion for each decision.
 
 ## 2. Lock decisions
 **You decide.** The suggestions are first guesses, updated after the research.
