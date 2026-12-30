@@ -17,6 +17,7 @@
 # %%
 import os
 import time
+from io import StringIO
 from pathlib import Path
 
 # One core for the maths. With work this small, more cores would only get in each other's way
@@ -57,19 +58,23 @@ tests = []  # every small example worked out by hand, shown together in section 
 
 def check(part, what, expected, actual):
     """Compares an answer worked out by hand with the answer of the code."""
-    same = np.allclose(expected, actual) if isinstance(expected, (float, list)) else expected == actual
+    is_number = np.asarray(expected).dtype.kind == "f"
+    same = np.allclose(expected, actual) if is_number else expected == actual
     tests.append({"part": part, "what is tested": what, "expected": expected,
-                  "actual": np.asarray(actual).round(4).tolist() if isinstance(expected, (float, list)) else actual,
+                  "actual": np.asarray(actual).round(4).tolist() if is_number else actual,
                   "result": "pass" if same else "FAIL"})
     print("pass" if same else "FAIL", "-", what)
+
+
+def read_table(file):
+    return pd.read_csv(file, keep_default_na=False)  # otherwise "NA", Namibia, is read as missing
 
 
 def read(kind, period):
     """Reads one file of the sample. A period that is still closed gives an error."""
     if period not in OPENED:
         raise PermissionError(f"{period} is still closed")
-    # otherwise "NA", Namibia, is read as missing
-    return pd.read_csv(f"sample/{kind}_{period}.csv.gz", keep_default_na=False)
+    return read_table(f"sample/{kind}_{period}.csv.gz")
 
 
 raw = read("logins", "until_november")
@@ -121,7 +126,7 @@ check("cleaning", "a version number is dropped", "Opera Mobile", name_only("Oper
 check("cleaning", "a digit in the name itself stays", "1Password", name_only("1Password"))
 check("cleaning", "an empty name becomes unknown", "unknown", name_only(""))
 cleaned = clean_logins(raw)
-check("cleaning", "Namibia (NA) is not read as missing", True, "NA" in set(cleaned["country"]))
+check("cleaning", "Namibia (NA) is not read as missing", ["NA", "NO"], read_table(StringIO("country\nNA\nNO"))["country"].tolist())
 print(f"{len(raw):,} rows before cleaning, {len(cleaned):,} after")
 example = raw.index[raw["browser"].str.startswith("Opera Mobile") & (raw["group"] == "drawn")][0]
 save(pd.DataFrame({"before": raw.loc[example], "after": cleaned.loc[example]}).fillna("").loc[cleaned.columns],

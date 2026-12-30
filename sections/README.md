@@ -1,6 +1,6 @@
-# The stages, in the order they will run
+# The stages, in the order they run
 
-Nothing is built yet. Each file is made by the card beside it.
+Each file is made by the card beside it. The notebook is built from them.
 
 | File | What it does | Card |
 |---|---|---|

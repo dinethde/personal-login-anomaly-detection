@@ -2,7 +2,7 @@
 
 Spotting account takeover from logins that look strange. University coursework, version 3.
 
-**Status:** planned, nothing is built yet. The plan is in [.claude/PLAN.md](.claude/PLAN.md).
+**Status:** in progress. The plan and what is finished are in [.claude/PLAN.md](.claude/PLAN.md).
 
 **The idea:** thieves differ, so one model is not enough. Three specialists each look for one kind of thief, and there is an alarm if any of them is very sure.
 
@@ -10,8 +10,9 @@ Spotting account takeover from logins that look strange. University coursework, 
 |---|---|
 | `.claude/` | The plan, task cards, rules, hooks and skills |
 | `research/` | What we know so far, notes and their checks |
+| `make_sample.py`, `sample/` | Cuts the sample out of the raw file, and the sample |
 | `sections/` | The code, one file per stage, in the order it runs |
-| `checks/` | Tests with answers worked out by hand |
+| `checks/` | A second count of the raw file |
 | `outputs/` | The tables and charts of the last run |
 | `docs/` | The report, the locked decisions and the LLM use log |
 

@@ -23,7 +23,7 @@ def training_table(honest_logins, data, seed, kinds=TRAINING_KINDS):
     """Clues of honest logins and of simulated thieves, and which of them are thieves. `kind` is only used to check and to leave one out."""
     assert not set(kinds) & set(HIDDEN_KINDS)
     known = honest_logins[honest_logins["earlier_logins"] > 0]
-    tables = {"honest": clues_for(known, data)} | {
+    tables = {"honest": data["clues"].loc[known.index]} | {
         kind: clues_for(make_thieves(kind, known, data, THIEVES_PER_KIND, seed), data) for kind in kinds}
     return pd.concat(tables, names=["kind", "row"]).reset_index("kind")
 

@@ -1,3 +1,4 @@
 # Checks
 
-Small made-up examples with answers worked out by hand (cards 4.2 to 4.7). Nothing is here yet.
+`recount.py` counts the raw file again without pandas and compares the numbers with `sample/whole_file_counts.csv`.
+The small examples worked out by hand are inside the sections, beside the code they test.
