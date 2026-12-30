@@ -46,17 +46,19 @@ k-means needs numbers, so each value becomes: is it new for this person, how rar
 
 ## 4. Tasks
 
+The steps and the full check of each task are in its card.
+
 | # | Task | How to check it | Status |
 |---|---|---|---|
 | 1 | Set up the branch, rules, package list and plan | Files are there, the git hooks work, `dev-v2` is unchanged | ✅ |
 | 2 | Answer section 2 | Every row has a choice | ✅ |
-| 3 | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
-| 4 | Build the clues from earlier logins only | Tiny examples with known answers; 200 logins counted again the slow way | ⬜ |
-| 5 | Group networks, then people, then logins | Same seed gives the same groups; other seeds give similar ones; the marks are not among the inputs | ⬜ |
-| 6 | Run Isolation Forest on the logins | Same seed, same scores | ⬜ |
-| 7 | Bring in the answer key: thefts and honest logins in each group | Totals equal the counts of task 3 | ⬜ |
-| 8 | Check the kept patterns in September to November | The rule of decision 5, with groups fixed before looking | ⬜ |
-| 9 | One page of findings: which clues and methods to use next | Every number comes from a saved table; the owner can explain it | ⬜ |
+| [3](tasks/3.md) | Read the full file, keep the exact values and add version 2's short names, keep out the people of decision 2 | Row and theft counts agree with a separate count of the file | ⬜ |
+| [4](tasks/4.md) | Build the clues from earlier logins only | Tiny examples with known answers; 200 logins counted again the slow way | ⬜ |
+| [5](tasks/5.md) | Group networks, then people, then logins | Same seed gives the same groups; other seeds give similar ones; the marks are not among the inputs | ⬜ |
+| [6](tasks/6.md) | Run Isolation Forest on the logins | Same seed, same scores | ⬜ |
+| [7](tasks/7.md) | Bring in the answer key: thefts and honest logins in each group | Totals equal the counts of task 3 | ⬜ |
+| [8](tasks/8.md) | Check the kept patterns in September to November | The rule of decision 5, with groups fixed before looking | ⬜ |
+| [9](tasks/9.md) | One page of findings: which clues and methods to use next | Every number comes from a saved table; the owner can explain it | ⬜ |
 
 Simulated copycats are placed into the finished groups separately in task 7. They never help to make the groups, because their
 pattern may only show how we made them.

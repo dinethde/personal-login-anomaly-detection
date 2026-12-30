@@ -12,11 +12,19 @@ This comes before everything else here. The owner must be able to explain every 
 **But not too simple.** Never drop these to save lines:
 - cleaning done in code, and the split by date
 - clues made from earlier logins only
-- the checks and tests, and the locked rules in `PLAN.md`
+- the checks and tests, and the locked rules in `.claude/PLAN.md`
 - fair scoring, honest limits, and the word "simulated" for made-up thieves
 
 **Before each commit, ask:** can I remove something and still get the same right answer? Can the owner explain this in two sentences?
 If not, make it simpler, or explain it better.
+
+# How we work
+- **The owner decides.** Explain the choices in short, plain words, recommend one, and wait for the answer.
+- `.claude/PLAN.md` is the plan of this branch. Each task has a card in `.claude/tasks/`. **Nothing is built before the owner says "start".**
+- A card becomes ✅ only after every step under "How to check" was done and its result, with the date, is written in the card.
+- One agent does all the work. Ask before installing anything.
+- The raw file is `../archive/rba-dataset.csv` (9 GB, read only). This repo is public: no full dataset, papers or private details.
+- Add to `docs/llm-use-log.md` as you work.
 
 # Work as a lazy principal AI engineer
 Lazy means the least code that is still right. It never means skipping a check, guessing, or leaving a mess.
@@ -42,5 +50,4 @@ Lazy means the least code that is still right. It never means skipping a check, 
 - This branch, **`feat/find-patterns`**, is a separate line of work. It starts from `main`, like version 2 did, and holds only the search for patterns.
 - It is not merged anywhere unless the owner says so. Version 2 (`dev-v2`), version 1 (`dev`) and `main` are not touched from here.
 - One commit per logical change. Before every commit, use the `writing-commits` skill. No tool attribution.
-- `PLAN.md` is the plan. Nothing is built before the owner approves it.
 - After a fresh clone, or a change to `.githooks/`: `cp .githooks/* .git/hooks/`.
