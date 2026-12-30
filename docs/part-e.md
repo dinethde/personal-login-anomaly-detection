@@ -75,9 +75,9 @@ A person must be able to say "this was me". The reason in words helps: "an unusu
 
 | Step | Time | Estimated energy |
 |---|---|---|
-| Train the final system, with simulated thieves and line | 4.2 s | about 42 J |
-| Judge 10,000 logins, from row to decision | 1.1 s | about 11 J |
-| The whole notebook, one run | [TO FILL: seconds] | [TO FILL: J] |
+| Train the final system, with simulated thieves and line | about 4 s | about 40 J |
+| Judge 10,000 logins, from row to decision | about 1.1 s | about 11 J |
+| The whole notebook, one run | about 260 s | about 2,600 J |
 
 I assumed 10 watts for one busy core, so only the rough size means anything. Times change a little with every run and more with another computer.
 

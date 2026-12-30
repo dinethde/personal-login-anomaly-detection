@@ -57,8 +57,8 @@ I compare the three techniques named in Part A: k-means, logistic regression and
 | **Input** | 2 clues, no marks | 10 clues, with marks in training | The same 10 clues and marks |
 | **Data availability** | Good: ordinary logins are plentiful | Weak: marked thefts are few, so I simulate thieves | Weak: the same |
 | **Time to set up** (my judgement) | Low: choose *k* and scale the clues | Medium: simulated thieves are needed, then one setting | Medium to high: the same, with more settings |
-| **Time to produce results: training** | 0.07 s | 0.05 s | 0.66 s |
-| **Time to produce results: scoring 10,000 logins** | 0.0008 s | 0.0009 s | 0.04 s |
+| **Time to produce results: training** | about 0.07 s | about 0.05 s | about 0.65 s |
+| **Time to produce results: scoring 10,000 logins** | about 0.001 s | about 0.001 s | about 0.04 s |
 | **Output** | Distance to the nearest group | One score, a sum of points | One score, a sum over many trees |
 | **Main strength** | Learns without thefts | Easy to explain | Finds clues that matter together |
 | **Main weakness** | Odd is not the same as stolen | Only adds clues | Can learn details that do not last |
