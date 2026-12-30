@@ -1,0 +1,9 @@
+#!/bin/sh
+# Work is committed on a working branch and reaches dev-v3 through a pull request.
+[ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ] && exit 0  # finishing a merge that had conflicts
+branch=$(git symbolic-ref --short -q HEAD) || exit 0      # a rebase has no branch name
+case "$branch" in
+  main|dev|dev-v2|dev-v3) echo "Commit stopped: '$branch' only receives pull requests. Start a branch: git switch -c feat/<outcome>"; exit 1 ;;
+  feat/?*|fix/?*|docs/?*|style/?*|refactor/?*|perf/?*|test/?*|build/?*|ci/?*|chore/?*|revert/?*) exit 0 ;;
+  *) echo "Commit stopped: name the branch type/outcome, for example feat/peer-groups"; exit 1 ;;
+esac
