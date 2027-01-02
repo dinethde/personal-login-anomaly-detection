@@ -2,41 +2,45 @@
 
 ## Introduction
 
-Data mining means finding useful patterns in large amounts of data. This review examines how it is used to protect online accounts and payments from fraud. The problem often begins with a stolen password. In one year, Thomas et al. (2017, pp. 1, 9) found 1.9 billion leaked usernames and passwords. When a Google user's password had been taken through a fake login page, it still opened the account in 24.8% of cases.
+A password is meant to prove who a person is, but it only proves that somebody knows it. When a thief logs in with a stolen password, the service sees a correct login. This problem is called account takeover, and it is one form of online fraud. The chosen domain is data mining, which means finding useful patterns in large amounts of data, here the records of logins and payments.
 
-Because such a login looks correct, services must study behaviour instead: where people log in, what device they use, and how they pay. Two difficulties shape all the methods below. Fraud is very rare, and honest people also change their behaviour. Stopping an honest person by mistake is called a false alarm.
+These records hold other signs, such as the country, network and device of each login. However, honest people also travel and buy new phones. Stopping them by mistake is a false alarm. A method must therefore find thieves without disturbing many honest people.
 
-## Rules and personal profiles
+## From fixed rules to personal scores
 
-The oldest approach is a rule written by an expert, such as an alarm when somebody appears to travel impossibly fast. Rules are easy to understand and need no training data, but one sign is often too weak. At a research laboratory, this rule alone raised too many alarms, while any two of three signs together gave 89 in seven months (Javed, 2016, pp. 73, 79).
+The simplest way to use these signs is a fixed rule written by an expert. Rules are easy to understand, but one sign can be too weak. At a research laboratory, a rule for impossible journeys alone raised too many alarms, while any two of three signs together gave 89 in seven months (Javed, 2016, pp. 73, 79).
 
-Personal profiles go further by learning what is normal for each user. Freeman et al. (2016, pp. 3, 11) compare how common a value is among all users with how common it is for one person. On LinkedIn logins, this caught 75% of attacks at 10% false alarms. Profiles need history, however. On a Norwegian service, the median user had only two logins (Wiefling et al., 2022, p. 7).
+A rule only answers yes or no, while a score shows how unusual a login is. Freeman et al. (2016, p. 3) compare how common a value is among all users with how common it is for this person. On LinkedIn logins, this caught 75% of attacks at 10% false alarms, without learning from confirmed thefts (p. 11).
 
-## Clustering and anomaly detection
+Such a score depends on the person's past, which is often short. In a Norwegian service, the median user had two logins (Wiefling et al., 2022, p. 7). For users with four earlier logins, catching at least 82.76% of 87 real thefts meant questioning honest users at every login (p. 10).
 
-When no examples of fraud are available, unsupervised methods can search for unusual cases. Clustering places similar cases in groups. Yen et al. (2013, p. 7) used a method close to **k-means** on company computers, and 25.25% of its 784 alarms were harmful software or suspicious activity. At a bank, Carminati et al. (2015, pp. 11, 17) used DBSCAN, which finds dense groups, to compare customers with similar ones. For one kind of simulated fraud, they detected 84% for well-known customers but 42% for new ones.
+## Learning without confirmed thefts
 
-Neural networks offer another route. An autoencoder learns to copy normal behaviour, so a badly copied case is suspicious. Cain et al. (2024, pp. 10, 14) trained one for each of 18 employees and found nearly all simulated logins from distant places for 13 of them. They did not test real thefts. The shared weakness of these methods is that unusual behaviour is not always criminal.
+These scores are designed by hand, while machine learning finds patterns in the data itself. Since confirmed thefts are rare, a method that does not need them is a natural starting point.
 
-## Classification from known fraud
+Clustering places similar cases in groups, so a case far from every group is unusual. Yen et al. (2013, p. 7) used a method close to **k-means** on company computers, and 25.25% of its 784 alarms were harmful software or suspicious activity. Groups can also support people with a short past. Carminati et al. (2015, pp. 11, 17) used DBSCAN, which finds dense groups, to compare bank customers with similar ones. Even so, they found 84% of one kind of simulated fraud for well-known customers, but 42% for new ones.
 
-When confirmed cases exist, supervised methods can learn the difference between honest and criminal behaviour. Many techniques have been tried. **Logistic regression** gives each sign a weight, and raised the LinkedIn result from 75% to 89% at the same false alarms (Freeman et al., 2016, p. 11). Random forests and **gradient boosting** combine many decision trees, which ask a series of yes-or-no questions. Neural networks learn more complex patterns, but are harder to explain.
+Neural networks offer another way. An autoencoder learns to copy normal behaviour, so a badly copied login is suspicious. Cain et al. (2024, pp. 10, 14) trained one for each of 18 employees and found nearly all simulated logins from distant places for 13 of them. Still, unusual behaviour is not always criminal.
 
-No technique wins everywhere. On stolen accounts at a car marketplace, Kawase et al. (2019, p. 7) found that naive Bayes, a simple probability model, was best in one period and a linear model in the next. Both tree methods missed more thefts. On 492 real card frauds, however, one boosting model ranked payments slightly better than logistic regression (Hashemi et al., 2023, pp. 3, 8).
+## Learning from confirmed thefts
 
-## Analysis of connections
+To separate the criminal from the unusual, a model needs examples of both. **Logistic regression** learns from them how much weight each sign deserves. At LinkedIn, it raised the share of attacks caught from 75% to 89% at the same false alarms (Freeman et al., 2016, p. 11).
 
-The methods above judge each case mainly by its own details. Network analysis also asks what it is connected to. Van Vlasselaer et al. (2015, pp. 7-9) linked cards and shops through 3.3 million payments and let suspicion spread from known frauds. Adding these connections improved a random forest from 0.953 to 0.986 on AUC, a ranking measure where 1 is perfect.
+Other models can also learn how signs act in combination. Random forests and **gradient boosting** do this with many small decision trees. The evidence for them is mixed. On takeovers at an online car marketplace, Kawase et al. (2019, p. 7) found that naive Bayes, a simple probability model, was best in one period and a linear model in the next, while both tree methods missed more thefts. On 492 real card frauds, however, one boosting model ranked payments slightly better than logistic regression (Hashemi et al., 2023, pp. 3, 8).
 
-Logins have connections too, because thieves may reuse an address or network. Without a list of risky addresses, detection of stolen LinkedIn accounts fell from 77% to 60% (Freeman et al., 2016, p. 12). The danger is guilt by association, since a whole network "may be too broad" a group to judge (West et al., 2010, p. 5).
+## Learning from connections
 
-## Combined systems
+So far, each case is judged mainly by its own details. Confirmed thefts can also reveal what a case is connected to. Van Vlasselaer et al. (2015, pp. 7-9) linked cards and shops through 3.3 million payments and let suspicion spread from known frauds. This improved a random forest from 0.953 to 0.986 on AUC, a ranking measure where 1 is perfect.
 
-Since fraudsters behave in different ways, several methods can be joined, so that one may notice what another misses. Wei et al. (2013, pp. 21-24) combined fraud patterns, a neural network and decision trees at a bank, and found "around 7%" more fraud than its rules. Combining does not always help, however, and it makes a system harder to build and explain. Across 30 general datasets, trained combinations did at best about as well as choosing the best single model (Džeroski and Ženko, 2004, p. 1).
+Logins are connected through addresses and networks. Without a list of risky addresses, detection of stolen LinkedIn accounts fell from 77% to 60% (Freeman et al., 2016, p. 12). However, a whole network "may be too broad" a group to judge, as West et al. (2010, p. 5) warn for junk mail.
+
+## Combining detectors
+
+Since each approach sees something different, they could be combined. At a bank, Wei et al. (2013, pp. 21-24) joined fraud patterns, a neural network and decision trees, and found "around 7%" more fraud than the bank's rules. Across 30 general datasets, however, trained combinations did at best about as well as choosing the best single model (Džeroski and Ženko, 2004, p. 1). Each part must therefore prove its worth.
 
 ## Comparison of the studies
 
-Table A1 compares one or two studies from each group.
+Table A1 brings together one or two studies from each of these approaches.
 
 *Table A1. Eight studies compared.*
 
@@ -53,12 +57,12 @@ Table A1 compares one or two studies from each group.
 
 *F1 combines how many frauds are found with how many alarms are correct, and 1 is perfect.*
 
-The studies disagree on the best technique. Random forest led clearly for Van Vlasselaer et al., but was among the weaker models for Kawase et al. The data, the signs available and the alarm levels all differ, so the results cannot be ranked directly.
+The studies disagree on the best technique. Random forest led clearly for Van Vlasselaer et al. (2015), but was among the weaker models for Kawase et al. (2019). Because their data, attacks and alarm levels differ, the studies cannot be ranked directly.
 
-High scores also need care. Sasikumar and Nagarajan (2026, Table 6) report 96.48% accuracy on the dataset used in this project. By my calculation from their Figure 7, always choosing the more common class would already reach 95.8%.
+A high score can also mislead. Sasikumar and Nagarajan (2026, Table 6) report 96.48% accuracy on the dataset used in this project. By my calculation from their Figure 7, always choosing the more common class would already reach 95.8%.
 
 ## Direction for this project
 
-The review suggests that no single method is enough, and that simple methods remain competitive. It also leaves a gap, because no study found here compares different techniques on stolen logins when only 1% of honest logins may be stopped. Part B makes such a comparison with one unsupervised technique, k-means, and two supervised ones, logistic regression and gradient boosting.
+The review shows that no single method wins everywhere and that simple methods remain competitive. No study found here compares different techniques on stolen logins at 1% false alarms. Part B fills this gap with one technique that needs no confirmed thefts, k-means, and two that learn from examples, logistic regression and gradient boosting.
 
 ## Use of large language models
