@@ -4,7 +4,7 @@
 
 The goal of this project is to **detect a thief who logs in with a stolen password, while stopping at most 1% of honest logins**. This goal sets the requirements for the technique. It must rank logins from normal to suspicious, work with very few confirmed thefts, and give a result quickly enough to be used at every login. It should also be able to explain an alarm, because a person who is stopped deserves a reason.
 
-Part A identified three candidates: k-means clustering, logistic regression and gradient boosting. All three receive the same kind of input. Each login is described by numbers called clues (known as features in machine learning), such as how rare its network is. Two groups of thieves are used to compare them. *Marked thefts* are logins that the company behind the data confirmed as account takeover. *Simulated thieves* were created for this project, because marked thefts are too few to learn from.
+From the techniques reviewed in Part A, three were selected: k-means clustering, which needs no known thefts, and logistic regression and gradient boosting, which learn from examples. All three receive the same kind of input. Each login is described by numbers called clues (known as features in machine learning), such as how rare its network is. Two groups of thieves are used to compare them. *Marked thefts* are logins that the company behind the data confirmed as account takeover. *Simulated thieves* were created for this project, because marked thefts are too few to learn from.
 
 The results below come from September to November 2020, called the practice months. Earlier versions of this project had already used these months, so they help to compare the techniques but are not a fresh final test. That test is reported in Part D.
 
