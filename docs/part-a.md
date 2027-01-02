@@ -24,7 +24,7 @@ These scores are designed by hand, while machine learning finds patterns in the 
 
 To separate the criminal from the unusual, a model needs examples of both. **Logistic regression** learns from them how much weight each sign deserves. At LinkedIn, it raised the share of attacks caught from 75% to 89% at the same false alarms (Freeman et al., 2016, p. 11).
 
-**Gradient boosting** can also learn how signs act in combination. It builds many small decision trees, each correcting errors of the earlier ones. The evidence for it is mixed. On takeovers at an online car marketplace, boosting reached an F1 of 0.75 and later 0.70, while a linear model, closely related to logistic regression, reached 0.77 and later 0.83 (Kawase et al., 2019, p. 7). F1 combines how many thefts are found with how many alarms are correct, and 1 is perfect. On 492 real card frauds, one boosting model ranked payments slightly better than logistic regression, with 0.766 against 0.736 where 1 is perfect (AUC-PR, Hashemi et al., 2023, pp. 3, 8). Neither settles the question: the first compares models at different alarm levels, and the second mixes its dates (p. 7).
+**Gradient boosting** can also learn how signs act in combination. It builds many small decision trees, each correcting errors of the earlier ones. The evidence for it is mixed. On takeovers at an online car marketplace, boosting reached an F1 of 0.75 and later 0.70, while a linear model, closely related to logistic regression, reached 0.77 and later 0.83 (Kawase et al., 2019, p. 7). F1 combines how many thefts are found with how many alarms are correct, and 1 is perfect. On 492 real card frauds, one boosting model ranked payments slightly better than logistic regression, with 0.766 against 0.736 where 1 is perfect (AUC-PR, Hashemi et al., 2023, pp. 3, 8).
 
 Confirmed thefts can also reveal risky places. Without a list of risky addresses, detection of stolen LinkedIn accounts fell from 77% to 60% (Freeman et al., 2016, p. 12). However, a whole network "may be too broad" a group to judge, as West et al. (2010, p. 5) warn for junk mail.
 
@@ -32,17 +32,9 @@ Confirmed thefts can also reveal risky places. Without a list of risky addresses
 
 Since each approach sees something different, they could be combined. At a bank, three joined models found "around 7%" more fraud than the bank's rules, although their weights were set on test data (Wei et al., 2013, pp. 21-24). Across 30 general datasets, however, trained combinations did at best about as well as choosing the best single model (Džeroski and Ženko, 2004, p. 1). Each part must therefore prove its worth.
 
-## How far the evidence can be trusted
+## Comparison of the studies
 
-These results are only as reliable as their tests. Arp et al. (2022, p. 8) found at least three of ten common mistakes in each of 30 security studies, and three weaknesses matter here.
-
-The first is mixing dates, which lets a model learn from the future. When a detector of harmful phone apps was tested on later data instead, its F1 fell from 0.91 to 0.58 (Pendlebury et al., 2019, p. 6).
-
-The second is relying on simulated attacks, which "can overstate achievable accuracy" (AL-Smadi, 2026, pp. 1, 11). In a factory network, one model also found 97.8% of a group of attacks, but 2.2% when that group was left out of training (Kus et al., 2022, p. 7).
-
-The third is reporting accuracy when one class is rare. Sasikumar and Nagarajan (2026, Table 6) report 96.48% on the dataset used in this project. By my calculation from their Figure 7, always choosing the more common answer would reach 95.8%, and the model missed 40.8% of the smaller class.
-
-Table A1 compares the six closest studies.
+Table A1 brings together the six studies closest to this project.
 
 *Table A1. Six studies compared.*
 
@@ -55,10 +47,16 @@ Table A1 compares the six closest studies.
 | Hashemi et al. (2023) | Logistic regression and boosting | 492 real card frauds (p. 3) | 0.736 for regression, up to 0.766 for one boosting model (p. 8) | Random split of only two days (pp. 3, 7) |
 | Sasikumar and Nagarajan (2026) | Boosting and voting models | Artificial copy of real logins (section 3.1) | Accuracy 84.3% for boosting, 97.77% for the vote (Table 3) | Random split (section 3.4); accuracy hides missed cases |
 
-The studies cannot be ranked against each other, because their data, attacks and alarm levels differ.
+The studies disagree on the best technique. Hashemi et al. (2023) found one boosting model slightly better than logistic regression, while Kawase et al. (2019) found a linear model stronger than boosting. Their tests may explain part of this difference. Hashemi et al. divided their payments at random (p. 7), so a model could learn from later payments and be tested on earlier ones. Kawase et al. gave each model its own alarm level (p. 7). It is therefore unclear which would lead if all models disturbed the same number of honest people.
+
+A high score can also mislead. Sasikumar and Nagarajan (2026, Table 6) report 96.48% accuracy on the dataset used in this project. By my calculation from their Figure 7, always choosing the more common class would already reach 95.8%, and the model missed 40.8% of the smaller class.
+
+The two studies of personal scores also leave questions open. Freeman et al. (2016) allowed 10% false alarms, which would disturb many honest people, and Wiefling et al. (2022) had only 87 real thefts from one service.
+
+Because their data, attacks and alarm levels differ, the studies cannot be ranked directly. This project therefore tests its techniques on later months, at one shared alarm level, and reports thieves caught and honest people stopped instead of accuracy.
 
 ## Direction for this project
 
-K-means, logistic regression and gradient boosting are all promising, but no study found here compares the three on stolen logins at 1% false alarms. Part B fills this gap. Following the lessons above, it tests them on later months, at the same alarm level, and reports simulated thieves separately from confirmed thefts.
+K-means, logistic regression and gradient boosting are all promising, but no study found here compares the three on stolen logins at 1% false alarms. Part B fills this gap and reports simulated thieves separately from confirmed thefts.
 
 ## Use of large language models

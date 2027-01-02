@@ -2,8 +2,6 @@
 
 One list for all parts. Only sources that were opened are listed.
 
-- AL-Smadi, M. (2026) 'Multi-Axis Trust Modeling for Interpretable Account Hijacking Detection', *arXiv*, 2603.13246. Available at: https://arxiv.org/abs/2603.13246 (Accessed: 30 December 2026).
-- Arp, D., Quiring, E., Pendlebury, F., Warnecke, A., Pierazzi, F., Wressnegger, C., Cavallaro, L. and Rieck, K. (2022) 'Dos and Don'ts of Machine Learning in Computer Security', *31st USENIX Security Symposium*, pp. 3971-3988. Available at: https://www.usenix.org/system/files/sec22-arp.pdf (Accessed: 30 December 2026).
 - Carcillo, F., Le Borgne, Y.-A., Caelen, O., Kessaci, Y., Oblé, F. and Bontempi, G. (2021) 'Combining unsupervised and supervised learning in credit card fraud detection', *Information Sciences*, 557, pp. 317-331. doi: 10.1016/j.ins.2019.05.042. Page numbers cited are those of the authors' preprint.
 - Carminati, M., Caron, R., Maggi, F., Epifani, I. and Zanero, S. (2015) 'BankSealer: A Decision Support System for Online Banking Fraud Analysis and Investigation', *Computers & Security*, 53, pp. 175-186. doi: 10.1016/j.cose.2015.04.002. Page numbers cited are those of the authors' preprint.
 - Corbett-Davies, S., Pierson, E., Feller, A., Goel, S. and Huq, A. (2017) 'Algorithmic Decision Making and the Cost of Fairness', *Proceedings of the 23rd ACM SIGKDD International Conference (KDD '17)*, pp. 797-806. doi: 10.1145/3097983.3098095. Page numbers cited are those of the arXiv copy.
@@ -16,7 +14,6 @@ One list for all parts. Only sources that were opened are listed.
 - Hashemi, S.K., Mirtaheri, S.L. and Greco, S. (2023) 'Fraud Detection in Banking Data by Machine Learning Techniques', *IEEE Access*, 11, pp. 3034-3043. doi: 10.1109/ACCESS.2022.3232287. Page numbers cited are those printed in the copy I used.
 - Javed, M. (2016) *Detecting Credential Compromise in Enterprise Networks*. PhD thesis. University of California, Berkeley. Available at: https://escholarship.org/uc/item/0sh3b0tw (Accessed: 30 December 2026). Page numbers cited are those of the PDF.
 - Kawase, R., Diana, F., Czeladka, M., Schüler, M. and Faust, M. (2019) 'Internet Fraud: The Case of Account Takeover in Online Marketplace', *30th ACM Conference on Hypertext and Social Media (HT '19)*. doi: 10.1145/3342220.3343651. Page numbers cited are those of the PDF.
-- Kus, D., Wagner, E., Pennekamp, J., Wolsing, K., Fink, I.B., Dahlmanns, M., Wehrle, K. and Henze, M. (2022) 'A False Sense of Security? Revisiting the State of Machine Learning-Based Industrial Intrusion Detection', *CPSS '22*. doi: 10.1145/3494107.3522773. Page numbers cited are those of the arXiv copy.
 - Lopez-Paz, D. and Oquab, M. (2017) 'Revisiting Classifier Two-Sample Tests', *ICLR 2017*. https://arxiv.org/abs/1610.06545
 - Micci-Barreca, D. (2001) 'A Preprocessing Scheme for High-Cardinality Categorical Attributes in Classification and Prediction Problems', *ACM SIGKDD Explorations Newsletter*, 3(1), pp. 27-32. doi: 10.1145/507533.507538.
 - Pendlebury, F., Pierazzi, F., Jordaney, R., Kinder, J. and Cavallaro, L. (2019) 'TESSERACT: Eliminating Experimental Bias in Malware Classification across Space and Time', *28th USENIX Security Symposium*, pp. 729-746. Available at: https://www.usenix.org/system/files/sec19-pendlebury.pdf (Accessed: 30 December 2026). Page numbers cited are those of the PDF.
