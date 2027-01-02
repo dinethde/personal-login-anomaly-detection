@@ -12,9 +12,11 @@ The results below come from September to November 2020, called the practice mont
 
 These three techniques were not the first to be tried. The design grew out of two earlier versions of this project and a separate study of patterns in the data, and each of them changed what was tested next.
 
-Version 1 began with an autoencoder, a neural network that learns to copy normal logins and treats a badly copied login as unusual. Three forms of it were built, one of which used k-means to group similar people. All three caught fewer simulated thieves than a simple score of how unusual the network is for the person. One form did catch more marked thefts than this score, but its result changed considerably between runs. Logistic regression, included only for comparison, caught more simulated thieves of every type than the autoencoders.
+Version 1 began with an autoencoder, a neural network that learns to copy its input. It was trained on normal logins only, so it should copy such logins well. When it copies a login badly, that login is probably unusual. Three forms of it were built, one of which used k-means to group similar people. All three caught fewer simulated thieves than a simple score of how unusual the network is for the person. One form did catch more marked thefts than this score, but its result changed considerably between runs. Logistic regression, included only for comparison, caught more simulated thieves of every type than the autoencoders.
 
-Version 2 therefore made logistic regression the main technique and tested it against a decision tree, which reaches its answer through a series of yes-or-no questions. The pattern study then grouped logins without using the theft marks, to see where the marked thefts would fall. It also tested Isolation Forest, a method that searches for unusual records. Table B1 summarises what each stage found.
+Version 2 therefore made logistic regression the main technique and tested it against a decision tree. A decision tree asks a series of yes-or-no questions, such as whether the network is new for the person. Each answer leads to the next question, until the tree reaches a result, which makes its decisions easy to follow.
+
+The pattern study then grouped logins without using the theft marks, to see where the marked thefts would fall. It also tested Isolation Forest, which splits the data again and again at random. An unusual login is separated from the others after only a few splits, while a normal login needs many. Like k-means, it needs no examples of theft. Table B1 summarises what each stage found.
 
 *Table B1. How the earlier work led to the present design.*
 
